@@ -22,7 +22,7 @@ A persona is a **stance** agentm takes for a job — it is composed of capabilit
 
 A persona is defined by four things it **declares**:
 
-1. **Its stance** — the cross-capability judgment it makes. (A persona that makes no judgment is a tool, not a persona.)
+1. **Its stance** — the cross-capability judgment it makes.
 2. **What it composes** — the capabilities (crickets tools) it wields, named by `enhances:`. It hard-requires only the substrate.
 3. **Which Opinions it leans on** — the named [Opinion surfaces](agentm-opinions-and-gates.md) it consults.
 4. **Its launch modes** — the subset of run-modes that fit it (not every persona supports all four).
@@ -95,14 +95,14 @@ The state a persona acts on is **not** in the manifest — it comes from Memory 
 
 | Persona | Stance (the judgment it makes) | Composes | Leans on | Modes | Tier |
 |---|---|---|---|---|---|
-| *Memory* (pseudo) | keep the record true, beneath all | the memory engine | — | always-on | T0 |
+| *Memory* (pseudo) | keep the record true, beneath all | the memory engine | — | always-on | T0–T1 |
 | **Planner** (TPM) | turn intent into a plan and a board | development-lifecycle (plan) · github-projects | how we engineer | loop · sub-agent | T2–T3 |
 | **Architect** | shape the broad picture *across* systems | design/architecture · research | how we engineer | interactive · goal | T3 |
 | **Designer** | design a *single* system in depth | design · research | how we engineer | interactive · goal | T2 |
 | **Tech-Lead** | hold the technical bar across the work | development-lifecycle · code-review | done · good | interactive · sub-agent | T2 |
 | **Engineer** (worker) | build the thing | development-lifecycle (work) · code-review | done · efficient | goal · interactive | T1 |
 | **Reviewer** | assume it's broken, find the flaw | code-review (adversarial) | good | sub-agent | T4 |
-| **Operator** | run things and report — no changes | queue-status · maintenance (read) | — | loop · sub-agent | T0 |
+| **Operator** | run things and report — no changes | queue-status · maintenance (read) | — | loop · sub-agent | T0–T1 |
 | **Troubleshooter / SRE** | diagnose failures in complex systems | code-review · maintenance · diagnostics | good · how we engineer | interactive · sub-agent | T3 |
 | **Researcher** | go learn what we don't know | research · forward-experience | what's worth knowing | goal · loop | T4 |
 | **Maintainer** | keep the house clean (deps, docs, drift) | maintenance · wiki | done | loop | T1 |
