@@ -1,6 +1,6 @@
 # Product intent
 
-What AgentM is, who it's for, and the shape of the problem it solves — the "why this repo exists" page, readable in five minutes. The deeper reasoning lives in [`harness/principles.md`](https://github.com/alexherrero/agentm/blob/main/harness/principles.md) and the design amendment logs under [Designs](Designs).
+What AgentM is, who it's for, and the shape of the problem it solves — the "why this repo exists" page, readable in five minutes. The deeper reasoning lives in [`harness/principles.md`](https://github.com/alexherrero/agentm/blob/main/harness/principles.md) and the design amendment logs under [Designs](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Designs).
 
 ## The problem is scaffolding, not the model
 
@@ -39,11 +39,11 @@ The development lifecycle crickets' developer-workflows plugin provides is split
 
 ## Who it's for
 
-Someone who pays per token and per minute, values minimal ceremony over a 150-agent supermarket, and wants the *same* workflow across [every supported host](Compatibility) so their muscle memory travels. Someone who treats tests and typecheckers as the truth and LLM reviews as augmentation — and who is willing to spend five minutes at the end of each feature keeping the docs honest, in exchange for never having to re-derive the system later.
+Someone who pays per token and per minute, values minimal ceremony over a 150-agent supermarket, and wants the *same* workflow across [every supported host](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Compatibility) so their muscle memory travels. Someone who treats tests and typecheckers as the truth and LLM reviews as augmentation — and who is willing to spend five minutes at the end of each feature keeping the docs honest, in exchange for never having to re-derive the system later.
 
 ## The principles, in short
 
-The full text is in [`harness/principles.md`](https://github.com/alexherrero/agentm/blob/main/harness/principles.md); each decision is recorded in the relevant design's amendment log under [Designs](Designs).
+The full text is in [`harness/principles.md`](https://github.com/alexherrero/agentm/blob/main/harness/principles.md); each decision is recorded in the relevant design's amendment log under [Designs](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Designs).
 
 1. **Phase-gated workflow over free-form conversation.** Each session does one thing; fresh context at boundaries beats compaction.
 2. **State lives on disk, not in context.** `PLAN.md`, `features.json`, `progress.md` — the next session starts by reading.
@@ -55,14 +55,14 @@ The full text is in [`harness/principles.md`](https://github.com/alexherrero/age
 ## What it deliberately is not
 
 - **A one-shot "build me a feature" agent.** The harness refuses to plan, implement, and review in a single session.
-- **A supermarket of agents.** The harness keeps its own roster small on purpose — read-only explorers, the adversarial reviewers, a `documenter`, and a focused skill set — because every addition costs coherence. The current set is in [Repo layout](Repo-Layout).
+- **A supermarket of agents.** The harness keeps its own roster small on purpose — read-only explorers, the adversarial reviewers, a `documenter`, and a focused skill set — because every addition costs coherence. The current set is in [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Repo-Layout).
 - **A replacement for tests or code review.** Deterministic gates come first; LLMs augment.
-- **Dynamic doc generation from code.** Docs are human-edited narrative, refreshed by the `documenter` at phase boundaries only — see the [Foundations HLD](agentm-foundations-hld).
-- **Universal across every tool.** The harness targets `AGENTS.md`-aware hosts; a host without an adapter tree needs one written per [Repo layout](Repo-Layout).
+- **Dynamic doc generation from code.** Docs are human-edited narrative, refreshed by the `documenter` at phase boundaries only — see the [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-foundations-hld).
+- **Universal across every tool.** The harness targets `AGENTS.md`-aware hosts; a host without an adapter tree needs one written per [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Repo-Layout).
 
 ## Related
 
-- [How the pieces fit](How-The-Pieces-Fit) — how phases, adapters, templates, and scripts interact.
-- [Repo layout](Repo-Layout) — the on-disk map and the current adapter/agent/skill roster.
-- [Compatibility](Compatibility) — the supported hosts and the OS matrix.
-- [Phase-gated workflow design](agentm-hld) · [Documentation convention design](agentm-foundations-hld).
+- [How the pieces fit](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/How-The-Pieces-Fit) — how phases, adapters, templates, and scripts interact.
+- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Repo-Layout) — the on-disk map and the current adapter/agent/skill roster.
+- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Compatibility) — the supported hosts and the OS matrix.
+- [Phase-gated workflow design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-hld) · [Documentation convention design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-foundations-hld).

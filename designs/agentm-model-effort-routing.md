@@ -1,14 +1,3 @@
----
-title: model + effort routing — design
-status: launched
-kind: design
-scope: feature
-area: agentm/model-effort-routing
-governs: []
-parent: agentm-hld.md
-seeded: 2026-06-23
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **model + effort routing** (automatically binding a model + reasoning-effort *tier* to each persona/role, so the right model runs each job without a per-session `/model`). A **cross-cutting** design, agentm-anchored. Points *up* at the [agentm HLD](agentm-hld.md).
@@ -67,7 +56,7 @@ The tier scale above states the portable policy; this table is the empirical lay
 | **Risk-acceptance, economics, doctrine** | **operator-owned — no model tier; every tier routes it up** | the governor-enforcement overturn (AA2): a frontier memo optimized against a risk class the billing model had already retired — the operator's call, not a tier failure |
 | All tiers, standing | ESCALATE-and-park; evidence blockers park, never simulate | one real escalation in five waves + the Autonomy arc, correctly parked and resolved |
 
-![Model + effort routing — P9, the efficient opinion, and personas feed the tier scale (T0 mechanical … T4 deep, model × effort); enforcement renders a tier per host + surface into a spawned agent-def (model:/effort: frontmatter, automatic), an in-session advisory nudge, or the opusplan build default; token-audit's cost trend tunes the scale and content-refresh (designed) re-pins its model strings](diagrams/agentm-model-effort-routing.svg)
+![Model + effort routing — P9, the efficient opinion, and personas feed the tier scale (T0 mechanical … T4 deep, model × effort); enforcement renders a tier per host + surface into a spawned agent-def (model:/effort: frontmatter, automatic), an in-session advisory nudge, or the opusplan build default; token-audit's cost trend tunes the scale and content-refresh (designed) re-pins its model strings](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/agentm-model-effort-routing.svg)
 
 *P9 + the `efficient` opinion set the policy; the personas declare tiers against the scale; enforcement renders a tier into a real model+effort per host and surface; token-audit's cost trend tunes the scale and content-refresh keeps its model strings current.*
 
@@ -162,7 +151,7 @@ The tier is the portable unit; each host renders it through the chart. Claude Co
 
 **2026-07-03 — dropped `governs:` (was `personas/*.md, scripts/check-personas.py`), area-only until the `tier:` axis has its own file (R0.10 / agentmDesigns#1 governs-overlap fix).** This design and [personas](agentm-personas.md) both stamped `scripts/check-personas.py` in `governs:`, so `governs_resolver.py` resolved the file as `{"governed": false, "reason": "overlap"}` — silently greenfield to grounding Hooks 1/2. `check-personas.py` validates the persona manifest as it stands *today* (requires ⊆ substrate, no-always-load) — none of that is the `tier:` axis this design adds; the file belongs to [personas](agentm-personas.md) until a `tier:` validator exists as its own script. Rather than fight over the one file, this design drops `governs:` entirely and stays **area-only** (still reachable via `area: agentm/model-effort-routing` for area-taxonomy lookups) — the cross-cutting `tier:` axis has no code surface of its own yet; the `[PENDING-IMPL]` items in Risks are exactly that gap. Why not keep the glob and let personas drop instead: `check-personas.py` checks persona-manifest structure, not model/effort tiers — the file's real owner is the persona design, not this one. *Re-audit trigger:* when the `tier:` manifest field + its validator script ship (see Risks), add `governs: [scripts/check-<tier-validator>.py]` here.
 
-**2026-06-28 — lock-down sweep (operator review).** Replaced the mermaid diagram with a hand-authored SVG ([`agentm-model-effort-routing.svg`](diagrams/agentm-model-effort-routing.svg), house style, sized) — the first of the mermaid→SVG conversions. Reordered the amendment entries newest-first. Locked as a v5–v8 guidepost.
+**2026-06-28 — lock-down sweep (operator review).** Replaced the mermaid diagram with a hand-authored SVG ([`agentm-model-effort-routing.svg`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/agentm-model-effort-routing.svg), house style, sized) — the first of the mermaid→SVG conversions. Reordered the amendment entries newest-first. Locked as a v5–v8 guidepost.
 
 **2026-06-28 — worker.md realigned to T1 (critique ruling 8).** The crickets `developer-workflows` worker agent-def moved `model: claude-opus-4-8` → `claude-sonnet-4-6` (the T1 executor; crickets `developer-workflows` 0.27.0, CHANGELOG-recorded), resolving the W4 as-built/design contradiction — the design specified worker→T1 while the code pinned full Opus. The as-built-precedent reference above is updated to match. *Re-audit:* none — design + code now agree; the broader effort-axis + `tier:` wiring stays `[PENDING-IMPL]`.
 

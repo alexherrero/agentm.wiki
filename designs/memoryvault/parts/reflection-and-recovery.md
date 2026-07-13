@@ -1,19 +1,3 @@
----
-parent: memoryvault.md
-part_slug: reflection-and-recovery
-title: "Reflection sidecar + crash-recovery markers"
-status: pending
-visibility: published
-author: Alex Herrero
-contributors: []
-created: 2026-05-15
-updated: 2026-05-15
-last_major_revision: 2026-05-15
-dependencies: [write-primitives, recall-loop]
-estimated_scope: L
-prd:
-project:
----
 
 # Reflection sidecar + crash-recovery markers
 

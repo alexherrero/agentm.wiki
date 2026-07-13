@@ -41,7 +41,7 @@ If the scanner flags a genuine false positive — a doc example that *looks* lik
 
 ## See also
 
-- [CI gates](CI-Gates) — the `pii-guardrails` gate that backstops the scan.
-- [Repo layout](Repo-Layout) — where the guardrail scripts and hooks live.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — the `pii-guardrails` gate that backstops the scan.
+- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Repo-Layout) — where the guardrail scripts and hooks live.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Home)

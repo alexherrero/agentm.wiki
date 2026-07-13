@@ -41,7 +41,7 @@
 | `wiki/` scaffold | User | Per-file walk — missing files filled in, existing files preserved |
 | `.harness/scripts/`, `.harness/hooks/` | Harness | Yes (wiped + recreated from source) |
 | `.claude/`, `.agents/` (the supported adapters) | Harness | Yes (wiped + recreated from source) |
-| `.gemini/` (vestigial dropped-host adapter — still emitted pending reconciliation, see [Compatibility](Compatibility)) | Harness | Yes (wiped + recreated from source) |
+| `.gemini/` (vestigial dropped-host adapter — still emitted pending reconciliation, see [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Compatibility)) | Harness | Yes (wiped + recreated from source) |
 | `.github/workflows/wiki-sync.yml` | Harness | Yes (overwritten) |
 | `.harness/.version` | Harness | Written after a successful update (so future runs can show a delta) |
 
@@ -66,4 +66,4 @@ Running a second `--update` back-to-back should be a no-op — the installer is 
 
 **When in doubt about ownership**, see the `cp_managed` function and the `MANAGED_PARENTS` array in [`install.sh`](https://github.com/alexherrero/agentm/blob/main/install.sh). Dirs listed in `MANAGED_PARENTS` are fully harness-authored and wiped-then-recreated on `--update`; anything outside that list is user-authored and preserved.
 
-See [Installer CLI reference](Installer-CLI) for all flags. See the [Foundations HLD](agentm-foundations-hld) for why the boundary exists.
+See [Installer CLI reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI) for all flags. See the [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-foundations-hld) for why the boundary exists.

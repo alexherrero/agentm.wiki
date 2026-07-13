@@ -4,7 +4,7 @@
 > **Goal:** Opt a machine into vault-less state so every phase write lands in `<repo>/.harness/` — no Obsidian / GDrive / mounted vault required.
 > **Prereqs:** agentm v4.15.0+ (ships `--local-state`), `python3` on `PATH`, a `.git` dir in the target repo.
 
-Single-repo mode lets you drive the full phase workflow on a machine with no memory vault. You opt in explicitly — `install.sh --local-state` writes `"state_mode": "local"` to the on-host `.agentm-config.json` and skips vault wiring. From then on `harness_memory.py` reads and writes state under `<repo>/.harness/` instead of routing through a vault. For the model behind it (and the higher-precedence per-repo `.project-mode` marker), see [Single-repo state mode](Single-Repo-State-Mode).
+Single-repo mode lets you drive the full phase workflow on a machine with no memory vault. You opt in explicitly — `install.sh --local-state` writes `"state_mode": "local"` to the on-host `.agentm-config.json` and skips vault wiring. From then on `harness_memory.py` reads and writes state under `<repo>/.harness/` instead of routing through a vault. For the model behind it (and the higher-precedence per-repo `.project-mode` marker), see [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Single-Repo-State-Mode).
 
 ## Steps
 
@@ -30,7 +30,7 @@ Single-repo mode lets you drive the full phase workflow on a machine with no mem
 
 ## Related
 
-- [Single-repo state mode](Single-Repo-State-Mode) — why this mode exists and the vault-vs-local resolution model.
-- [Installer CLI reference](Installer-CLI) — the `--local-state` flag and the `agentm_config.py --state-mode` setter.
-- [Project config reference](Project-Config) — how `register()` degrades when no vault is present.
-- [Repo layout reference](Repo-Layout) — where the `.project-mode` marker sits on disk.
+- [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Single-Repo-State-Mode) — why this mode exists and the vault-vs-local resolution model.
+- [Installer CLI reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI) — the `--local-state` flag and the `agentm_config.py --state-mode` setter.
+- [Project config reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Project-Config) — how `register()` degrades when no vault is present.
+- [Repo layout reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Repo-Layout) — where the `.project-mode` marker sits on disk.

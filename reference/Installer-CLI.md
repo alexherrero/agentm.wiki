@@ -28,7 +28,7 @@ install.ps1 [-Hooks] [-Update] [-Scope user|project] [-LocalState] <target-proje
 | `--hooks` | `-Hooks` | Copy hook scripts into `.harness/hooks/` and merge PostToolUse / PreCompact / SessionStart entries into `.claude/settings.json`. Requires `jq` on POSIX; pwsh uses native JSON cmdlets. |
 | `--update` | `-Update` | **True sync** (v1.0.0+): wipe the harness-authored dirs (`.claude/{commands,agents,skills}`, `.agents/{rules,workflows,skills}`, `.gemini/{commands,agents}`, `.harness/{scripts,hooks}`) and recreate from source. Orphan paths from older versions (e.g. the legacy `.agent/` tree, or `.codex/`) are auto-removed. Leaves user-owned files (`.harness/PLAN.md`, `progress.md`, `verify.sh`, `init.sh`, `known-migrations.md`, `AGENTS.md`, `CLAUDE.md`, `wiki/**`) alone. Writes `.harness/.version`. |
 | `--scope user\|project` | `-Scope user\|project` | Install scope (default `project`). `--scope user` installs customizations to `~/.claude/` (target path not required) and also merges the AgentMemory payload into `~/.gemini/GEMINI.md` when `~/.gemini/` exists — the Antigravity global channel, so the vault rule applies across every workspace. `--scope project` installs into `<target>/.claude/` as usual. |
-| `--local-state` | `-LocalState` | Opt this machine into single-repo (vault-less) state: writes `"state_mode": "local"` to the on-host `.agentm-config.json` and skips vault auto-detection, so every phase write lands under `<repo>/.harness/` with no vault required. Flip an existing install with `agentm_config.py --state-mode` (below). See [Single-repo state mode](Single-Repo-State-Mode). |
+| `--local-state` | `-LocalState` | Opt this machine into single-repo (vault-less) state: writes `"state_mode": "local"` to the on-host `.agentm-config.json` and skips vault auto-detection, so every phase write lands under `<repo>/.harness/` with no vault required. Flip an existing install with `agentm_config.py --state-mode` (below). See [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Single-Repo-State-Mode). |
 | `-h`, `--help` | `-Help` | Print the header comment block from the installer and exit. |
 
 ## Config CLI — `agentm_config.py`
@@ -38,11 +38,11 @@ install.ps1 [-Hooks] [-Update] [-Scope user|project] [-LocalState] <target-proje
 | Operation | Effect |
 |---|---|
 | `--vault-path <path>` | Set the vault path (validates the dir exists). Writes `plugins.obsidian-vault.vault_path` + `storage.backend=vault` on the on-host `.agentm-config.json` (V5-7 config-plane, tasks 1+2 shipped). `--get vault_path` reads the plugin-namespaced key first, then falls back to the legacy flat `vault_path` key. `--unset vault_path` removes both keys. Backs `harness_memory.py::vault_path()` when `$MEMORY_VAULT_PATH` is unset. |
-| `--state-mode <local\|vault>` | Set `state_mode` — the device-level run mode. `local` opts a vault-less machine into repo-local state; `vault` switches back. Idempotent; mutually exclusive with `--vault-path`. See [Single-repo state mode](Single-Repo-State-Mode). |
+| `--state-mode <local\|vault>` | Set `state_mode` — the device-level run mode. `local` opts a vault-less machine into repo-local state; `vault` switches back. Idempotent; mutually exclusive with `--vault-path`. See [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Single-Repo-State-Mode). |
 | `--get <field>` | Read a single field to stdout; `rc=0` if present, `rc=1` (silent) if absent. |
 | `--list` | Dump the full config as JSON. |
 | `--unset <field>` | Clear a single field. |
-| `--storage-backend <name>` | Set `storage.backend` — the named [storage backend](Storage-Seam#backend-selection-part-5) the memory engine selects (`device-local`, `vault`, or a plugin-provided name). Stored under the literal flat key `"storage.backend"` ([`agentm_config.py#L151`](https://github.com/alexherrero/agentm/blob/main/scripts/agentm_config.py#L151)), so it round-trips through `--get storage.backend` / `--unset storage.backend`. Idempotent. Validates **non-empty only** — it does **not** check the backend is registered, so an as-yet-uninstalled backend stays configurable; the resolver's fail-loud guard handles a missing plugin at resolve time (the polished install-the-plugin error lands in part-5 task 3). Unset → the resolver picks from the existing config (fresh → `device-local`; an existing `vault_path` → `vault`). See [Choose a storage backend](Choose-A-Storage-Backend). |
+| `--storage-backend <name>` | Set `storage.backend` — the named [storage backend](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Storage-Seam) the memory engine selects (`device-local`, `vault`, or a plugin-provided name). Stored under the literal flat key `"storage.backend"` ([`agentm_config.py#L151`](https://github.com/alexherrero/agentm/blob/main/scripts/agentm_config.py#L151)), so it round-trips through `--get storage.backend` / `--unset storage.backend`. Idempotent. Validates **non-empty only** — it does **not** check the backend is registered, so an as-yet-uninstalled backend stays configurable; the resolver's fail-loud guard handles a missing plugin at resolve time (the polished install-the-plugin error lands in part-5 task 3). Unset → the resolver picks from the existing config (fresh → `device-local`; an existing `vault_path` → `vault`). See [Choose a storage backend](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Choose-A-Storage-Backend). |
 
 ## Prerequisites
 
@@ -63,14 +63,14 @@ install.ps1 [-Hooks] [-Update] [-Scope user|project] [-LocalState] <target-proje
 | `.harness/hooks/` | Harness | Overwritten (only with `--hooks`) |
 | `.claude/commands/`, `.claude/agents/`, `.claude/skills/` | Harness | Overwritten |
 | `.agents/` (Antigravity adapter tree) | Harness | Overwritten on `--update` (wipe-and-recreate from source — see Update-Installed-Harness) |
-| `.gemini/` (vestigial dropped-host adapter — Gemini CLI, dropped v2.4.0; still emitted pending reconciliation, see [Compatibility](Compatibility)) | Harness | Overwritten on `--update` |
+| `.gemini/` (vestigial dropped-host adapter — Gemini CLI, dropped v2.4.0; still emitted pending reconciliation, see [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility)) | Harness | Overwritten on `--update` |
 | `AGENTS.md`, `CLAUDE.md` | User (skip-if-exists) | Left alone |
 | `wiki/` scaffold | User | Per-file walk; missing files filled in, existing left alone |
 | `.github/workflows/wiki-sync.yml` | Harness | Overwritten |
 
 ## Phase commands
 
-The phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) is **not** shipped by the agentm installer — it lives in the crickets **developer-workflows** plugin since the V5 unbundling (the [AgentM HLD](agentm-hld)). agentm no longer vendors the phase specs; the installer drops the state substrate (`.harness/`, `.claude/`, `.agents/`) those phases run against.
+The phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) is **not** shipped by the agentm installer — it lives in the crickets **developer-workflows** plugin since the V5 unbundling (the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld)). agentm no longer vendors the phase specs; the installer drops the state substrate (`.harness/`, `.claude/`, `.agents/`) those phases run against.
 
 ## Exit codes
 
@@ -91,7 +91,7 @@ The phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) is **no
 
 ## Related
 
-- [Tutorial 1: Your first harness install](01-First-Install) — end-to-end walkthrough.
-- [How to install into an existing project](Install-Into-Project) — recipe for production use.
-- [Foundations HLD](agentm-foundations-hld) — why the installer boundary exists.
-- [Memory-storage seam — On-host state-mode config](memory-storage-seam) — why `--local-state` / `--state-mode` write to `.agentm-config.json` and never to the vault.
+- [Tutorial 1: Your first harness install](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/01-First-Install) — end-to-end walkthrough.
+- [How to install into an existing project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Install-Into-Project) — recipe for production use.
+- [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld) — why the installer boundary exists.
+- [Memory-storage seam — On-host state-mode config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/memory-storage-seam) — why `--local-state` / `--state-mode` write to `.agentm-config.json` and never to the vault.

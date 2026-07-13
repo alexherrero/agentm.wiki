@@ -69,8 +69,8 @@ The CLI `choices=` mirrors `_BRIDGE_PHASES`, so only valid phase names are accep
 
 ## Related
 
-- [Auto-orchestration](Auto-Orchestration) — why the push surface exists and the three trigger owners (V5-5 section).
-- [Process seam](Process-Seam) — the read-only sibling for memory↔process reads.
-- [Memory↔process seam](Memory-Process-Seam) — the one-way dependency philosophy this bridge extends to writes.
-- [CI gates](CI-Gates) — `check-process-seam-import-direction` (enforces the one-way LC-8 direction, V5-5 bridge extension) and `verify-phases` (session-marker scenario integration checks).
-- [AgentM HLD — V5 unbundling](agentm-hld) — the unbundling that prompted this bridge (DC-1 deferred slice).
+- [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Orchestration) — why the push surface exists and the three trigger owners (V5-5 section).
+- [Process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Process-Seam) — the read-only sibling for memory↔process reads.
+- [Memory↔process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Memory-Process-Seam) — the one-way dependency philosophy this bridge extends to writes.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — `check-process-seam-import-direction` (enforces the one-way LC-8 direction, V5-5 bridge extension) and `verify-phases` (session-marker scenario integration checks).
+- [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) — the unbundling that prompted this bridge (DC-1 deferred slice).

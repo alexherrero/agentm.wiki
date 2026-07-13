@@ -1,6 +1,6 @@
 # Design governance reference — `governs:` frontmatter + resolver
 
-This is the AG-track substrate for grounding the loop (design-doc §6): a small frontmatter convention on living designs, plus a resolver ([`scripts/governs_resolver.py`](https://github.com/alexherrero/agentm/blob/main/scripts/governs_resolver.py)) that answers *"which living design governs this file or area?"* by reading the local repo's `wiki/designs/` frontmatter. The crickets `find_governing_design.py` bridge targets this module's contract, exactly as `find_capability.py` targets [`capability_resolver.py`](Capability-Resolver). It is stdlib-only, never imports design or plugin code, and fails safe to `greenfield` on any absence.
+This is the AG-track substrate for grounding the loop (design-doc §6): a small frontmatter convention on living designs, plus a resolver ([`scripts/governs_resolver.py`](https://github.com/alexherrero/agentm/blob/main/scripts/governs_resolver.py)) that answers *"which living design governs this file or area?"* by reading the local repo's `wiki/designs/` frontmatter. The crickets `find_governing_design.py` bridge targets this module's contract, exactly as `find_capability.py` targets [`capability_resolver.py`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver). It is stdlib-only, never imports design or plugin code, and fails safe to `greenfield` on any absence.
 
 ## ⚡ Quick Reference
 
@@ -36,7 +36,7 @@ Every living design under `wiki/designs/` carries machine-readable altitude + ow
 | `kind:` | any artifact | artifact type: `design` \| `research` | no (metadata; keeps `research/` separate from `design`) |
 | `shape:` | **primitives only** | Axis-A SHAPE: `skill · hook · agent · slash-command · persona · script · service` | no |
 
-> **`shape:` is not stamped on design docs.** It is the Pillar-1 SHAPE axis for *host-loaded primitives* (a skill, a hook, an agent def). A design document is not a host-loaded primitive, so it carries no honest `shape:` value — the key is defined here for the primitives the spine classifies, never overloaded onto `kind:`. See the [AgentM HLD](agentm-hld) classification spine.
+> **`shape:` is not stamped on design docs.** It is the Pillar-1 SHAPE axis for *host-loaded primitives* (a skill, a hook, an agent def). A design document is not a host-loaded primitive, so it carries no honest `shape:` value — the key is defined here for the primitives the spine classifies, never overloaded onto `kind:`. See the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) classification spine.
 
 ### The `area:` vocabulary (two-level `<root>/<domain>`)
 
@@ -93,7 +93,7 @@ Low-level scan of `wiki/designs/**/*.md`, one `GovernsEntry(pattern, design, are
 
 ## Design constraints
 
-Mirrors [`capability_resolver.py`](Capability-Resolver), all non-negotiable:
+Mirrors [`capability_resolver.py`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver), all non-negotiable:
 
 - **One-directional** — reads frontmatter as *data*; never imports design or plugin code (designs are markdown — nothing to import).
 - **Fail-safe** — `greenfield` is the safe default; never raises on absence.
@@ -102,4 +102,4 @@ Mirrors [`capability_resolver.py`](Capability-Resolver), all non-negotiable:
 
 ## See also
 
-[Capability resolver](Capability-Resolver) · [AgentM HLD](agentm-hld) · [Foundations](agentm-foundations-hld) · [CI gates](CI-Gates)
+[Capability resolver](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver) · [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) · [Foundations](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld) · [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates)

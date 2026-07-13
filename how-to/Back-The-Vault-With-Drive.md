@@ -1,7 +1,7 @@
 # How to back the vault with Google Drive
 
 > [!NOTE]
-> **Part of** the [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — Drive is the design's **simple mode**.
+> **Part of** the [Vault Storage & Presentation Design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-vault-storage-presentation) — Drive is the design's **simple mode**.
 > **Goal:** Back up the Obsidian vault and sync it across your devices with Google Drive, with sync running in the background.
 > **Prereqs:** Google Drive for Desktop installed and signed in; Obsidian on each device.
 
@@ -12,13 +12,13 @@ By default a vault lives only on the machine that created it — it isn't backed
 
 Drive's appeal is that sync needs no setup: drop the vault in your Drive folder and every signed-in device sees the changes, with nothing to run and normal mobile access through the Drive app. The cost is that Drive keeps no real history; if that matters, a git-backed vault is the alternative (manual today, turnkey once [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) ships) — a short summary of what you trade is in [Drive's trade-offs](#drives-trade-offs-and-keeping-git-alongside) below.
 
-Obsidian itself is a separate, optional add-on that sits on top of *either* a Drive- or git-backed vault — see [Set up Obsidian on the vault](Use-Obsidian-With-The-Vault). This page only sets up the Drive transport.
+Obsidian itself is a separate, optional add-on that sits on top of *either* a Drive- or git-backed vault — see [Set up Obsidian on the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Use-Obsidian-With-The-Vault). This page only sets up the Drive transport.
 
 ## Prerequisites
 
 - Google Drive for Desktop, installed and signed in, with a synced *My Drive* on each computer.
 - Your vault folder (the directory holding the markdown).
-- *Optional:* Obsidian on each device, if you want the Obsidian view ([Set up Obsidian on the vault](Use-Obsidian-With-The-Vault)) — the vault syncs with or without it.
+- *Optional:* Obsidian on each device, if you want the Obsidian view ([Set up Obsidian on the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Use-Obsidian-With-The-Vault)) — the vault syncs with or without it.
 
 ## Steps
 
@@ -50,7 +50,7 @@ Obsidian itself is a separate, optional add-on that sits on top of *either* a Dr
    ls ~/.agentm/memory/_meta/    # the index lives here, on this machine only
    ```
 
-5. **(Optional) Open the vault in Obsidian** on this computer: *Open folder as vault* → select the folder you moved into *My Drive*. Do this only if you use Obsidian ([Set up Obsidian on the vault](Use-Obsidian-With-The-Vault)); the vault syncs regardless.
+5. **(Optional) Open the vault in Obsidian** on this computer: *Open folder as vault* → select the folder you moved into *My Drive*. Do this only if you use Obsidian ([Set up Obsidian on the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Use-Obsidian-With-The-Vault)); the vault syncs regardless.
 
 6. **Add your other devices.** On each other computer: install Drive for Desktop, sign in, and let *My Drive* finish syncing — that propagates the vault. On phones: install the Google Drive app to sync the folder. To read the vault on a device, open the synced folder in Obsidian (or any editor) — optional, per step 5.
 
@@ -84,7 +84,7 @@ It (a) lists each Drive `(conflicted copy)` sibling and removes it once you've m
 
 ## Related
 
-- [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — where Drive sits as the design's simple mode, and the full reasoning for one transport per folder.
+- [Vault Storage & Presentation Design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-vault-storage-presentation) — where Drive sits as the design's simple mode, and the full reasoning for one transport per folder.
 - [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) — the forthcoming git-backed option: history, off-device backup, and a chat propose-via-PR path.
-- [Memory↔Storage Seam](memory-storage-seam) — why the search index is device-local (`~/.agentm/memory/_meta/`), so Drive never touches it.
-- [Installer CLI reference](Installer-CLI) — the `agentm_config.py` config CLI used in step 3 (the `--vault-path` setter).
+- [Memory↔Storage Seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/memory-storage-seam) — why the search index is device-local (`~/.agentm/memory/_meta/`), so Drive never touches it.
+- [Installer CLI reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI) — the `agentm_config.py` config CLI used in step 3 (the `--vault-path` setter).

@@ -6,7 +6,7 @@
 
 ## Before you start (all surfaces)
 
-Every surface pastes in the same context payload: [`templates/agentmemory-context.md`](https://github.com/alexherrero/agentm/blob/main/templates/agentmemory-context.md#L19). Copy its body starting at line 19 (`# Using my Agent Memory`) through the end, and skip the leading HTML comment — that part is operator-only notes. For what each section of the payload means, see the [AgentMemory context payload reference](AgentMemory-Context-Payload).
+Every surface pastes in the same context payload: [`templates/agentmemory-context.md`](https://github.com/alexherrero/agentm/blob/main/templates/agentmemory-context.md#L19). Copy its body starting at line 19 (`# Using my Agent Memory`) through the end, and skip the leading HTML comment — that part is operator-only notes. For what each section of the payload means, see the [AgentMemory context payload reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/AgentMemory-Context-Payload).
 
 Prereq for the Google-Drive surfaces: the vault is synced to Google Drive, and you're signed into the **Google account that owns it**.
 
@@ -61,4 +61,4 @@ It passes when the agent reaches the vault — a Drive search on Claude.ai, a fi
 
 ## Related
 
-- [AgentMemory context payload](AgentMemory-Context-Payload) — reference for the payload's sections.
+- [AgentMemory context payload](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/AgentMemory-Context-Payload) — reference for the payload's sections.

@@ -1,19 +1,3 @@
----
-parent: memoryvault.md
-part_slug: recall-loop
-title: "Recall hooks + recall engine"
-status: pending
-visibility: published
-author: Alex Herrero
-contributors: []
-created: 2026-05-15
-updated: 2026-05-15
-last_major_revision: 2026-05-15
-dependencies: [write-primitives]
-estimated_scope: L
-prd:
-project:
----
 
 # Recall hooks + recall engine
 

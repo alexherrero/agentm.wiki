@@ -1,15 +1,3 @@
----
-title: "MemoryVault — Permanent agent memory via Obsidian-vault-folder + reflection sidecar"
-status: launched
-kind: design
-area: agentm/vault-taxonomy
-parent: agentm-memory-system.md
-children: [memoryvault/parts/write-primitives.md, memoryvault/parts/recall-loop.md, memoryvault/parts/reflection-and-recovery.md, memoryvault/parts/idea-ledger.md, memoryvault/parts/seed-pass.md, memoryvault/parts/discovery-mining.md]
-visibility: published
-author: Alex Herrero
-created: 2026-05-15
-updated: 2026-06-25
----
 
 # MemoryVault — Permanent agent memory via Obsidian-vault-folder + reflection sidecar
 

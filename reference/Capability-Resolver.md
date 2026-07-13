@@ -156,6 +156,6 @@ Versions with fewer components are zero-padded before comparison: `1.2` is treat
 
 ## Related
 
-- [CI gates](CI-Gates) — the test gate (`scripts/test_capability_resolver.py`, 32 tests) runs in `check-all.sh`.
-- [Auto-orchestration](Auto-Orchestration) — the runtime that will consume `capability_available` to gate enhances-declared skill dispatch.
-- [AgentM HLD — V5 unbundling](agentm-hld) — the decision that established plugins as the soft-composition surface.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — the test gate (`scripts/test_capability_resolver.py`, 32 tests) runs in `check-all.sh`.
+- [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Orchestration) — the runtime that will consume `capability_available` to gate enhances-declared skill dispatch.
+- [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) — the decision that established plugins as the soft-composition surface.

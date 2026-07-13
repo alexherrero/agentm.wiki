@@ -1,16 +1,5 @@
----
-title: goal contract — design
-status: launched
-kind: design
-scope: feature
-area: agentm/personas
-governs: []
-parent: agentm-hld.md
-seeded: 2026-06-26
-approved: 2026-06-26
----
 
-> **A /goal is a persona pursuing an objective on the host's built-in autonomous run — Claude Code's `/goal`, Antigravity's Agent Manager — under the contract no host provides: a checkable definition of *done* and clear stop conditions.** The host runs the loop; this design adds the guardrails — parent [agentm HLD](agentm-hld).
+> **A /goal is a persona pursuing an objective on the host's built-in autonomous run — Claude Code's `/goal`, Antigravity's Agent Manager — under the contract no host provides: a checkable definition of *done* and clear stop conditions.** The host runs the loop; this design adds the guardrails — parent [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld).
 
 # AgentM Goal Contract Design
 
@@ -18,7 +7,7 @@ approved: 2026-06-26
 
 Both hosts already run goals autonomously. Claude Code has a built-in `/goal [condition]` that loops across turns until a separate evaluator says the condition holds; Antigravity's Agent Manager drives a multi-step agent through a plan until it reports finished. The loop, the cross-turn persistence, even — on Claude — an evaluator-checked completion string are the host's. What no host provides is the *contract* that makes an unattended run trustworthy, and that gap is what this design fills.
 
-The persona goal mode is named in four roster rows of the [personas](agentm-personas) design and listed as a [runner](agentm-runner) consumer, but the contract is specified nowhere — the design-critique rated that absence the highest runtime risk. The contract is what the host loop is blind to: how a run decides it is **done** (a checkable success criterion, deterministic gates first), what **stops** it, and what keeps it from **grading its own work too leniently**. agentm adds these on top of the host's run, the way the [runner](agentm-runner) adds vault-safe writes on top of the host's built-in scheduler.
+The persona goal mode is named in four roster rows of the [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas) design and listed as a [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner) consumer, but the contract is specified nowhere — the design-critique rated that absence the highest runtime risk. The contract is what the host loop is blind to: how a run decides it is **done** (a checkable success criterion, deterministic gates first), what **stops** it, and what keeps it from **grading its own work too leniently**. agentm adds these on top of the host's run, the way the [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner) adds vault-safe writes on top of the host's built-in scheduler.
 
 ## Overview
 
@@ -26,13 +15,13 @@ A goal run is the host's autonomous loop wrapped in agentm's contract: a falsifi
 
 | The host provides | agentm adds — the contract |
 |---|---|
-| the autonomous loop + cross-turn persistence (Claude Code's `/goal [condition]`; Antigravity's Agent Manager + plan/task-list) | a **falsifiable objective** at intake, and the [`done`](agentm-opinions-and-gates) opinion as the **success criterion** (deterministic gates first) |
+| the autonomous loop + cross-turn persistence (Claude Code's `/goal [condition]`; Antigravity's Agent Manager + plan/task-list) | a **falsifiable objective** at intake, and the [`done`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinions-and-gates) opinion as the **success criterion** (deterministic gates first) |
 | a turn-or-condition stop (Claude evaluates a typed string; Antigravity demonstrates completion via a Walkthrough) | **anti-gaming** — an uneditable done-check, and completion confirmed by a cold [`/review`](https://github.com/alexherrero/crickets/wiki/crickets-code-review) |
 | cost + turn limits (`max_turns`, `max_budget_usd`, advisory `task_budget`; Antigravity's Sprint quota) | a **convergence bound** — an iteration cap + an optional deadline — and a session sentinel for crash-resume |
 | per-agent model pinning (a dropdown, or a `/model` nudge) | **persona → model + effort** binding applied at activation |
 | — | the **four-exit** stop taxonomy and durable on-disk **self-replanning** state |
 
-![A goal run is the host's autonomous loop wrapped by agentm's contract: a falsifiable objective + a stop bound (iterations, deadline) feed the host's run (Claude /goal or Antigravity Agent Manager); agentm wraps each turn with a limit check, a safety pre-check, and a verify against an uneditable done-check, exiting on one of four conditions — done (confirmed by a cold /review), limit-reached, stuck, or needs-operator-decision](diagrams/agentm-goal-contract.svg)
+![A goal run is the host's autonomous loop wrapped by agentm's contract: a falsifiable objective + a stop bound (iterations, deadline) feed the host's run (Claude /goal or Antigravity Agent Manager); agentm wraps each turn with a limit check, a safety pre-check, and a verify against an uneditable done-check, exiting on one of four conditions — done (confirmed by a cold /review), limit-reached, stuck, or needs-operator-decision](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/agentm-goal-contract.svg)
 
 *The host runs the loop; agentm wraps each turn — a limit check, a success check the agent cannot edit, and four ways out, one confirmed by a cold `/review`.*
 
@@ -40,10 +29,10 @@ A goal run is the host's autonomous loop wrapped in agentm's contract: a falsifi
 
 ### Riding the host run — two ways
 
-agentm ships no `/goal` command: the roadmap records one as not-added, and Claude Code already owns `/goal`. agentm's contribution is the **goal launch mode** a persona declares in its `modes:` axis ([persona activation](agentm-persona-activation)), which rides the host's autonomous run two sanctioned ways:
+agentm ships no `/goal` command: the roadmap records one as not-added, and Claude Code already owns `/goal`. agentm's contribution is the **goal launch mode** a persona declares in its `modes:` axis ([persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation)), which rides the host's autonomous run two sanctioned ways:
 
 - **In a session** — an interactive session puts on a goal-mode persona and pursues the objective without waiting per-turn, until it stops. On Claude this can hand the falsifiable condition to the native `/goal` and let its evaluator-loop be the heartbeat; on Antigravity it rides the Agent-Manager loop. The model is advisory here (the host can nudge `/model`). This path inherits `/work`'s safety pre-check and iteration cap but not the runner's watchdog, so an in-session goal is the less-guarded realization — bounded by the iteration cap and operator attention.
-- **As a runner job** — an unattended goal-run rides the [runner](agentm-runner) (`.harness/jobs/<name>.yaml`), under its watchdog and crash-resume. ([persona activation](agentm-persona-activation)'s "/goal runner" is this realization.)
+- **As a runner job** — an unattended goal-run rides the [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner) (`.harness/jobs/<name>.yaml`), under its watchdog and crash-resume. ([persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation)'s "/goal runner" is this realization.)
 
 The plumbing also allows a sub-agent dispatch, but a one-shot return fights open-ended pursuit, so the in-session and runner-job paths are the two sanctioned realizations.
 
@@ -51,11 +40,11 @@ The plumbing also allows a sub-agent dispatch, but a one-shot return fights open
 
 - **Objective** — the operator states a falsifiable goal directly: the un-decomposed analogue of a `PLAN.md`. An objective whose success cannot be made executable is refused at intake, the way [`/work`](https://github.com/alexherrero/crickets/wiki/crickets-development-lifecycle) halts on an unverifiable task.
 - **Bound** — a convergence ceiling: an **iteration cap** (a whole-goal `--max-iterations` plus the inherited five-per-gate cap) and an optional **deadline**. Cost is the host's account-level concern (`max_budget_usd`, the Sprint quota); a goal carries no per-goal token budget. A session sentinel makes a crash resumable, so it re-runs the in-flight iteration safely.
-- **Success** — the [`done`](agentm-opinions-and-gates) opinion by default (its deterministic check battery plus the written completeness conventions), or an operator `--accept` executable test. Deterministic gates run first; the judgment augments them.
+- **Success** — the [`done`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinions-and-gates) opinion by default (its deterministic check battery plus the written completeness conventions), or an operator `--accept` executable test. Deterministic gates run first; the judgment augments them.
 - **Stop** — exactly four exits (below).
 - **The loop** — one iteration (below).
 - **Report** — the [digest](https://github.com/alexherrero/crickets/wiki/crickets-reporting) when the runner backgrounds it; a ≤5-bullet end-of-run summary in a live session, whose required line is *why it stopped*.
-- **Persona + tier** — a goal is always a persona in goal mode; the tier resolves through [model + effort routing](agentm-model-effort-routing) at adoption, and the brain ([memory system](agentm-memory-system)) composes beneath every run.
+- **Persona + tier** — a goal is always a persona in goal mode; the tier resolves through [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing) at adoption, and the brain ([memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)) composes beneath every run.
 
 ### The loop — one iteration
 
@@ -85,7 +74,7 @@ These are the graceful terminations. An uncaught crash with no resume is out of 
 The host loop pursues the objective but is blind to whether the success check is honest: an autonomous run that grades its own work could weaken its own check to pass. No host guards this. Two invariants close it (operator ruling):
 
 - **The done-check is uneditable by the running agent.** The running agent reads the success criterion and cannot rewrite it — the same rule that forbids a runner editing a test to make it pass.
-- **Completion routes through `/review`.** A goal reports done only after a cold [Reviewer](agentm-personas) sub-agent confirms it.
+- **Completion routes through `/review`.** A goal reports done only after a cold [Reviewer](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas) sub-agent confirms it.
 
 The done-check binds the runner; the cold `/review` rides the persona-activation sub-agent dispatch. Until that chain ships, both are a design contract the runner build must honor, not yet a runtime guard — except for the Decide step itself (loop step 7 below), which now enforces both invariants mechanically in isolation: see the amendment log.
 
@@ -94,18 +83,18 @@ The done-check binds the runner; the cold `/review` rides the persona-activation
 - **vs the host autonomous run** (Claude `/goal`, Antigravity Agent Manager) — the host runs the loop and, on Claude, checks a typed completion string; agentm supplies the falsifiable objective, the deterministic-gates-first success check, the convergence bound, and the persona binding. The goal mode rides the host run; it does not reimplement it.
 - **vs [`/work`](https://github.com/alexherrero/crickets/wiki/crickets-development-lifecycle)** — `/work` is bounded by its finite task list (done = the last task checked); a goal owns and re-plans its work and decides done by this contract. A goal reuses `/work`'s autonomy doctrine, safety pre-check, five-per-gate cap, and verify shape, and adds self-planning plus the convergence bound.
 - **vs `/loop`** — both are open-ended, in different shapes: a `/loop` repeats a fixed step on a cadence and never finishes; a goal converges and stops when the objective is met. A backgrounded `/loop` needs a live session; a backgrounded goal rides the runner.
-- **vs the [runner](agentm-runner)** — the runner is the substrate a goal run consumes one-way (its watchdog, sentinel, and digest); the goal mode is the consumer.
+- **vs the [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner)** — the runner is the substrate a goal run consumes one-way (its watchdog, sentinel, and digest); the goal mode is the consumer.
 - **vs interactive** — interactive waits for the human each turn; a goal runs until it stops.
 - **crickets stays the consumer** — `/work`'s "runnable one-off / loop / goal" framing references this agentm contract; it does not own it (the one-way crickets → agentm dependency).
 
 ## Dependencies
 
-- **composes the [runner](agentm-runner)** — the watchdog · sentinel · digest for an unattended goal-run.
-- **requests [`done`](agentm-opinions-and-gates)** — the success criterion, resolved through the [opinion registry](agentm-opinion-registry).
+- **composes the [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner)** — the watchdog · sentinel · digest for an unattended goal-run.
+- **requests [`done`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinions-and-gates)** — the success criterion, resolved through the [opinion registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinion-registry).
 - **routes completion through crickets [`/review`](https://github.com/alexherrero/crickets/wiki/crickets-code-review)** — the cold adversarial confirm.
-- **runs as a persona in goal mode** — the `modes:` axis + the tier binding ([persona activation](agentm-persona-activation), [model + effort routing](agentm-model-effort-routing)); the brain ([memory system](agentm-memory-system)) beneath.
+- **runs as a persona in goal mode** — the `modes:` axis + the tier binding ([persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation), [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing)); the brain ([memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)) beneath.
 - **generalizes crickets [`/work`](https://github.com/alexherrero/crickets/wiki/crickets-development-lifecycle)** — reuses its autonomy doctrine, safety pre-check, and verify shape.
-- Points up at the [agentm HLD](agentm-hld) §Personas.
+- Points up at the [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) §Personas.
 
 ## Migrations
 
@@ -141,8 +130,8 @@ The done-check binds the runner; the cold `/review` rides the persona-activation
 ## References
 
 - **The precedent to generalize:** crickets [`/work`](https://github.com/alexherrero/crickets/wiki/crickets-development-lifecycle) — the plan-driven autonomous loop (autonomy doctrine, safety pre-check, five-per-gate cap, verify-first)
-- **Composes:** [runner](agentm-runner) (watchdog · sentinel · digest) · [`done`](agentm-opinions-and-gates) via the [opinion registry](agentm-opinion-registry) · crickets [`/review`](https://github.com/alexherrero/crickets/wiki/crickets-code-review) (the cold confirm) · [model + effort routing](agentm-model-effort-routing) (the tier) · the brain ([memory system](agentm-memory-system))
-- **Up:** [agentm HLD](agentm-hld) §Personas · [persona activation](agentm-persona-activation) (goal is one of its four launch modes)
+- **Composes:** [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner) (watchdog · sentinel · digest) · [`done`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinions-and-gates) via the [opinion registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinion-registry) · crickets [`/review`](https://github.com/alexherrero/crickets/wiki/crickets-code-review) (the cold confirm) · [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing) (the tier) · the brain ([memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system))
+- **Up:** [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) §Personas · [persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation) (goal is one of its four launch modes)
 - **Driver:** crickets [development-lifecycle](https://github.com/alexherrero/crickets/wiki/crickets-development-lifecycle) (references this contract; does not own it)
 - DESIGN-CRITIQUE **W10** (the anti-gaming gap) · ROADMAP-DELTA **research-goal-semantics**
 

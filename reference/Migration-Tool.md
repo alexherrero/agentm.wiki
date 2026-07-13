@@ -31,12 +31,12 @@ migrate-to-user-scope.ps1 [-Apply | -Rollback | -Cleanup] [OTHER OPTIONS] [-Targ
 | `--rollback` | `-Rollback` | Reverse a prior migration via `.agentm-migrate-record.json`. Restores `safe_to_migrate` entries from source clones; restores `force_migrated` entries from `.agentm-migrate-backup/`; removes the record + backup directory on full restore. Idempotent — re-running rollback after rollback is a no-op (record is gone). |
 | `--cleanup` | `-Cleanup` | Opt-in destructive removal of empty `.claude/{skills,hooks,agents,commands}/` subdirs after byte-identical verification. **Shape-agnostic**: any non-symlink non-dotfile content remaining under those subdirs refuses cleanup (operator content with arbitrary extensions is sacred — `.py`, `.txt`, files with no extension all protected). |
 | `--force` | `-Force` | When used with `--apply`: migrate `operator_edited` files anyway, backing them up to `.agentm-migrate-backup/<rel_path>` so rollback can restore. Without `--force`, operator-edited files are skipped (the migration tool's default protection against accidental data loss). |
-| `--no-register` | `-NoRegister` | Skip the auto-registry step at end of `--apply`. By default the migration tool auto-calls `python3 scripts/repo_registry.py register <slug> --root <target>` so the repo shows up in [`/list-plans`](Use-Auto-Context-In-Harness-Phases) + other cross-repo views. Pass `--no-register` for explicit opt-out (e.g. for ephemeral test targets). |
+| `--no-register` | `-NoRegister` | Skip the auto-registry step at end of `--apply`. By default the migration tool auto-calls `python3 scripts/repo_registry.py register <slug> --root <target>` so the repo shows up in [`/list-plans`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-Auto-Context-In-Harness-Phases) + other cross-repo views. Pass `--no-register` for explicit opt-out (e.g. for ephemeral test targets). |
 | `--registry-slug NAME` | `-RegistrySlug NAME` | Override the slug used for auto-registration. Default: inferred from `<target>/.harness/project.json`'s `vault_project` or `slug` field, with fallback to `basename <target>`. |
 | `--agentm PATH` | `-AgentmPath PATH` | Override the agentm source-clone path. Default: `~/Antigravity/agentm`. Useful for non-default dev setups. |
 | `--crickets PATH` | `-CricketsPath PATH` | Override the crickets source-clone path. Default: `~/Antigravity/crickets`. |
 | `--yes`, `-y` | `-Yes` | Skip interactive confirmation prompts. Use for CI / scripted invocations. |
-| `--ci-override` | `-CiOverride` | Allow the migration tool to run when `$CI=true` env detected. Default behavior refuses to run inside CI (CI runners use per-project installs by design per [Use-Per-Project-Install](Use-Per-Project-Install)). |
+| `--ci-override` | `-CiOverride` | Allow the migration tool to run when `$CI=true` env detected. Default behavior refuses to run inside CI (CI runners use per-project installs by design per [Use-Per-Project-Install](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-Per-Project-Install)). |
 | `--help`, `-h` | `Get-Help <script>` | Print the header help block. |
 
 `--apply`, `--rollback`, and `--cleanup` are **mutually exclusive**. Passing more than one is a usage error.
@@ -49,7 +49,7 @@ The migration tool detects 4 starting states for any given target. The current s
 |---|---|---|
 | **`no-claude`** | No `<target>/.claude/{skills,hooks,agents,commands}/` content. | Graceful no-op exit 0; suggests `bash install.sh --scope user <target>` for fresh installs. Bypassed when `--rollback` or `--cleanup` is set. |
 | **`pre-v4.3`** | `.claude/` content present + no `.claude/.agentm-install-state.json`. | Primary migrate path — classify + apply works directly. |
-| **`explicit-project`** | `.agentm-install-state.json` present with `mode=project`. | Requires explicit confirmation prompt before applying (the `mode=project` setting may be intentional per [Use-Per-Project-Install](Use-Per-Project-Install)). Skipped under `--yes`. |
+| **`explicit-project`** | `.agentm-install-state.json` present with `mode=project`. | Requires explicit confirmation prompt before applying (the `mode=project` setting may be intentional per [Use-Per-Project-Install](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-Per-Project-Install)). Skipped under `--yes`. |
 | **`already-user`** | `.agentm-install-state.json` present with `mode=user`. | Graceful no-op exit 0; "already user-scope; nothing to migrate." Bypassed when `--rollback` or `--cleanup` is set. |
 
 ## Classification matrix
@@ -137,8 +137,8 @@ Action kinds:
 
 ## Related
 
-- [Use-Per-Project-Install](Use-Per-Project-Install) — when to deliberately keep `--scope project` and not run the migration tool
-- [Install-Into-Project](Install-Into-Project) — the default install workflow
-- [Installer-CLI](Installer-CLI) — `install.sh` flag reference
-- [Memory-storage seam design](memory-storage-seam) — the dev-setup invisibility policy (a load-bearing assumption it preserves)
+- [Use-Per-Project-Install](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-Per-Project-Install) — when to deliberately keep `--scope project` and not run the migration tool
+- [Install-Into-Project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Install-Into-Project) — the default install workflow
+- [Installer-CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Installer-CLI) — `install.sh` flag reference
+- [Memory-storage seam design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/memory-storage-seam) — the dev-setup invisibility policy (a load-bearing assumption it preserves)
 - `lib/install/python/install_migrate.py` — the primitive that powers all four modes

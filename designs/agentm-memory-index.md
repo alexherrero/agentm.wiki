@@ -1,17 +1,5 @@
----
-title: memory index — design
-status: launched
-kind: design
-scope: feature
-area: agentm/memory-index
-governs:
-  - harness/skills/memory/scripts/vec_index.py
-parent: agentm-hld.md
-seeded: 2026-06-26
-approved: 2026-06-26
----
 
-> **The memory index (V6-11) is the SQLite metadata table that lets recall filter by `kind`, `project`, `tag`, and `status` in one query alongside the vector search — replacing the grep-over-frontmatter pass.** **Built 2026-07-06.** It lifts the queued V6 plan into a tracked design, reconciled to the built index and extended with the fingerprint column + two new memory kinds; parent [agentm HLD](agentm-hld), sibling to [memory system](agentm-memory-system).
+> **The memory index (V6-11) is the SQLite metadata table that lets recall filter by `kind`, `project`, `tag`, and `status` in one query alongside the vector search — replacing the grep-over-frontmatter pass.** **Built 2026-07-06.** It lifts the queued V6 plan into a tracked design, reconciled to the built index and extended with the fingerprint column + two new memory kinds; parent [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld), sibling to [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system).
 
 # AgentM Memory Index Design
 
@@ -33,7 +21,7 @@ Markdown stays the source of truth. The index is a derived, device-local cache t
 
 ### What is built today
 
-The index is real and device-local (the [memory system](agentm-memory-system)'s local-index tier, never synced):
+The index is real and device-local (the [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)'s local-index tier, never synced):
 
 - **`vec_index.py`** — a `entries` vec0 virtual table (`FLOAT[1024]`) plus a metadata table **`entry_meta(rowid, path, updated_at, indexed_at)` — four columns**, joined to the vectors by `rowid`. It has a JSONL embedding queue, an async drain, drift detection (the source of `indexed_at`), and a dimension-mismatch `rebuild_index`.
 - **`recall.py`** — the recall loop: tokenize → vector search → drift-check-and-drop → grep over slug, tags, title, and the first 500 chars → merge (`sim × 0.85 + keyword × 0.05`) → top-5. It graceful-degrades to grep-only when sqlite-vec or embeddings are absent.
@@ -76,27 +64,27 @@ The **`fingerprint`** is a real column — a join/lookup key the diagnostics lad
 
 ### The DerivedMaintenance relationship
 
-The [memory system](agentm-memory-system) reserves a `DerivedMaintenance` extension point for exactly this kind of derived index (it points the reader at the storage seam, though the seam text does not yet carry the reservation), and nothing implements it yet — the built `vec_index.py` is a parallel working implementation. This slice **builds on `vec_index.py`** (its drain, drift detection, and rebuild already work) and names `DerivedMaintenance` as the contract it eventually satisfies, with a re-audit trigger so the reconciliation stays on record.
+The [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) reserves a `DerivedMaintenance` extension point for exactly this kind of derived index (it points the reader at the storage seam, though the seam text does not yet carry the reservation), and nothing implements it yet — the built `vec_index.py` is a parallel working implementation. This slice **builds on `vec_index.py`** (its drain, drift detection, and rebuild already work) and names `DerivedMaintenance` as the contract it eventually satisfies, with a re-audit trigger so the reconciliation stays on record.
 
 ### The boundary
 
-- **vs [memory system](agentm-memory-system)** — the memory system owns the recall loop, the capture path, the tiers, the local-index tier, and the `DerivedMaintenance` extension point; this design is the indexed-recall slice it marks designed-for (the V6 milestone), specifying the metadata table + the hybrid query, and a future `DerivedMaintenance` implementer.
-- **vs [storage seam](memory-storage-seam)** — the seam owns the read/write verbs, the `Locator` guards, and the T1/T2/T3 ownership tiers; this index is a derived device-local cache the recall path reads, beneath that contract.
+- **vs [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)** — the memory system owns the recall loop, the capture path, the tiers, the local-index tier, and the `DerivedMaintenance` extension point; this design is the indexed-recall slice it marks designed-for (the V6 milestone), specifying the metadata table + the hybrid query, and a future `DerivedMaintenance` implementer.
+- **vs [storage seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/memory-storage-seam)** — the seam owns the read/write verbs, the `Locator` guards, and the T1/T2/T3 ownership tiers; this index is a derived device-local cache the recall path reads, beneath that contract.
 - **vs the rest of V6** — V6-11 is the metadata table only. The hybrid-rank engine (V6-3, RRF over BM25 + vector), the typed-entity graph (V6-2), and chunking (V6-10) stay deferred; this slice is pulled forward on its own because its dependents need structured filtering; ranking stays deferred.
 
 ## Dependencies
 
 - **extends the built index** — `vec_index.py` (the table + drain + rebuild) and `recall.py` (the query path).
-- **rides the [memory system](agentm-memory-system)'s local-index tier** (device-local, never synced); a future `DerivedMaintenance` implementer (the extension point memory-system reserves).
+- **rides the [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)'s local-index tier** (device-local, never synced); a future `DerivedMaintenance` implementer (the extension point memory-system reserves).
 - **feeds [diagnostics](https://github.com/alexherrero/crickets/wiki/crickets-diagnostics)** (the `failure-incident` kind + the `fingerprint` recall ladder); the `session-cost` kind is vestigial (see below) — [token-audit](https://github.com/alexherrero/crickets/wiki/crickets-token-audit) no longer consumes it, now that `PLAN-observability-ledger` has landed.
 - **composes [privacy](https://github.com/alexherrero/crickets/wiki/crickets-privacy)** — the mandatory scrub on a `failure-incident` write.
-- Points up at the [agentm HLD](agentm-hld) §Memory; the recall loop + tiers are the [memory system](agentm-memory-system).
+- Points up at the [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) §Memory; the recall loop + tiers are the [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system).
 
 ## Migrations
 
 - **This is a lift.** The canonical V6-11 contract lived only in the queued V6 plan in the vault (`_harness/ROADMAP-AgentMemoryV6.md`). This design migrates it into the governed tree, reconciled to current truth. **Re-read the live source at fold** in case it drifted since it was queued — the schema here is reconciled from the queued spec plus the AG-added axes.
 - **Additive migration only.** The built `entry_meta` is four columns; the migration is `ALTER TABLE ADD COLUMN` (idempotent, guarded), back-filled on the next `full-sync`. A clean-slate `CREATE TABLE` would mis-describe current truth and risk a drop-and-recreate.
-- **At lift (docs):** add the `agentm/memory-index` area to the area-taxonomy; have [memory system](agentm-memory-system) point to this slice as the V6-11 specification; downgrade the dependents' status language from "designed" to "blocked on V6-11" where they don't already say so (the runner already does).
+- **At lift (docs):** add the `agentm/memory-index` area to the area-taxonomy; have [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) point to this slice as the V6-11 specification; downgrade the dependents' status language from "designed" to "blocked on V6-11" where they don't already say so (the runner already does).
 
 ## Risks & open questions
 
@@ -119,9 +107,9 @@ The [memory system](agentm-memory-system) reserves a `DerivedMaintenance` extens
 
 - **Lifted from:** the queued V6 plan (`_harness/ROADMAP-AgentMemoryV6.md` — the V6-11 metadata-table spec)
 - **Extends (built):** `harness/skills/memory/scripts/vec_index.py` (the four-column `entry_meta` + `entries` + drain + rebuild) · `recall.py` (the five-step loop + the `sim × 0.85 + keyword × 0.05` merge)
-- **Composes:** [memory system](agentm-memory-system) (the recall loop + tiers + the local-index tier + the `DerivedMaintenance` reservation) · [storage seam](memory-storage-seam) (the read/write verbs + ownership tiers) · [privacy](https://github.com/alexherrero/crickets/wiki/crickets-privacy) (the failure-incident scrub)
-- **Consumers:** [diagnostics](https://github.com/alexherrero/crickets/wiki/crickets-diagnostics) (the `failure-incident` + `fingerprint` recall ladder) · the [runner](agentm-runner) health-check report. `session-cost` is vestigial — see the kinds section above.
-- **Up:** [agentm HLD](agentm-hld) §Memory · [memory system](agentm-memory-system) (the V6 indexed-recall trajectory)
+- **Composes:** [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) (the recall loop + tiers + the local-index tier + the `DerivedMaintenance` reservation) · [storage seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/memory-storage-seam) (the read/write verbs + ownership tiers) · [privacy](https://github.com/alexherrero/crickets/wiki/crickets-privacy) (the failure-incident scrub)
+- **Consumers:** [diagnostics](https://github.com/alexherrero/crickets/wiki/crickets-diagnostics) (the `failure-incident` + `fingerprint` recall ladder) · the [runner](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-runner) health-check report. `session-cost` is vestigial — see the kinds section above.
+- **Up:** [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) §Memory · [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) (the V6 indexed-recall trajectory)
 
 ## Amendment log
 

@@ -1,9 +1,9 @@
 # How to set up Obsidian on the vault
 
 > [!NOTE]
-> **Part of** the [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — the optional presentation layer over either transport.
+> **Part of** the [Vault Storage & Presentation Design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-vault-storage-presentation) — the optional presentation layer over either transport.
 > **Goal:** Set up a comfortable Obsidian configuration over the vault — the right plugins, settings, and templates — so notes read and link well.
-> **Prereqs:** Obsidian installed; the vault already backed by a transport ([vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) or [Back the vault with Google Drive](Back-The-Vault-With-Drive)).
+> **Prereqs:** Obsidian installed; the vault already backed by a transport ([vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) or [Back the vault with Google Drive](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Back-The-Vault-With-Drive)).
 
 The vault is a folder of markdown, so you can read and edit it with any text editor, the CLI, or a chat connector. Obsidian is an optional app on top of that folder: it adds a linked-notes view — graph, live backlinks, and Dataview dashboards — that makes a growing vault easier to navigate. The memory engine already writes the frontmatter and `[[wikilinks]]` Obsidian reads, so most of the value is there the moment you open the folder.
 
@@ -12,7 +12,7 @@ Obsidian sits on top of whichever transport you chose — git or Drive — and w
 ## Prerequisites
 
 - Obsidian installed (desktop; mobile optional).
-- The vault folder, already (optionally) backed by [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) or [Back the vault with Google Drive](Back-The-Vault-With-Drive).
+- The vault folder, already (optionally) backed by [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) or [Back the vault with Google Drive](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Back-The-Vault-With-Drive).
 
 ## Steps
 
@@ -47,7 +47,7 @@ Obsidian sits on top of whichever transport you chose — git or Drive — and w
 
 ## One vault inside another
 
-Obsidian's vault and the memory engine's vault don't have to be the same folder. Obsidian treats whichever folder you opened as the vault — the one holding `.obsidian`. The engine's vault is the folder your storage config points at ([Choose a storage backend](Choose-A-Storage-Backend)); when the installer probes for one, it looks for the `_meta/repos.json` marker, not for `.obsidian`. So the engine's folder can sit as a subtree inside a bigger Obsidian vault, and the boundary stays strict.
+Obsidian's vault and the memory engine's vault don't have to be the same folder. Obsidian treats whichever folder you opened as the vault — the one holding `.obsidian`. The engine's vault is the folder your storage config points at ([Choose a storage backend](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Choose-A-Storage-Backend)); when the installer probes for one, it looks for the `_meta/repos.json` marker, not for `.obsidian`. So the engine's folder can sit as a subtree inside a bigger Obsidian vault, and the boundary stays strict.
 
 Everything beside that subtree — personal notes, other projects — shows up in Obsidian's sidebar, search, and graph, but the engine ignores it: no reads, no writes, no indexing, no counts. Doctor checks, lint totals, and recall all scope to the engine's folder alone.
 
@@ -71,7 +71,7 @@ Obsidian adds graph view, live backlinks, and dashboards on top; pick it up when
 
 ## Related
 
-- [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — where Obsidian fits as the optional presentation layer over either transport.
-- [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) · [Back the vault with Google Drive](Back-The-Vault-With-Drive) — the transports Obsidian reads on top of.
-- [Memory↔Storage Seam](memory-storage-seam) — the storage backend Obsidian reads through.
-- [Vault lint checks](Vault-Lint-Checks) — what `/doctor` inspects on the vault (broken wikilinks, frontmatter, orphans).
+- [Vault Storage & Presentation Design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-vault-storage-presentation) — where Obsidian fits as the optional presentation layer over either transport.
+- [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) · [Back the vault with Google Drive](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Back-The-Vault-With-Drive) — the transports Obsidian reads on top of.
+- [Memory↔Storage Seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/memory-storage-seam) — the storage backend Obsidian reads through.
+- [Vault lint checks](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Vault-Lint-Checks) — what `/doctor` inspects on the vault (broken wikilinks, frontmatter, orphans).

@@ -27,8 +27,8 @@
 
 4. **Apply fixes by hand.** Edit the flagged entries yourself. The lint applies nothing — every suggestion is advisory and operator-gated. Re-run step 1 to confirm a clean pass.
 
-For what each finding's `check_id` and `severity` mean, see [Vault lint checks](Vault-Lint-Checks).
+For what each finding's `check_id` and `severity` mean, see [Vault lint checks](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Vault-Lint-Checks).
 
 ## Related
 
-- [Vault lint checks reference](Vault-Lint-Checks) — the check catalog: id / severity / what each checks / suggested-fix shape.
+- [Vault lint checks reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Vault-Lint-Checks) — the check catalog: id / severity / what each checks / suggested-fix shape.

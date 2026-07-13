@@ -1,20 +1,3 @@
----
-parent: memoryvault.md
-part_slug: discovery-mining
-title: "Discovery + mining — transcript reflection + personal-skills indexer + internet skill-scan"
-status: pending
-visibility: published
-author: Alex Herrero
-contributors: []
-created: 2026-05-15
-updated: 2026-05-15
-last_major_revision: 2026-05-15
-dependencies: [write-primitives, recall-loop, reflection-and-recovery, idea-ledger, seed-pass]
-estimated_scope: L
-plan: "7b"
-prd:
-project:
----
 
 # Discovery + mining — transcript reflection + personal-skills indexer + internet skill-scan
 

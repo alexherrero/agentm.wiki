@@ -21,7 +21,7 @@ AgentM works best paired with [`crickets`](https://github.com/alexherrero/cricke
 
 ## 🚀 Get started
 
-AgentM installs alongside your coding agent — Claude Code or Antigravity — so you can be up and running in a few minutes. [See requirements](Compatibility).
+AgentM installs alongside your coding agent — Claude Code or Antigravity — so you can be up and running in a few minutes. [See requirements](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Compatibility).
 
 Install AgentM and crickets with the recommended configuration and a Google Drive vault:
 
@@ -36,20 +36,20 @@ bash ~/agentm/install.sh --hooks --scope user
 curl -fsSL https://raw.githubusercontent.com/alexherrero/crickets/main/bootstrap.sh | bash
 ```
 
-Step-by-step, with the vault and hooks explained: [Install machine-wide (recommended)](Install-Machine-Wide). More on the available configurations [here](Supported-Configurations).
+Step-by-step, with the vault and hooks explained: [Install machine-wide (recommended)](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Install-Machine-Wide). More on the available configurations [here](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Supported-Configurations).
 
 ## 📖 Learn more
 
 The [wiki](https://github.com/alexherrero/agentm/wiki) covers everything there is to know about AgentM. A few links to get you started.
 
-- [Why we built it](Explanation) — the problem, the solution and the reason.
-- [Architecture](Architecture) — how it's made.
-- [Reference](Reference) — fields, flags, schemas and more.
-- [What we built, when](Completed-Features) — the combined build timeline for AgentM and crickets, plus the roadmap-era-to-release-tag decoder.
+- [Why we built it](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Explanation) — the problem, the solution and the reason.
+- [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Architecture) — how it's made.
+- [Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Reference) — fields, flags, schemas and more.
+- [What we built, when](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Completed-Features) — the combined build timeline for AgentM and crickets, plus the roadmap-era-to-release-tag decoder.
 
 ## 🗂️ Browse by kind
 
-The memory vault itself is browsable by kind — every note groups into a generated Map of Content (MOC) alongside its siblings of the same kind (`fix`, `pattern`, `decision`, and dozens more), so you can scan every entry of a kind without a search. See [MOC generator](MOC-Generator) for how the pages are built, and [Kind-taxonomy registry](Kind-Taxonomy-Registry) for the kinds it recognizes.
+The memory vault itself is browsable by kind — every note groups into a generated Map of Content (MOC) alongside its siblings of the same kind (`fix`, `pattern`, `decision`, and dozens more), so you can scan every entry of a kind without a search. See [MOC generator](https://raw.githubusercontent.com/wiki/alexherrero/agentm/MOC-Generator) for how the pages are built, and [Kind-taxonomy registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/Kind-Taxonomy-Registry) for the kinds it recognizes.
 
 ---
 

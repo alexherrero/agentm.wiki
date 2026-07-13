@@ -1,14 +1,3 @@
----
-title: experience — design
-status: launched
-kind: design
-scope: feature
-area: agentm/experience
-governs: [harness/skills/memory/scripts/heat_policy.py, harness/skills/memory/scripts/reflect.py, harness/hooks/]
-parent: agentm-hld.md
-seeded: 2026-06-20
-approved: 2026-06-21
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-21) · locked 2026-06-28 (final AG design sweep).** child-design — the Experience pillar, parent [agentm HLD](agentm-hld.md); the store this lifecycle tends is the [Memory System design](agentm-memory-system.md). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). **Forward learning is now designed and built** (2026-07-07, `PLAN-wave-e-experience` task 1) — the approved-source pipeline exists, thin v1, opt-in, see its own section below. **Crystallization's digest schema + write/read primitives are now built too** (2026-07-07, `PLAN-wave-e-experience` task 2) — operator-invoked only, no automatic phase-close trigger yet, see its own bullet below. **Dreaming is now designed and built** (2026-07-07, `PLAN-wave-e-dreaming`) — fully wired end-to-end but shipped opt-in and `dry_run: true`, see its own section below. **Inbox triage — the long-promised `_inbox/` bulk-review pass — is now built too** (2026-07-11, `/memory inbox --bulk-review`, `harness/skills/memory/scripts/inbox_triage.py`) — reuses dreaming's own stage/confirm/revert-log machinery against the reflection inbox specifically, see its own bullet below. **The runner they schedule on shipped 2026-07-06** (see the [Runner design](agentm-runner.md)) — this pillar's remaining consumer (the Experience → Opinions accumulate loop's implementation) is unbuilt on its own merits, not blocked on the runner's existence.
@@ -26,7 +15,7 @@ Experience runs in **two directions**:
 - **Backward** — learning from its own past. Every finished session leaves something behind that sharpens the next. **Built today.**
 - **Forward** — learning from the world. On a schedule, when configured, the agent reaches approved sources, brings back ideas to improve itself, and surfaces them to you. **Thin v1 built, opt-in.**
 
-![Experience feeds agentm's memory from two directions — backward (reflection, built) from past sessions, forward (scheduled learning, thin v1 built) from the world — and dreaming (built, dry-run) consolidates the whole corpus into insights; the runner (built) drives the scheduled passes, and the memory sharpens Opinions over time](diagrams/agentm-experience.svg)
+![Experience feeds agentm's memory from two directions — backward (reflection, built) from past sessions, forward (scheduled learning, thin v1 built) from the world — and dreaming (built, dry-run) consolidates the whole corpus into insights; the runner (built) drives the scheduled passes, and the memory sharpens Opinions over time](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/agentm-experience.svg)
 ## Design
 
 ### Backward experience

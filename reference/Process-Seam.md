@@ -78,7 +78,7 @@ The Python module is the contract; the entrypoint is only a convenience for shel
 
 ## Related
 
-- [Memory↔process seam](Memory-Process-Seam) — why the seam exists, the one-way dependency, and the graceful-no-op philosophy.
-- [CI gates](CI-Gates) — the `check-process-seam-import-direction` gate that enforces the one-way edge.
-- [AgentMemory context payload](AgentMemory-Context-Payload) — the read-only memory contract the seam composes over.
-- [AgentM HLD — V5 unbundling](agentm-hld) — the decision that introduced the seam concept.
+- [Memory↔process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Memory-Process-Seam) — why the seam exists, the one-way dependency, and the graceful-no-op philosophy.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — the `check-process-seam-import-direction` gate that enforces the one-way edge.
+- [AgentMemory context payload](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/AgentMemory-Context-Payload) — the read-only memory contract the seam composes over.
+- [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) — the decision that introduced the seam concept.

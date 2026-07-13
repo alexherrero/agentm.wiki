@@ -11,7 +11,7 @@ The detection engine scans an unconfigured repo against 9 built-in rules. Each r
 | What's the machine-readable form? | `python3 scripts/detect_project.py <cwd> --format json` |
 | What happens in a harness repo? | `R-harness` match → `bypass` verdict (skip detection; offer legacy `.harness/` migration if present). |
 | Do rules gate which skills/hooks are present? | No. The proposal is default-all-enabled; rules only overlay a per-target rationale (DC-7). |
-| Related pages | [Configure a new project](Configure-A-New-Project), [Project config](Project-Config), [Auto-detect + auto-configure](Auto-Detect-Configure) |
+| Related pages | [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Configure-A-New-Project), [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config), [Auto-detect + auto-configure](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Detect-Configure) |
 
 ## The 9 rules
 
@@ -31,6 +31,6 @@ The rules run in registry order. `R-harness` runs first so a bypass short-circui
 
 ## Related
 
-- [Configure a new project](Configure-A-New-Project) — the operator recipe that consumes these rules.
-- [Project config](Project-Config) — where matched rationale is persisted (the `project.json` enablement block).
-- [Auto-detect + auto-configure](Auto-Detect-Configure) — why detection proposes rather than gates.
+- [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Configure-A-New-Project) — the operator recipe that consumes these rules.
+- [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config) — where matched rationale is persisted (the `project.json` enablement block).
+- [Auto-detect + auto-configure](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Detect-Configure) — why detection proposes rather than gates.

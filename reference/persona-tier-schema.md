@@ -28,8 +28,8 @@ Every file under `personas/*.md` must open with a YAML frontmatter block delimit
 | `kind` | yes | string | Must be exactly `"persona"`. |
 | `name` | yes | string | Slug identifying this persona (e.g. `brain`). |
 | `requires` | yes | list[string] | Hard substrate deps. Every entry must be the stem of a file in `scripts/` (`<stem>.py` or `<stem>.sh`). Empty list is valid. |
-| `enhances` | yes | list[string] | Soft capability deps. Any capability name is accepted; unmet entries are not errors. See [Soft-Composition](Soft-Composition). |
-| `always_load` | no | bool | Must be absent or `false`. Setting to `true` is a gate violation (see the [persona-tier design](persona-tier)). Both spellings (`always_load` and `always-load`) are checked. |
+| `enhances` | yes | list[string] | Soft capability deps. Any capability name is accepted; unmet entries are not errors. See [Soft-Composition](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Soft-Composition). |
+| `always_load` | no | bool | Must be absent or `false`. Setting to `true` is a gate violation (see the [persona-tier design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/persona-tier)). Both spellings (`always_load` and `always-load`) are checked. |
 
 ### Example: the degenerate persona (`personas/brain.md`)
 
@@ -111,7 +111,7 @@ The gate enforces two invariants (both in the `_check_one()` function in `script
 
 ## Related
 
-- [Soft-Composition](Soft-Composition) — `enhances:` field that personas reuse for optional composition.
-- [Persona tier design](persona-tier) — design decisions: DC-2 (positive-match kind), DC-3 (enhances: reuse), DC-4 (no-always-load invariant).
-- [Capability-Resolver](Capability-Resolver) — the resolver that backs `enhances:` lookups.
-- [CI-Gates](CI-Gates) — where `check-personas` appears in the gate battery.
+- [Soft-Composition](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Soft-Composition) — `enhances:` field that personas reuse for optional composition.
+- [Persona tier design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/persona-tier) — design decisions: DC-2 (positive-match kind), DC-3 (enhances: reuse), DC-4 (no-always-load invariant).
+- [Capability-Resolver](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver) — the resolver that backs `enhances:` lookups.
+- [CI-Gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — where `check-personas` appears in the gate battery.

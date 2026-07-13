@@ -1,19 +1,3 @@
----
-parent: memoryvault.md
-part_slug: idea-ledger
-title: "Two-tier idea capture — Ideas.md + _idea-incubator/"
-status: pending
-visibility: published
-author: Alex Herrero
-contributors: []
-created: 2026-05-15
-updated: 2026-05-15
-last_major_revision: 2026-05-15
-dependencies: [write-primitives, recall-loop, reflection-and-recovery]
-estimated_scope: M
-prd:
-project:
----
 
 # Two-tier idea capture — `Ideas.md` + `_idea-incubator/`
 

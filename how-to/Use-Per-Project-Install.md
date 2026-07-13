@@ -4,7 +4,7 @@
 > **Goal:** Install agentm into a project's `.claude/` directory (per-project scope) instead of the default user-scope `~/.claude/` install, and document why you chose that.
 > **Prereqs:** `bash` 4+ (or `pwsh` 7+ on Windows), `git`, `python3`. Agentm v4.5.0+ (so the install-state.json mode field exists).
 
-Agentm's default-recommended scope is `--scope user` (installs into `~/.claude/` so customizations stay synced across every project on the machine). The [migration tool](Migration-Tool) exists specifically to move pre-V4.3 per-project installs into user scope. Three cases justify deliberately keeping `--scope project` instead.
+Agentm's default-recommended scope is `--scope user` (installs into `~/.claude/` so customizations stay synced across every project on the machine). The [migration tool](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Migration-Tool) exists specifically to move pre-V4.3 per-project installs into user scope. Three cases justify deliberately keeping `--scope project` instead.
 
 ## When per-project scope is the right choice
 
@@ -36,7 +36,7 @@ Reference: locked DC-10 from plan #22 (V4 #30 plan 1 of 3) — `--scope project`
    cat /path/to/your-project/.claude/.agentm-install-state.json
    ```
 
-   You should see `"mode": "project"` in the output. This is the signal the migration tool reads to detect "explicit per-project" (state 3 of the 4-state matrix in [Migration-Tool](Migration-Tool)) and require explicit confirmation before migrating.
+   You should see `"mode": "project"` in the output. This is the signal the migration tool reads to detect "explicit per-project" (state 3 of the 4-state matrix in [Migration-Tool](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Migration-Tool)) and require explicit confirmation before migrating.
 
 3. Commit the installed scaffold:
 
@@ -72,7 +72,7 @@ Both invocations write their own `.agentm-install-state.json` to the appropriate
 
 ## How to undo a per-project install
 
-If you change your mind + want to migrate to user scope, see [Migration-Tool](Migration-Tool). The migration tool's preview mode (default) is read-only — safe to run for a "what would happen if I migrated this?" check without committing.
+If you change your mind + want to migrate to user scope, see [Migration-Tool](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Migration-Tool). The migration tool's preview mode (default) is read-only — safe to run for a "what would happen if I migrated this?" check without committing.
 
 If you want to **fully uninstall** the per-project install (no migration), remove the four subdirs by hand:
 
@@ -85,7 +85,7 @@ rm -rf .claude/{skills,hooks,agents,commands}
 
 ## Related
 
-- [Migration-Tool](Migration-Tool) — full reference for the `migrate-to-user-scope.{sh,ps1}` CLI + the 4-state matrix
-- [Install-Into-Project](Install-Into-Project) — the default install workflow (defaults to `--scope user` from v4.5.0+)
-- [Installer-CLI](Installer-CLI) — install.sh / install.ps1 flag reference
-- [Memory-storage seam](memory-storage-seam) § 6 — dev-setup invisibility policy (load-bearing assumption preserved)
+- [Migration-Tool](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Migration-Tool) — full reference for the `migrate-to-user-scope.{sh,ps1}` CLI + the 4-state matrix
+- [Install-Into-Project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Install-Into-Project) — the default install workflow (defaults to `--scope user` from v4.5.0+)
+- [Installer-CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI) — install.sh / install.ps1 flag reference
+- [Memory-storage seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/memory-storage-seam) § 6 — dev-setup invisibility policy (load-bearing assumption preserved)

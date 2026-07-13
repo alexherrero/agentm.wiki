@@ -7,7 +7,7 @@ The board-sync integration lets every phase command file "remember for later" wo
 
 | Question | Answer |
 |---|---|
-| Where does the linkage live? | The `github` block on `.harness/project.json` — see [Project config](Project-Config). |
+| Where does the linkage live? | The `github` block on `.harness/project.json` — see [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config). |
 | What does agentm read from it? | `owner`, `number`, `url`, `repo`. |
 | What writes it? | The `/setup` opt-in, once — it runs `gh project create` then `gh project link` and records the result. |
 | Which phases emit board updates? | `/plan`, `/work`, `/review`, `/release` (and `/bugfix` on the Issues side). |
@@ -26,7 +26,7 @@ The linkage between this repo and its GitHub Project is a single block on `.harn
 | `url` | string | The Project URL — link bases are built from it. |
 | `repo` | string | The repo the Project's issues live under. |
 
-The block is additive and sits beside the enablement keys; the enablement merge-writer preserves it verbatim. The whole schema is documented in [Project config](Project-Config). The *presence* of this block is the signal every downstream phase uses to decide whether to run the board sync at all — its absence means skip.
+The block is additive and sits beside the enablement keys; the enablement merge-writer preserves it verbatim. The whole schema is documented in [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config). The *presence* of this block is the signal every downstream phase uses to decide whether to run the board sync at all — its absence means skip.
 
 ## How opt-in writes the block
 
@@ -45,7 +45,7 @@ Each phase proposes deferred work from a different signal, with a soft cap that 
 
 `/bugfix` is the parallel surface: it carries bugs through a full lifecycle as GitHub Issues, not as single Project items. The two surfaces are parallel, not overlapping — Projects for deferred work, Issues for bugs.
 
-The same wiring lands identically on both supported hosts, [Claude Code and Antigravity](Compatibility), so the behavior travels with the operator.
+The same wiring lands identically on both supported hosts, [Claude Code and Antigravity](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility), so the behavior travels with the operator.
 
 ## Preview-and-ask, always
 
@@ -63,9 +63,9 @@ Skip means quiet: no error, no nag, no behavior change for an operator who never
 
 ## Related
 
-- [Project config](Project-Config) — the `project.json` schema, including the `github` block agentm reads.
-- [GitHub Projects integration](GitHub-Projects-Integration) — the *why*: opt-in, preview-and-ask, and the symmetry with `/bugfix` Issues.
-- [Compatibility](Compatibility) — how the same wiring reaches both hosts.
+- [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config) — the `project.json` schema, including the `github` block agentm reads.
+- [GitHub Projects integration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/GitHub-Projects-Integration) — the *why*: opt-in, preview-and-ask, and the symmetry with `/bugfix` Issues.
+- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility) — how the same wiring reaches both hosts.
 - [github-projects plugin reference (crickets)](https://github.com/alexherrero/crickets/wiki/GitHub-Projects) — the plugin internals: templates, the one-way write path, the type taxonomy, and the drift gate.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Home)

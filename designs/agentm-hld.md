@@ -1,29 +1,3 @@
----
-title: AgentM — High Level Design
-status: launched
-seeded: 2026-06-19
-approved: 2026-06-20
-kind: design
-scope: arc
-area: agentm/architecture
-governs:
-  - scripts/**
-succeeds: memory-os-architecture.md  # the V5 HLD, vault-archived 2026-06-24 (AG Wave 2); see References → Evolution arc
-children:
-  - agentm-memory-system.md
-  - memory-storage-seam.md
-  - agentm-experience-and-dreaming.md
-  - agentm-opinions-and-gates.md
-  - agentm-opinion-registry.md
-  - agentm-personas.md
-  - persona-tier.md
-  - agentm-persona-activation.md
-  - agentm-model-effort-routing.md
-  - agentm-runner.md
-  - agentm-goal-contract.md
-  - agentm-memory-index.md
-  - agentm-autonomy.md
----
 
 > [!NOTE]
 > **LAUNCHED (2026-06-20) · locked 2026-06-28 (final AG design sweep).** The live agentm parent HLD, lifted into tracked `wiki/designs/` in AG Phase 2, **succeeding** the former `memory-os-architecture.md` V5 HLD (vault-archived 2026-06-24, AG Wave 2; crickets' up-links repointed here — see References → Evolution arc). Framed around the four [Foundations](agentm-foundations-hld.md) pillars; the deep mechanics of each live in the child designs (all **content-final 2026-06-24**, lifted AG Phase 3). Built on design-doc Appendix B. Diagrams are hand-authored vector images under `diagrams/`, matching Foundations.
@@ -48,11 +22,11 @@ agentm-the-person is built from four pillars — the same four the [Foundations]
 
 The shape of it — the person and its four pillars, the tools, and the foundation they share:
 
-![How agentm and crickets relate: the stateful person — its four pillars Experience, Memory, Opinions, Personas — running on the shared foundation, with the stateless tools drawing on Memory, following Opinions, and wielded by Personas](diagrams/agentm-relate.svg)
+![How agentm and crickets relate: the stateful person — its four pillars Experience, Memory, Opinions, Personas — running on the shared foundation, with the stateless tools drawing on Memory, following Opinions, and wielded by Personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/agentm-relate.svg)
 
 Each pillar, and the components that make it real:
 
-![The four pillars and the components that make each one real: Experience (reflection, scheduled learning, heat policy, idea incubation, import watchlist, the runner, dreaming), Memory (memory engine, storage seam, resolution plane, backends, write protocol, recall loop, harness-state I/O, MCP server), Opinions (what done/good/efficient looks like, how we engineer), Personas (the persona tier, brain + the roster, the persona gate)](diagrams/agentm-pillars.svg)
+![The four pillars and the components that make each one real: Experience (reflection, scheduled learning, heat policy, idea incubation, import watchlist, the runner, dreaming), Memory (memory engine, storage seam, resolution plane, backends, write protocol, recall loop, harness-state I/O, MCP server), Opinions (what done/good/efficient looks like, how we engineer), Personas (the persona tier, brain + the roster, the persona gate)](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/agentm-pillars.svg)
 
 *The four pillars and the components that make each one real. (How each pillar relates to crickets is described per pillar below.)*
 
@@ -214,7 +188,7 @@ The component-level sources now live in each pillar's child design (linked above
 
 **2026-06-24 — reconciled to the now-final children + added the model+effort-routing child (AG Phase 3 lift).** All AG child designs are content-final; this parent is brought current. A new cross-cutting child **[model + effort routing](agentm-model-effort-routing.md)** (a model × effort tier scale T0…T4 with Claude + Gemini equivalents, a persona→tier map, and a new **`tier:`** persona-manifest axis) is added to the frontmatter `children`, the Personas "a persona declares" list, and the References child block. The Personas gloss is corrected ("the two personas" → the full ~11-persona roster). Why not a fifth pillar: it is cross-cutting — it adds a `tier:` axis to Personas and realizes the `efficient` opinion's model-routing lever, not a standalone pillar. `diagrams/agentm-pillars.svg` regenerated at the lift to show the tier axis under Personas. *Re-audit trigger:* re-pin the SVG tier axis label on the next persona model change.
 
-**2026-06-20 — lifted + launched (AG Phase 2, A0/A1).** Lifted into tracked `wiki/designs/`, flipped `status: proposed → launched`, and superseded the predecessor `memory-os-architecture.md` with a forward-pointer (its basename was preserved so crickets' up-links resolved; since vault-archived 2026-06-24, AG Wave 2, with those up-links repointed here). Stamped the AG governance frontmatter: `kind: design`, `scope: arc`, `area: agentm/architecture`, `governs: [scripts/**]` — the broad agentm-substrate fallback; the children lift narrower `governs:` globs in Phase 3 (and the seam fold adds `agentm/storage`), at which point most-specific-wins refines resolution automatically. Now resolvable by [`governs_resolver.py`](Design-Governance). *Re-audit trigger satisfied:* status flipped at the lift. (Area + governs reconciled 2026-06-21 to the canonical two-level taxonomy: `agentm` → `agentm/architecture`, `[scripts, harness]` → `[scripts/**]`.)
+**2026-06-20 — lifted + launched (AG Phase 2, A0/A1).** Lifted into tracked `wiki/designs/`, flipped `status: proposed → launched`, and superseded the predecessor `memory-os-architecture.md` with a forward-pointer (its basename was preserved so crickets' up-links resolved; since vault-archived 2026-06-24, AG Wave 2, with those up-links repointed here). Stamped the AG governance frontmatter: `kind: design`, `scope: arc`, `area: agentm/architecture`, `governs: [scripts/**]` — the broad agentm-substrate fallback; the children lift narrower `governs:` globs in Phase 3 (and the seam fold adds `agentm/storage`), at which point most-specific-wins refines resolution automatically. Now resolvable by [`governs_resolver.py`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/Design-Governance). *Re-audit trigger satisfied:* status flipped at the lift. (Area + governs reconciled 2026-06-21 to the canonical two-level taxonomy: `agentm` → `agentm/architecture`, `[scripts, harness]` → `[scripts/**]`.)
 
 **2026-06-20 — authored, reviewed, and finalized.**
 

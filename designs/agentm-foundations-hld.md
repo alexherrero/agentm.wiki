@@ -1,12 +1,3 @@
----
-title: Foundations for a useful assistant — AgentM and Crickets
-status: launched
-seeded: 2026-06-19
-approved: 2026-06-20
-kind: design
-scope: arc
-area: shared/foundations
----
 
 > [!NOTE]
 > **LAUNCHED (2026-06-20) · locked 2026-06-28 (final AG design sweep).** The live shared-philosophy / foundations parent HLD, lifted into tracked `wiki/designs/` in AG Phase 2. This is the root the agentm and crickets HLDs point *up* at and inherit by reference.
@@ -44,13 +35,13 @@ The relationship runs strictly one way. A tool **draws on** agentm's memory (wha
 
 agentm and crickets are built off of this same, shared foundation, inheriting the same beliefs. 
 
-![How agentm and crickets work together: the stateful person — Experience, Memory, Opinions, Personas — and its stateless tools, which draw on, follow, and are wielded by the person, all on a shared foundation](diagrams/foundations-relate.svg)
+![How agentm and crickets work together: the stateful person — Experience, Memory, Opinions, Personas — and its stateless tools, which draw on, follow, and are wielded by the person, all on a shared foundation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/foundations-relate.svg)
 
 ## Principles
 
 The principles that govern our implementation branch into three groups: shaping the work, trusting the work, and staying in control and current.
 
-![The principle tree: one root belief (P1, context is ephemeral) branching into three groups — Shaping the work (P2 single ownership, P6 snap-together pieces, P7 simplest that works), Trusting the work (P3 checks beat claims, P4 review comes in cold), and Control & currency (P5 human owns the undo, P8 re-audit the scaffold, P9 match model to work). Dashed links show sequencing: checks run before the cold review, and a model change drives both re-audit and re-routing](diagrams/foundations-tree.svg)
+![The principle tree: one root belief (P1, context is ephemeral) branching into three groups — Shaping the work (P2 single ownership, P6 snap-together pieces, P7 simplest that works), Trusting the work (P3 checks beat claims, P4 review comes in cold), and Control & currency (P5 human owns the undo, P8 re-audit the scaffold, P9 match model to work). Dashed links show sequencing: checks run before the cold review, and a model change drives both re-audit and re-routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/foundations-tree.svg)
 
 Each principle below includes an **explanation** about why we believe it, citations from **prior research and investigations** it is based on, and **examples** of how it shows up in the system (ratified by statements in Appendix A). Source paths are repo-qualified (`agentm:` / `crickets:`) or vault-relative; the full index is in [References](#references).
 
@@ -96,7 +87,7 @@ A capable model doing simple work spends the day's budget for nothing. So the he
 
 All nine principles are shared — agentm and crickets stand on every one. But each has a natural home, the place it's mostly lived out. The person (agentm) is where memory, ownership, the checks, and model-routing sit. The tools (crickets) are where *assume there are bugs* and *the human owns the irreversible* turn into real behavior. And a middle group — building from independent pieces, keeping things simple, re-checking the scaffolding — belongs to both, because it's about how the whole thing is built.
 
-![How it all connects: the nine principles as shared bedrock, each with a natural home — agentm carries P1 memory on disk, P2 grouped & owned, P3 checks before opinions, P9 match model to work; jointly held are P6 independent pieces, P7 simplest thing, P8 re-check the scaffold; crickets carries P4 assume there are bugs, P5 human owns the irreversible](diagrams/foundations-synthesis.svg)
+![How it all connects: the nine principles as shared bedrock, each with a natural home — agentm carries P1 memory on disk, P2 grouped & owned, P3 checks before opinions, P9 match model to work; jointly held are P6 independent pieces, P7 simplest thing, P8 re-check the scaffold; crickets carries P4 assume there are bugs, P5 human owns the irreversible](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/diagrams/foundations-synthesis.svg)
 
 These homes are centers of gravity with shared edges. *Checks before opinions* (P3) lives with the person — the checks are agentm's — yet it's a crickets tool, the review phase, that runs them. *The human owns the irreversible* (P5) shows up in a crickets safety gate, while its mirror on the memory side is agentm guarding each write. Where a principle is shared, the tool reaches up to the person for it.
 
@@ -154,7 +145,7 @@ The two decisions this convention folded in (preserved with decision + why-not +
 
 **0008 — Project surface split: agentm → #2, crickets → #5 (2026-06-03).** Two separate GitHub Projects boards; cross-repo dependencies expressed via the issue graph, not board membership; operator-personal issues stay in agentm#2. Why not a single board: the two projects have different audiences and lifecycles; one board hides crickets work behind agentm noise. *Cross-repo:* the crickets board and its depth convention live in the [Crickets GitHub Projects design](https://github.com/alexherrero/crickets/wiki/crickets-github-projects). *Re-audit trigger:* if the two boards diverge in tooling or the cross-repo issue graph becomes unmanageable.
 
-**2026-06-20 — lifted + launched (AG Phase 2, A0/A1).** Lifted into tracked `wiki/designs/` and flipped `status: proposed → launched`. Stamped the AG governance frontmatter: `kind: design`, `scope: arc`, `area: shared/foundations` — **area-only, no `governs:`**: the shared-philosophy root governs no code (it's reached by area, not by file glob), per the [area taxonomy](Design-Governance). *Re-audit trigger satisfied:* status flipped at the lift. (Area reconciled 2026-06-21 from the placeholder `foundations`/`harness/principles.md` stamp to the canonical two-level vocab.)
+**2026-06-20 — lifted + launched (AG Phase 2, A0/A1).** Lifted into tracked `wiki/designs/` and flipped `status: proposed → launched`. Stamped the AG governance frontmatter: `kind: design`, `scope: arc`, `area: shared/foundations` — **area-only, no `governs:`**: the shared-philosophy root governs no code (it's reached by area, not by file glob), per the [area taxonomy](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/Design-Governance). *Re-audit trigger satisfied:* status flipped at the lift. (Area reconciled 2026-06-21 from the placeholder `foundations`/`harness/principles.md` stamp to the canonical two-level vocab.)
 
 **2026-06-20 — authored, reviewed, and finalized.**
 

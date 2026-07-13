@@ -1,19 +1,3 @@
----
-parent: memoryvault.md
-part_slug: write-primitives
-title: "Write primitives — `memory save` + `memory evolve`"
-status: pending
-visibility: published
-author: Alex Herrero
-contributors: []
-created: 2026-05-15
-updated: 2026-05-15
-last_major_revision: 2026-05-15
-dependencies: []
-estimated_scope: M
-prd:
-project:
----
 
 # Write primitives — `memory save` + `memory evolve`
 

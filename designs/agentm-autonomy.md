@@ -1,14 +1,3 @@
----
-title: Autonomy — observability ledger and console
-status: launched
-kind: design
-scope: feature
-area: agentm/autonomy
-governs: []
-parent: agentm-hld.md
-seeded: 2026-07-07
-approved: 2026-07-07
----
 
 > [!NOTE]
 > **LAUNCHED (2026-07-07, AA2).** child-design — the Autonomy arc's telemetry substrate: a device-local spend ledger, a deterministic console, and a digest ladder into the vault. A **cross-cutting** design, agentm-anchored, the same way [model + effort routing](agentm-model-effort-routing.md) is — points *up* at the [agentm HLD](agentm-hld.md), touches no single pillar. Evolved from the Autonomy arc's front-loaded budget-governor draft (`<vault>/_harness/designs/post-ag-frontload/BUDGET-GOVERNOR-DESIGN-DRAFT.md`, superseded) after operator review dropped its enforcement.

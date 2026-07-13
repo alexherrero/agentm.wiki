@@ -1,15 +1,15 @@
 # Supported configurations
 
-How AgentM can be set up, and where to read more about each choice. The [recommended defaults](Home) — a user-scope install with a Google Drive vault — suit most setups; this page is the map of the alternatives.
+How AgentM can be set up, and where to read more about each choice. The [recommended defaults](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Home) — a user-scope install with a Google Drive vault — suit most setups; this page is the map of the alternatives.
 
 ## Install scope
 
 | Scope | What it does | When to use it |
 |---|---|---|
 | **user** *(recommended)* | Installs to `~/.claude/`, so AgentM is available in every project on the machine. | Almost always. |
-| **project** | Installs into `<project>/.claude/`. | Team dotfiles, or a project that pins its own config — see [Use per-project install](Use-Per-Project-Install). |
+| **project** | Installs into `<project>/.claude/`. | Team dotfiles, or a project that pins its own config — see [Use per-project install](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-Per-Project-Install). |
 
-Full flags: [Installer CLI](Installer-CLI). Moving a project install to user scope: [Migration tool](Migration-Tool).
+Full flags: [Installer CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Installer-CLI). Moving a project install to user scope: [Migration tool](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Migration-Tool).
 
 ## Vault storage & sync
 
@@ -17,11 +17,11 @@ Where the MemoryVault lives and how it reaches your other devices:
 
 | Option | Status | Where to read |
 |---|---|---|
-| **Google Drive** | recommended right now | [Back the vault with Google Drive](Back-The-Vault-With-Drive) |
+| **Google Drive** | recommended right now | [Back the vault with Google Drive](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Back-The-Vault-With-Drive) |
 | **git** | forthcoming (turnkey via `vault-git`) | [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) |
-| **Device-local** *(no sync)* | supported | [Run without a vault](Run-Without-A-Vault) |
+| **Device-local** *(no sync)* | supported | [Run without a vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Run-Without-A-Vault) |
 
-The search index always stays device-local, so it never syncs. Full picture: [Compatibility](Compatibility).
+The search index always stays device-local, so it never syncs. Full picture: [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility).
 
 ## State mode
 
@@ -30,12 +30,12 @@ Where harness state (`PLAN.md`, `progress.md`, `features.json`) is written:
 - **backend** *(default)* — in the vault, through the active storage backend.
 - **local** — in `<repo>/.harness/`, with no vault dependency. Set it with `install.sh --local-state`, or flip an existing install with `agentm_config.py --state-mode local`.
 
-See [Single-repo state mode](Single-Repo-State-Mode).
+See [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Single-Repo-State-Mode).
 
 ## Verification hooks
 
-`--hooks` *(recommended)* wires typecheck / lint / test to run on Write and Edit. Optional. Details in [Installer CLI](Installer-CLI).
+`--hooks` *(recommended)* wires typecheck / lint / test to run on Write and Edit. Optional. Details in [Installer CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Installer-CLI).
 
 ## Hosts
 
-Claude Code and Antigravity are both fully supported. See [Compatibility](Compatibility).
+Claude Code and Antigravity are both fully supported. See [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility).

@@ -1,7 +1,7 @@
 # Completed Features
 
 > [!NOTE]
-> **Historical record.** Entries before 2026-06-24 that reference "ADR NNNN" point at decisions now folded into the living designs under [Designs](Designs). The ADR nomenclature in older rows is preserved as written, since it's what actually shipped at the time.
+> **Historical record.** Entries before 2026-06-24 that reference "ADR NNNN" point at decisions now folded into the living designs under [Designs](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Designs). The ADR nomenclature in older rows is preserved as written, since it's what actually shipped at the time.
 
 This page is the combined build timeline for agentm and its sibling toolkit [crickets](https://github.com/alexherrero/crickets) — one row per shipped feature, in the order it landed, so "what did we build, when" has a single answer instead of a scattered one. Read the table top-to-bottom for the story; read the mapping section below it to see which release tag actually carries a given roadmap era, since several major roadmap milestones — the whole V6 memory engine, most of V7, and the bulk of V8/Autonomy — shipped disguised inside ordinary "Minor" point releases rather than getting their own major version bump. The authoritative version history stays [`CHANGELOG.md`](https://github.com/alexherrero/agentm/blob/main/CHANGELOG.md) (agentm) and its [crickets counterpart](https://github.com/alexherrero/crickets/blob/main/CHANGELOG.md); this page exists so you can understand what shipped and why without reading every commit.
 
