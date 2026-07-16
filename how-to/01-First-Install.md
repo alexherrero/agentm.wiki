@@ -57,7 +57,7 @@ You should see these new entries:
 
 - `.harness/` — state files (`PLAN.md`, `progress.md`, `features.json`, `init.sh`, `verify.sh`, `known-migrations.md`).
 - `.claude/` — Claude Code commands, agents, and skills.
-- `.agents/` — the Antigravity adapter tree. (`.gemini/` is also emitted: the vestigial Gemini CLI adapter, a dropped host — see [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Compatibility).)
+- `.agents/` — the Antigravity adapter tree. (`.gemini/` is also emitted: the vestigial Gemini CLI adapter, a dropped host — see [Compatibility](Compatibility).)
 - `AGENTS.md` — universal agent entry point.
 - `CLAUDE.md` — Claude-Code-specific entry (points back at `AGENTS.md`).
 - `wiki/` — empty documentation scaffold.
@@ -114,6 +114,6 @@ You should see the current harness version string (e.g. `v0.8.7`).
 
 ## Next
 
-- **Use the harness on a real project:** [How to install into an existing project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Install-Into-Project).
-- **Look up a specific flag:** [Installer CLI reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI).
-- **Understand *why* the harness is shaped this way:** [Phase-gated workflow design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-hld), [Documentation convention design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-foundations-hld).
+- **Use the harness on a real project:** [How to install into an existing project](Install-Into-Project).
+- **Look up a specific flag:** [Installer CLI reference](Installer-CLI).
+- **Understand *why* the harness is shaped this way:** [Phase-gated workflow design](agentm-hld), [Documentation convention design](agentm-foundations-hld).

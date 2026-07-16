@@ -1,20 +1,20 @@
 <!-- mode: reference -->
 # Repo layout
 
-This page shows the top-level layout of agentm on disk. You can read [How the pieces fit](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/How-The-Pieces-Fit) to understand *why* the project uses this shape. The [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) and the [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld) also explain these design choices.
+This page shows the top-level layout of agentm on disk. You can read [How the pieces fit](How-The-Pieces-Fit) to understand *why* the project uses this shape. The [AgentM HLD](agentm-hld) and the [Foundations HLD](agentm-foundations-hld) also explain these design choices.
 
 ## ⚡ Quick Reference
 
 | Question | Answer |
 |---|---|
-| Where does a phase spec live? | Not in agentm — the phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) ships in the crickets **developer-workflows** plugin since the V5 unbundling (the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld)). agentm owns the durable state substrate the phases run on, not the specs. |
+| Where does a phase spec live? | Not in agentm — the phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) ships in the crickets **developer-workflows** plugin since the V5 unbundling (the [AgentM HLD](agentm-hld)). agentm owns the durable state substrate the phases run on, not the specs. |
 | Where does an adapter live? | [`adapters/<host>/`](https://github.com/alexherrero/agentm/tree/main/adapters) — `claude-code`, `antigravity` (the two supported hosts). |
 | Where does the install scaffold live? | [`templates/`](https://github.com/alexherrero/agentm/tree/main/templates) — state files, hooks, wiki scaffold. |
 | Where does the test infra live? | [`scripts/`](https://github.com/alexherrero/agentm/tree/main/scripts) — **never propagated to target projects**. |
-| Where does this wiki get copied from on install? | Nowhere. Target projects get `templates/wiki/` (an empty scaffold), not this one — see the [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld). |
-| Where do personal customizations live? | [`crickets`](https://github.com/alexherrero/crickets) — the sibling toolkit repo (since v2.0.0 / [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld)). |
+| Where does this wiki get copied from on install? | Nowhere. Target projects get `templates/wiki/` (an empty scaffold), not this one — see the [Foundations HLD](agentm-foundations-hld). |
+| Where do personal customizations live? | [`crickets`](https://github.com/alexherrero/crickets) — the sibling toolkit repo (since v2.0.0 / [Foundations HLD](agentm-foundations-hld)). |
 | Where does the shared install plumbing live? | [`lib/install/`](https://github.com/alexherrero/agentm/tree/main/lib/install) — byte-identical to `crickets/lib/install/`; synced via `scripts/sync-lib.sh`, parity-gated in CI. |
-| Where does the vault-less mode signal live? | Two on-host layers — the device-level `state_mode` in `<install-prefix>/.agentm-config.json` and the higher-precedence per-repo `<repo>/.harness/.project-mode`. See [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Single-Repo-State-Mode). |
+| Where does the vault-less mode signal live? | Two on-host layers — the device-level `state_mode` in `<install-prefix>/.agentm-config.json` and the higher-precedence per-repo `<repo>/.harness/.project-mode`. See [Single-repo state mode](Single-Repo-State-Mode). |
 
 ## Top-level layout
 
@@ -74,23 +74,23 @@ agentm/
 
 ## The supported adapters
 
-Each adapter ships only agentm's *own* surfaces. This changed in the V5 unbundling. You can read about this in the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld). The phase-gated dev loop moved to the crickets developer-workflows plugin. The review sub-agents moved to the crickets code-review plugin. You do not need to parity-check those features here. The `scripts/test_devloop_slim_retired.py` script pins their absence. You can run [`scripts/check-parity.sh`](https://github.com/alexherrero/agentm/blob/main/scripts/check-parity.sh) to assert that the remaining features match across hosts.
+Each adapter ships only agentm's *own* surfaces. This changed in the V5 unbundling. You can read about this in the [AgentM HLD](agentm-hld). The phase-gated dev loop moved to the crickets developer-workflows plugin. The review sub-agents moved to the crickets code-review plugin. You do not need to parity-check those features here. The `scripts/test_devloop_slim_retired.py` script pins their absence. You can run [`scripts/check-parity.sh`](https://github.com/alexherrero/agentm/blob/main/scripts/check-parity.sh) to assert that the remaining features match across hosts.
 
 | Adapter | Ships (agentm's own surfaces) |
 |---|---|
 | `adapters/claude-code/` | the `recent-wiki-changes` utility command (`.claude/commands/`) · the `doctor` skill (`.claude/skills/doctor/`) |
 | `adapters/antigravity/` | the always-on rules — operating contract + vault context (`.agents/rules/{harness,agentmemory-context}.md`); the `workflows/` + `skills/` dirs were removed in the slim |
 
-A third directory, `adapters/gemini/`, remains in the tree. This is **not a supported host**. Agentm dropped the Gemini CLI in v2.4.0. You can read about this in [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility). The project keeps this directory pending reconciliation.
+A third directory, `adapters/gemini/`, remains in the tree. This is **not a supported host**. Agentm dropped the Gemini CLI in v2.4.0. You can read about this in [Compatibility](Compatibility). The project keeps this directory pending reconciliation.
 
-**Canonical sub-agents** (`harness/agents/`): These are `adapt-evaluator` and `memory-idea-researcher`. They act as the memory-engine pair. The crickets plugins provide the review sub-agents (`explorer`, `adversarial-reviewer`, `adversarial-reviewer-cross`) and `documenter`. These plugins are code-review, developer-workflows, and wiki-maintenance. This separation happened in the V5 unbundling. You can read the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) for more details.
+**Canonical sub-agents** (`harness/agents/`): These are `adapt-evaluator` and `memory-idea-researcher`. They act as the memory-engine pair. The crickets plugins provide the review sub-agents (`explorer`, `adversarial-reviewer`, `adversarial-reviewer-cross`) and `documenter`. These plugins are code-review, developer-workflows, and wiki-maintenance. This separation happened in the V5 unbundling. You can read the [AgentM HLD](agentm-hld) for more details.
 
 **Canonical skills** (`harness/skills/`): These include `design`, `doctor`, `memory`, `wiki-author`, and `console`. The crickets `releasing-conventions` plugin provides `ship-release`. Agentm gracefully skips this if you do not pair crickets. Agentm recommends it by name. This matches the recommendation style for `dependabot-fixer` and `pii-scrubber`. The crickets `wiki-maintenance` plugin provides `diataxis-author` for wiki authoring in the exact same way.
 
 ## Related
 
-- [How the pieces fit](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/How-The-Pieces-Fit) shows how phases, adapters, templates, and scripts interact.
-- [Installer CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Installer-CLI) explains flags and the owned-vs-managed tree.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) lists what each workflow proves.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility) lists the supported hosts and dropped hosts.
-- [Foundations HLD — Documentation convention](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld) explains why you never install this wiki into target projects.
+- [How the pieces fit](How-The-Pieces-Fit) shows how phases, adapters, templates, and scripts interact.
+- [Installer CLI](Installer-CLI) explains flags and the owned-vs-managed tree.
+- [CI gates](CI-Gates) lists what each workflow proves.
+- [Compatibility](Compatibility) lists the supported hosts and dropped hosts.
+- [Foundations HLD — Documentation convention](agentm-foundations-hld) explains why you never install this wiki into target projects.

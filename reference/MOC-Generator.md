@@ -1,12 +1,12 @@
 # MOC generator reference
 
 > [!NOTE]
-> **Status: implemented** — You can find this shipped in `harness/skills/memory/scripts/moc_generator.py` (`PLAN-v6-15-v6-18-typed-object-moc` task 3, V6-18). [AgentM Memory System](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) governs this. 13 tests in `scripts/test_moc_generator.py` (`TestBuildKindGroups`, `TestGenerate`) cover this.
+> **Status: implemented** — You can find this shipped in `harness/skills/memory/scripts/moc_generator.py` (`PLAN-v6-15-v6-18-typed-object-moc` task 3, V6-18). [AgentM Memory System](../designs/agentm-memory-system) governs this. 13 tests in `scripts/test_moc_generator.py` (`TestBuildKindGroups`, `TestGenerate`) cover this.
 
 > [!IMPORTANT]
 > **Not yet run against the real vault.** You have not run this against the real vault yet. Unlike task 1/2's read-only audits, `generate()` writes new files. It writes one page per distinct `kind` into `<vault>/_moc/`. This totals roughly 40 files at the real vault's current kind-frequency spread. This is a visible side effect inside your personal Obsidian vault. You trigger this via the CLI. You do not run it silently as part of this build task. See [Running it for the first time](#running-it-for-the-first-time) below.
 
-`moc_generator.py` builds browse-first MOCs (Maps of Content) over the vault. You get one generated Markdown page per `kind`. Each page lists wikilinks to every note of that kind. This lets you browse a kind's entries in Obsidian without a search. It depends on the [kind-taxonomy registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Kind-Taxonomy-Registry) (task 1) to label each group known vs. unrecognized.
+`moc_generator.py` builds browse-first MOCs (Maps of Content) over the vault. You get one generated Markdown page per `kind`. Each page lists wikilinks to every note of that kind. This lets you browse a kind's entries in Obsidian without a search. It depends on the [kind-taxonomy registry](Kind-Taxonomy-Registry) (task 1) to label each group known vs. unrecognized.
 
 ## ⚡ Quick Reference
 
@@ -18,10 +18,10 @@
 | Does it read the whole vault, or something narrower? | The same read-only walk `vec_index.py`'s `full_sync` uses — `personal/`, `projects/`, `_idea-incubator/` (`_WALK_SUBDIRS`, `moc_generator.py:28`). Deliberately wider than `frontmatter_validator.py`'s DC-4-exempt walk (task 2) — MOCs should cover everything the memory engine indexes, incubator included. |
 | Is it safe to re-run? | Yes — idempotent. Regenerating overwrites only the `_moc/*.md` pages it owns; it never touches source notes. Confirmed byte-identical by `test_idempotent_regeneration_is_byte_identical` and never-mutates-sources by `test_never_touches_source_notes` (`scripts/test_moc_generator.py`). |
 | What order are entries listed in? | Newest-first by `created`, within each kind group. |
-| Does it label unrecognized kinds? | Yes, via the [kind-taxonomy registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Kind-Taxonomy-Registry)'s `is_known()` — an unrecognized kind's page header reads `<kind> (unrecognized kind)`. |
+| Does it label unrecognized kinds? | Yes, via the [kind-taxonomy registry](Kind-Taxonomy-Registry)'s `is_known()` — an unrecognized kind's page header reads `<kind> (unrecognized kind)`. |
 | What happens to a malformed (non-kebab) `kind` value? | Skipped entirely — no page is written for it. See [Malformed kinds are skipped](#malformed-kinds-are-skipped-not-flagged) below. |
 | Has this been run against the real vault yet? | No — see the callout above. |
-| Related pages | [Kind-taxonomy registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Kind-Taxonomy-Registry) · [AgentM Memory System](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) |
+| Related pages | [Kind-taxonomy registry](Kind-Taxonomy-Registry) · [AgentM Memory System](../designs/agentm-memory-system) |
 
 ## Shipped surface
 
@@ -51,7 +51,7 @@ A rendered page looks like:
 
 The Home-backlink (CONS-1) is a plain markdown link instead of an Obsidian wikilink. The vault has no "Home" note of its own to link to. Each generated MOC page orients you back to the project's actual documentation entry point instead.
 
-An unrecognized kind's header instead reads `# MOC — made-up-kind (unrecognized kind)` (`_render_moc`, `moc_generator.py:112`). This uses the [kind-taxonomy registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Kind-Taxonomy-Registry)'s `is_known()`.
+An unrecognized kind's header instead reads `# MOC — made-up-kind (unrecognized kind)` (`_render_moc`, `moc_generator.py:112`). This uses the [kind-taxonomy registry](Kind-Taxonomy-Registry)'s `is_known()`.
 
 ## Walk roots — deliberately wider than the validator's (task 2)
 
@@ -86,6 +86,6 @@ This prints a summary line (`wrote N MOC page(s) under <vault>/_moc`). This is f
 
 ## Related
 
-- [Kind-taxonomy registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Kind-Taxonomy-Registry) — This generator depends on this registry for known/unrecognized-kind labeling.
-- [AgentM Memory System](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) — This is the governing design (V6-18).
-- [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault) — This generator follows this sibling read-only vault tool pattern.
+- [Kind-taxonomy registry](Kind-Taxonomy-Registry) — This generator depends on this registry for known/unrecognized-kind labeling.
+- [AgentM Memory System](../designs/agentm-memory-system) — This is the governing design (V6-18).
+- [Audit the vault](../how-to/Audit-The-Vault) — This generator follows this sibling read-only vault tool pattern.

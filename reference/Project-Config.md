@@ -11,7 +11,7 @@ You configure each project in `.harness/project.json`. This file holds `vault_pr
 | Where does the file resolve to? | Vault-resident post-V4 #26: `<vault>/projects/<slug>/_harness/project.json`. The writer routes through `harness_memory.write_state_file` (`.project-mode`-aware — routes to the repo-local home `<repo>/.harness/` for local-mode projects, which `write_state_file` now writes with no vault configured; distinct from the migrate-nagging legacy fallback). |
 | What counts as "registered"? | `is_registered()` = `project.json` carries a non-empty `skills` block **OR** the repo has a `repo_registry` entry. |
 | What's the default `type`? | `"coding"` (the type taxonomy is deferred to V5). |
-| Related pages | [Detection rules](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Detection-Rules), [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Configure-A-New-Project), [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Repo-Layout) |
+| Related pages | [Detection rules](Detection-Rules), [Configure a new project](Configure-A-New-Project), [Repo layout](Repo-Layout) |
 
 ## Enablement block schema
 
@@ -44,12 +44,12 @@ _You add the enablement block. The merge-writer preserves these existing keys._
 | Key | Meaning |
 |---|---|
 | `vault_project` | MemoryVault slug for this repo. |
-| `github` | GitHub Projects linkage (`owner`/`number`/`url`/`repo`). See [GitHub Projects integration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/GitHub-Projects-Integration). |
+| `github` | GitHub Projects linkage (`owner`/`number`/`url`/`repo`). See [GitHub Projects integration](GitHub-Projects-Integration). |
 | `env` | Per-project environment settings. Pre-existing; untouched by the enablement merge. |
 
 ## Related
 
-- [Detection rules](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Detection-Rules) — You populate `rationale` and `rule_id` in the `skills` and `hooks` maps here.
-- [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Configure-A-New-Project) — You write this block using this flow.
-- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Repo-Layout) — You store `.harness/project.json` on disk here.
-- [Auto-detect + auto-configure](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Detect-Configure) — You see why config lives here and not in `features.json` (DC-1).
+- [Detection rules](Detection-Rules) — You populate `rationale` and `rule_id` in the `skills` and `hooks` maps here.
+- [Configure a new project](Configure-A-New-Project) — You write this block using this flow.
+- [Repo layout](Repo-Layout) — You store `.harness/project.json` on disk here.
+- [Auto-detect + auto-configure](Auto-Detect-Configure) — You see why config lives here and not in `features.json` (DC-1).

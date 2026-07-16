@@ -1,7 +1,7 @@
 <!-- mode: reference -->
 # Queue status lite
 
-`/queue-status-lite` is the read-only coordinator dashboard: it lists every active plan in a project's `_harness/`, along with its status and the head of its progress log. It is deterministic, makes no writes, and arbitrates no claims — the human stays the arbiter. The *why* is [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Named-Plans); this page is the lookup.
+`/queue-status-lite` is the read-only coordinator dashboard: it lists every active plan in a project's `_harness/`, along with its status and the head of its progress log. It is deterministic, makes no writes, and arbitrates no claims — the human stays the arbiter. The *why* is [Named plans](Named-Plans); this page is the lookup.
 
 ## ⚡ Quick Reference
 
@@ -66,7 +66,7 @@ A plan with no matching progress file still lists, with the head shown as `(no p
 
 ## Related
 
-- [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Named-Plans) — the naming contract (`PLAN-<name>.md` / `progress-<name>.md`) this command enumerates, and why the human is the arbiter.
-- [Vault write protocol](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Vault-Write-Protocol) — the write protocol named plans go through; this read-model takes no lock because it never writes.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — `check-multi-plan-naming` (#13) locks the naming contract this command reads against.
-- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Repo-Layout) — where `scripts/` lives (test infra + read-model scripts; never propagated to target projects).
+- [Named plans](Named-Plans) — the naming contract (`PLAN-<name>.md` / `progress-<name>.md`) this command enumerates, and why the human is the arbiter.
+- [Vault write protocol](Vault-Write-Protocol) — the write protocol named plans go through; this read-model takes no lock because it never writes.
+- [CI gates](CI-Gates) — `check-multi-plan-naming` (#13) locks the naming contract this command reads against.
+- [Repo layout](Repo-Layout) — where `scripts/` lives (test infra + read-model scripts; never propagated to target projects).

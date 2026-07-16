@@ -1,6 +1,6 @@
 # Design governance reference — `governs:` frontmatter + resolver
 
-This gives you the AG-track substrate for grounding the loop (design-doc §6). You define a small frontmatter convention on living designs. You use a resolver at [`scripts/governs_resolver.py`](https://github.com/alexherrero/agentm/blob/main/scripts/governs_resolver.py). The resolver answers *"which living design governs this file or area?"*. It reads the `wiki/designs/` frontmatter in your local repo. The crickets `agentm_bridge.py` bridge targets this module's contract with its `governing-design` verb. This works exactly like its `capability` verb targets [`capability_resolver.py`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver). You only need the standard library. You never import design or plugin code. You fail safe to `greenfield` on any absence.
+This gives you the AG-track substrate for grounding the loop (design-doc §6). You define a small frontmatter convention on living designs. You use a resolver at [`scripts/governs_resolver.py`](https://github.com/alexherrero/agentm/blob/main/scripts/governs_resolver.py). The resolver answers *"which living design governs this file or area?"*. It reads the `wiki/designs/` frontmatter in your local repo. The crickets `agentm_bridge.py` bridge targets this module's contract with its `governing-design` verb. This works exactly like its `capability` verb targets [`capability_resolver.py`](Capability-Resolver). You only need the standard library. You never import design or plugin code. You fail safe to `greenfield` on any absence.
 
 ## ⚡ Quick Reference
 
@@ -93,7 +93,7 @@ You perform a low-level scan of `wiki/designs/**/*.md`. You yield one `GovernsEn
 
 ## Design constraints
 
-You mirror [`capability_resolver.py`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver). All constraints are non-negotiable:
+You mirror [`capability_resolver.py`](Capability-Resolver). All constraints are non-negotiable:
 
 - **One-directional** — You read frontmatter as *data*. You never import design or plugin code. Designs are markdown. You have nothing to import.
 - **Fail-safe** — You use `greenfield` as the safe default. You never raise on absence.
@@ -102,4 +102,4 @@ You mirror [`capability_resolver.py`](https://raw.githubusercontent.com/wiki/ale
 
 ## See also
 
-[Capability resolver](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Capability-Resolver) · [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) · [Foundations](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-foundations-hld) · [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates)
+[Capability resolver](Capability-Resolver) · [AgentM HLD](agentm-hld) · [Foundations](agentm-foundations-hld) · [CI gates](CI-Gates)

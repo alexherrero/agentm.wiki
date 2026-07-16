@@ -8,7 +8,7 @@ The AgentMemory context payload is the "how to use my memory" brief. You paste i
 |---|---|
 | Where is the canonical payload? | [`templates/agentmemory-context.md`](https://github.com/alexherrero/agentm/blob/main/templates/agentmemory-context.md) (agentm) — the source of truth (DC-5). |
 | Where is the self-describing copy? | `<vault>/_meta/how-to-use-agentmemory.md` (written outside the repo, not in git). |
-| Which surfaces consume it? | Claude.ai / ChatGPT, Gemini, Antigravity — see [Use AgentMemory in any agent surface](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-AgentMemory-In-Any-Agent). Claude Code instead receives it via SessionStart/UserPromptSubmit hooks (no paste needed). |
+| Which surfaces consume it? | Claude.ai / ChatGPT, Gemini, Antigravity — see [Use AgentMemory in any agent surface](Use-AgentMemory-In-Any-Agent). Claude Code instead receives it via SessionStart/UserPromptSubmit hooks (no paste needed). |
 | Is it host-specific? | No — host-agnostic; no Claude-Code-specific assumptions. |
 | Read or write? | Surface-scoped (DC-2): chat surfaces (Claude.ai, Claude Desktop) are read-only — query the vault, never write. Filesystem agents you actually run (Claude Code, Antigravity) may write. Capture on read-only surfaces = suggest a paste-ready entry. |
 | What do I actually paste? | The body from [line 21 onward](https://github.com/alexherrero/agentm/blob/main/templates/agentmemory-context.md#L21) (`# Using my Agent Memory`); the leading HTML comment is operator-only instructions. |
@@ -28,4 +28,4 @@ The payload contains required sections. They appear in order. They appear exactl
 
 ## Related
 
-- [Use AgentMemory in any agent](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Use-AgentMemory-In-Any-Agent) — This is the setup recipe for every surface (Claude.ai · Gemini · ChatGPT · Antigravity).
+- [Use AgentMemory in any agent](Use-AgentMemory-In-Any-Agent) — This is the setup recipe for every surface (Claude.ai · Gemini · ChatGPT · Antigravity).

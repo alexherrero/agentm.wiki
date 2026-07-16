@@ -19,17 +19,17 @@ Every emission is gated — thresholds, cooldowns, and per-emission toggles in `
 
 ## How it fits
 
-- **[AgentMemory](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/AgentMemory)** — the store the push/pull surfaces read and write. Orchestration is the *when*; AgentMemory is the *what*.
-- **[Phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Phases)** — auto-context injects at phase boundaries, so each phase opens with the memory it needs and closes by persisting what it learned.
-- **[Device-Wide Substrate](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Device-Wide-Substrate)** — detection writes the on-host/project config that the substrate resolves state against.
+- **[AgentMemory](AgentMemory)** — the store the push/pull surfaces read and write. Orchestration is the *when*; AgentMemory is the *what*.
+- **[Phases](Phases)** — auto-context injects at phase boundaries, so each phase opens with the memory it needs and closes by persisting what it learned.
+- **[Device-Wide Substrate](Device-Wide-Substrate)** — detection writes the on-host/project config that the substrate resolves state against.
 
 ## See also
 
 Detail:
 
-- [Auto-detect + auto-configure](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Auto-Detect-Configure) · [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Auto-Orchestration) — what each surface does and why it never nags.
-- [Detection rules](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Detection-Rules) · [Auto-orchestration config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Auto-Orchestration-Config) — the rule table and every config key.
-- [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Configure-A-New-Project) · [Tune auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Tune-Auto-Orchestration) — the recipes.
-- [Memory System design — Auto-context into harness phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/agentm-memory-system) — the decision behind the pull surface.
+- [Auto-detect + auto-configure](Auto-Detect-Configure) · [Auto-orchestration](Auto-Orchestration) — what each surface does and why it never nags.
+- [Detection rules](Detection-Rules) · [Auto-orchestration config](Auto-Orchestration-Config) — the rule table and every config key.
+- [Configure a new project](Configure-A-New-Project) · [Tune auto-orchestration](Tune-Auto-Orchestration) — the recipes.
+- [Memory System design — Auto-context into harness phases](agentm-memory-system) — the decision behind the pull surface.
 
-[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Architecture) · [Explanation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Explanation) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/auto-detect-orchestrate/Home)
+[Architecture](Architecture) · [Explanation](Explanation) · [Home](Home)

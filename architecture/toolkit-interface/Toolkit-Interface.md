@@ -18,15 +18,15 @@ Because the dependency is soft in every direction, a bare agentm memory engine r
 
 ## How it fits
 
-- **[Phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/Phases)** — the surface crickets enhances. The harness defines the phase contract; crickets primitives compose onto it through the soft seam.
-- **[Host adapters](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/Host-Adapters)** — crickets primitives install per host through the same adapter destinations the harness uses.
+- **[Phases](Phases)** — the surface crickets enhances. The harness defines the phase contract; crickets primitives compose onto it through the soft seam.
+- **[Host adapters](Host-Adapters)** — crickets primitives install per host through the same adapter destinations the harness uses.
 
 ## See also
 
 Detail:
 
-- [Product intent](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/Product-Intent) · [How the pieces fit](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/How-The-Pieces-Fit) — what the harness is, and where the toolkit sits beside it.
-- [Foundations HLD — crickets split](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/agentm-foundations-hld) — the decision that drew this seam.
+- [Product intent](Product-Intent) · [How the pieces fit](How-The-Pieces-Fit) — what the harness is, and where the toolkit sits beside it.
+- [Foundations HLD — crickets split](agentm-foundations-hld) — the decision that drew this seam.
 - [crickets wiki ↗](https://github.com/alexherrero/crickets/wiki) — the toolkit's own documentation, from the other side of the seam.
 
-[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/Architecture) · [Explanation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/Explanation) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/toolkit-interface/Home)
+[Architecture](Architecture) · [Explanation](Explanation) · [Home](Home)

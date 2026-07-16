@@ -11,9 +11,9 @@ The catalog of read-only checks `vault_lint.py` runs over agent-shaped MemoryVau
 | Which entries get linted? | Only agent-shaped entries (core frontmatter trio `kind`+`status`+`created`); free-form personal notes are skipped (DC-3). |
 | Does the lint ever edit the vault? | No. Read-only / surface-only (DC-1). It reports + suggests; the operator applies. Auto-fix is deferred to V5-5. |
 | Where does the schema come from? | `save.py` — the lint imports its validators + `FRONTMATTER_FIELD_ORDER` / `REQUIRED_FRONTMATTER_FIELDS` so the two can't drift (DC-2). |
-| How do I run a full audit report? | See [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Audit-The-Vault). |
+| How do I run a full audit report? | See [Audit the vault](Audit-The-Vault). |
 | How do I check vec-index freshness? | `python3 harness/skills/memory/scripts/vault_lint.py --check-freshness` (or `--format json`). |
-| Related pages | [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Audit-The-Vault) |
+| Related pages | [Audit the vault](Audit-The-Vault) |
 
 ## Checks
 
@@ -46,4 +46,4 @@ It is also wired into `doctor`'s default-mode structural checks (item 7 in `harn
 
 ## Related
 
-- [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Audit-The-Vault) — the operator recipe that runs these checks and reads the report.
+- [Audit the vault](Audit-The-Vault) — the operator recipe that runs these checks and reads the report.

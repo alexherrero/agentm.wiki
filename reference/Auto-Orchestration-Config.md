@@ -1,6 +1,6 @@
 # Auto-orchestration config reference
 
-Two files drive the memory push-surface. You tune the config at `<vault>/personal/auto-orchestration-config.md`. It holds toggles, thresholds, and cooldowns. It auto-seeds with defaults. Re-seeding never clobbers your edits. The system stores runtime state at `<vault>/_meta/auto-orchestration-state.json`. This state holds last-fire-per-chain timestamps. It also holds the last-shown snapshot for the shifted-since-last-shown check. All keys live in `DEFAULT_CONFIG` in [`auto_orchestration.py`](https://github.com/alexherrero/agentm/blob/main/harness/skills/memory/scripts/auto_orchestration.py). See [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Orchestration) for the why. See [Tune auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Tune-Auto-Orchestration) to edit the config.
+Two files drive the memory push-surface. You tune the config at `<vault>/personal/auto-orchestration-config.md`. It holds toggles, thresholds, and cooldowns. It auto-seeds with defaults. Re-seeding never clobbers your edits. The system stores runtime state at `<vault>/_meta/auto-orchestration-state.json`. This state holds last-fire-per-chain timestamps. It also holds the last-shown snapshot for the shifted-since-last-shown check. All keys live in `DEFAULT_CONFIG` in [`auto_orchestration.py`](https://github.com/alexherrero/agentm/blob/main/harness/skills/memory/scripts/auto_orchestration.py). See [Auto-orchestration](Auto-Orchestration) for the why. See [Tune auto-orchestration](Tune-Auto-Orchestration) to edit the config.
 
 ## ⚡ Quick Reference
 
@@ -12,7 +12,7 @@ Two files drive the memory push-surface. You tune the config at `<vault>/persona
 | What are the four config groups? | Emission toggles · briefing thresholds · nudge thresholds · chain cooldowns. |
 | What does the state file gate? | Cooldown windows (`should_fire(chain, now)`) and the shifted-since-last-shown briefing check. |
 | Who writes the state file? | `auto_orchestration.py` alone — via `save_state()`. No other script in `orchestration_*.py` may call `save_state` directly (V5-5 single-writer invariant, LC-2; enforced by `verify-v4.sh` segment G). |
-| Related pages | [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Orchestration), [Tune auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Tune-Auto-Orchestration) |
+| Related pages | [Auto-orchestration](Auto-Orchestration), [Tune auto-orchestration](Tune-Auto-Orchestration) |
 
 ## Emission toggles
 
@@ -80,6 +80,6 @@ The idle chain runs these bounded steps in order. The `enable_idle_chain` toggle
 
 ## Related
 
-- [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Auto-Orchestration) explains what these knobs change. It shows why the surface never nags.
-- [Tune auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Tune-Auto-Orchestration) provides the recipe for editing the config.
-- [AgentMemory context payload](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/AgentMemory-Context-Payload) details the vault folder map. These files reference the `_inbox/`, `_idea-incubator/`, `_meta/`, and `personal/` paths.
+- [Auto-orchestration](Auto-Orchestration) explains what these knobs change. It shows why the surface never nags.
+- [Tune auto-orchestration](Tune-Auto-Orchestration) provides the recipe for editing the config.
+- [AgentMemory context payload](AgentMemory-Context-Payload) details the vault folder map. These files reference the `_inbox/`, `_idea-incubator/`, `_meta/`, and `personal/` paths.

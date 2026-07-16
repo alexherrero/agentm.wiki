@@ -1,6 +1,6 @@
 # Vault write protocol
 
-The memory engine writes a Drive-synced vault safely when two or more agent sessions run at once. You must follow three operator habits to keep it safe. The *why* is the [Memory-storage seam design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/memory-storage-seam). This page is the lookup.
+The memory engine writes a Drive-synced vault safely when two or more agent sessions run at once. You must follow three operator habits to keep it safe. The *why* is the [Memory-storage seam design](memory-storage-seam). This page is the lookup.
 
 ## ⚡ Quick Reference
 
@@ -34,6 +34,6 @@ The `conflict-merger-session-start` hook sweeps the vault on session boot. It **
 
 ## See also
 
-- [Memory-storage seam — The vault-write protocol](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/memory-storage-seam) — You find the full rationale, the five R4 rules, and the re-audit triggers here.
-- [Run without a vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Run-Without-A-Vault) — You use the repo-local state mode here. It is partitioned. It needs no mutex.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) · [How-to](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/How-To) · [Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Reference) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Home)
+- [Memory-storage seam — The vault-write protocol](memory-storage-seam) — You find the full rationale, the five R4 rules, and the re-audit triggers here.
+- [Run without a vault](Run-Without-A-Vault) — You use the repo-local state mode here. It is partitioned. It needs no mutex.
+- [CI gates](CI-Gates) · [How-to](How-To) · [Reference](Reference) · [Home](Home)

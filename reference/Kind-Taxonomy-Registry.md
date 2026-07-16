@@ -1,9 +1,9 @@
 # Kind-taxonomy registry + frontmatter validator reference
 
 > [!NOTE]
-> **Status: implemented** — `PLAN-v6-15-v6-18-typed-object-moc` ships this reference across four sub-deliverables. All are shipped. [AgentM Memory System](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) governs this plan. You can confirm this via `governs_resolver.py`. Note that `agentm-memory-index.md` is a distinct sibling design. It covers the V6-11 SQLite metadata index. It does not cover this plan. Task 1 ships the registry in `kind_registry.py`. Task 2 ships the validator in `frontmatter_validator.py`. Task 3 ships the [MOC generator](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/MOC-Generator). You can find its own reference page linked here. Task 4 ships the advisory `check-kind-taxonomy` step in `check-all.sh`. You can see the per-section status notes below.
+> **Status: implemented** — `PLAN-v6-15-v6-18-typed-object-moc` ships this reference across four sub-deliverables. All are shipped. [AgentM Memory System](../designs/agentm-memory-system) governs this plan. You can confirm this via `governs_resolver.py`. Note that `agentm-memory-index.md` is a distinct sibling design. It covers the V6-11 SQLite metadata index. It does not cover this plan. Task 1 ships the registry in `kind_registry.py`. Task 2 ships the validator in `frontmatter_validator.py`. Task 3 ships the [MOC generator](MOC-Generator). You can find its own reference page linked here. Task 4 ships the advisory `check-kind-taxonomy` step in `check-all.sh`. You can see the per-section status notes below.
 
-The `kind_registry.py` script formalizes the vault's existing free-form `kind:` frontmatter taxonomy. It provides a recognized-set catalog. It also provides a read-only audit CLI. The `frontmatter_validator.py` script adds a check-only validator on top of this registry. It has the same read-only, report-not-mutate shape as [`vault_lint.py`](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Vault-Lint-Checks). It scopes narrowly to the `kind` value and the universal required fields. It does not perform the full nine-check frontmatter sweep.
+The `kind_registry.py` script formalizes the vault's existing free-form `kind:` frontmatter taxonomy. It provides a recognized-set catalog. It also provides a read-only audit CLI. The `frontmatter_validator.py` script adds a check-only validator on top of this registry. It has the same read-only, report-not-mutate shape as [`vault_lint.py`](Vault-Lint-Checks). It scopes narrowly to the `kind` value and the universal required fields. It does not perform the full nine-check frontmatter sweep.
 
 ## ⚡ Quick Reference
 
@@ -16,7 +16,7 @@ The `kind_registry.py` script formalizes the vault's existing free-form `kind:` 
 | How do I run an audit? | `python3 harness/skills/memory/scripts/kind_registry.py audit <vault_path>` — works from any working directory; the `vault` argument is passed straight to `pathlib.Path()` with no cwd-relative resolution (`kind_registry.py:111`). |
 | How do I check one note or the whole vault? | `python3 harness/skills/memory/scripts/frontmatter_validator.py --check <path>` (one note) / `--check-vault <vault_path>` (walks `personal/` + `projects/`, excluding the DC-4 dirs) (`frontmatter_validator.py:120-149`). |
 | Is this wired into CI as a hard gate? | No — advisory/report-only. See [Advisory kind-taxonomy check](#advisory-kind-taxonomy-check-in-check-allsh) below. |
-| Related pages | [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault) · [Vault lint checks](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Vault-Lint-Checks) · [AgentM Memory System](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) |
+| Related pages | [Audit the vault](../how-to/Audit-The-Vault) · [Vault lint checks](Vault-Lint-Checks) · [AgentM Memory System](../designs/agentm-memory-system) |
 
 ## Registry (task 1)
 
@@ -39,7 +39,7 @@ Shipped surface:
 | `audit(vault_path)` | `audit(vault_path: Path \| str) -> dict` (`kind_registry.py:101`) | Read-only scan of a vault's `kind:` values. Returns `{"by_kind": {kind: count}, "malformed": [(path, raw_kind)], "unrecognized": [(path, raw_kind)], "total_files": int}`. Walks `personal/`, `projects/`, `_idea-incubator/` (`_WALK_SUBDIRS`, `kind_registry.py:65`), mirroring `vec_index.py`'s `full_sync` walk roots; skips `_archive/` dirs and `PLAN.archive.*` files. `"malformed"` is a raw value failing `is_kebab()`; `"unrecognized"` is valid kebab-case but absent from `KNOWN_KINDS`. A note with no extractable `kind:` at all still counts toward `total_files` but appears in no other bucket. |
 | CLI: `audit <vault>` | `python3 harness/skills/memory/scripts/kind_registry.py audit <vault_path>` (`kind_registry.py:166-183`) | Runs `audit()` against the given vault path and prints a human-readable report (`_print_report`, `kind_registry.py:151`) — total files scanned, known-kind counts by frequency, then unrecognized and malformed lists. |
 
-You reserved two kinds in [AgentM Memory Index](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-index). These are `session-cost` and `failure-incident`. They are recognized values in this same catalog. You do not keep them in a separate list.
+You reserved two kinds in [AgentM Memory Index](../designs/agentm-memory-index). These are `session-cost` and `failure-incident`. They are recognized values in this same catalog. You do not keep them in a separate list.
 
 ## Validator (task 2)
 
@@ -69,20 +69,20 @@ You can run the CLI (`frontmatter_validator.py:120-153`). The `--check <path>` f
 | Schema source | Imports `save.py`'s `FRONTMATTER_FIELD_ORDER` / `REQUIRED_FRONTMATTER_FIELDS` | `kind_registry.py` keeps its own standalone `REQUIRED_UNIVERSAL_FIELDS` tuple (no import-time dependency on `save.py`); `frontmatter_validator.py` imports it directly |
 | Exclusion dirs | N/A | `_EXCLUDE_DIRS` (`frontmatter_validator.py:35`) mirrors `vault_lint.py`'s own `_EXCLUDE_DIRS` exactly (DC-4): `_idea-incubator, _meta, _harness, _inbox, _dream-staging` |
 
-You should point operators to [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault). This page explains which tool answers "is this note's `kind` legitimate" versus "is this note's frontmatter shape correct."
+You should point operators to [Audit the vault](../how-to/Audit-The-Vault). This page explains which tool answers "is this note's `kind` legitimate" versus "is this note's frontmatter shape correct."
 
 ## Downstream consumer
 
-The [MOC generator](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/MOC-Generator) (task 3, V6-18) depends on this registry. It uses the registry to label each generated Map-of-Content page's group as a known kind or an unrecognized one.
+The [MOC generator](MOC-Generator) (task 3, V6-18) depends on this registry. It uses the registry to label each generated Map-of-Content page's group as a known kind or an unrecognized one.
 
 ## Advisory kind-taxonomy check in check-all.sh (task 4)
 
-You wired a `check-kind-taxonomy` step (`scripts/check-kind-taxonomy.sh`) into `scripts/check-all.sh`. This runs the task-1 `audit()` against `$MEMORY_VAULT_PATH` when you set it. It performs a graceful skip (exit 0) when unset or not a directory. This follows the pattern of other vault-dependent checks. It acts like the existing `check-slop.py --report wiki` step. It is **report-only, never a failing gate**. You cannot use a hard PASS/FAIL on the real vault's 47-value mess yet. You must first make an operator judgment call on normalization. You parked this in [agentm issue #273](https://github.com/alexherrero/agentm/issues/273). The script prints violations as a report. The step's own exit code stays 0 regardless of findings. You confirmed this via subprocess-driven tests in `scripts/test_check_kind_taxonomy.py`. These tests verify an unset path, nonexistent path, clean vault, and a vault with real violations all exit 0. You can read the gate table entry in [CI Gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates).
+You wired a `check-kind-taxonomy` step (`scripts/check-kind-taxonomy.sh`) into `scripts/check-all.sh`. This runs the task-1 `audit()` against `$MEMORY_VAULT_PATH` when you set it. It performs a graceful skip (exit 0) when unset or not a directory. This follows the pattern of other vault-dependent checks. It acts like the existing `check-slop.py --report wiki` step. It is **report-only, never a failing gate**. You cannot use a hard PASS/FAIL on the real vault's 47-value mess yet. You must first make an operator judgment call on normalization. You parked this in [agentm issue #273](https://github.com/alexherrero/agentm/issues/273). The script prints violations as a report. The step's own exit code stays 0 regardless of findings. You confirmed this via subprocess-driven tests in `scripts/test_check_kind_taxonomy.py`. These tests verify an unset path, nonexistent path, clean vault, and a vault with real violations all exit 0. You can read the gate table entry in [CI Gates](CI-Gates).
 
 ## Related
 
-- [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault) — This provides the operator recipe for the sibling `vault_lint.py` tool.
-- [Vault lint checks reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Vault-Lint-Checks) — This lists the nine-check catalog. This plan's registry and validator complement it rather than duplicate it.
-- [AgentM Memory System](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) — This provides the governing design (V6-15).
-- [AgentM Memory Index](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-index) — This sibling design reserves the `session-cost` and `failure-incident` kinds. You can refer to [Registry (task 1)](#registry-task-1) above.
-- [CI Gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — This documents the advisory `check-kind-taxonomy` step once shipped.
+- [Audit the vault](../how-to/Audit-The-Vault) — This provides the operator recipe for the sibling `vault_lint.py` tool.
+- [Vault lint checks reference](Vault-Lint-Checks) — This lists the nine-check catalog. This plan's registry and validator complement it rather than duplicate it.
+- [AgentM Memory System](../designs/agentm-memory-system) — This provides the governing design (V6-15).
+- [AgentM Memory Index](../designs/agentm-memory-index) — This sibling design reserves the `session-cost` and `failure-incident` kinds. You can refer to [Registry (task 1)](#registry-task-1) above.
+- [CI Gates](CI-Gates) — This documents the advisory `check-kind-taxonomy` step once shipped.

@@ -40,7 +40,7 @@ The replace-vs-append split is what the design leans on. `PLAN-*` files are **re
 
 ## Why this is a naming convention, not a dispatcher rewrite
 
-The state resolver is already filename-agnostic. `vault_state_path(resolution, filename)` does pure path construction, and `safe_write_replace_style` runs its content-hash CAS on an arbitrary path — neither keys on the literal string `"PLAN.md"`. Named plans fall out of that resolver for free: a named file is just a different `filename` argument threading through the same path construction and the same atomic-write-under-mutex machinery (see [Vault write protocol](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Vault-Write-Protocol)).
+The state resolver is already filename-agnostic. `vault_state_path(resolution, filename)` does pure path construction, and `safe_write_replace_style` runs its content-hash CAS on an arbitrary path — neither keys on the literal string `"PLAN.md"`. Named plans fall out of that resolver for free: a named file is just a different `filename` argument threading through the same path construction and the same atomic-write-under-mutex machinery (see [Vault write protocol](Vault-Write-Protocol)).
 
 What the substrate work adds is not new resolution logic but two guards that lock the contract: a test suite that proves the round-trip — a `PLAN-foo.md` resolves under `_harness/`, named content reads and writes back, content-hash CAS raises on a stale hash exactly as it does for the singleton, and the conflict janitor flags `PLAN-foo (conflicted copy …).md` — and the `check-multi-plan-naming` gate (CI gate #13), which asserts the resolver still exposes the named-plan entry points (`resolve_active_plan` and `harness_state_dir`) and that no curated harness doc silently reasserts a singleton. Both are locked by dedicated test suites; see the shipped-surfaces table [below](#what-has-shipped-so-far) for the files and counts.
 
@@ -114,7 +114,7 @@ This slice stops at a deliberate boundary:
 - It ships **no integration / merge command** — combining two workers' output is a later plan.
 - It defines **no role agent-defs** (researcher / project-manager / tech-lead / worker) — also later.
 - It does **not** retire the `worktrees-never-auto` convention — that changes behavior for concurrent sessions and lands with the worktree component, not here.
-- It does **not** arbitrate claims or leases between workers. The read-model ([Queue status lite](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Queue-Status-Lite)) is informational only; **the human is the arbiter**.
+- It does **not** arbitrate claims or leases between workers. The read-model ([Queue status lite](Queue-Status-Lite)) is informational only; **the human is the arbiter**.
 
 ## Build history
 
@@ -124,9 +124,9 @@ The substrate shipped under "V5-10 part 1 — Multi-plan state" (the local, giti
 
 ## Related
 
-- [Queue status lite](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Queue-Status-Lite) — the read-only coordinator dashboard that lists every active plan and its status.
-- [Vault write protocol](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Vault-Write-Protocol) — the per-vault mutex + content-hash CAS + atomic writer that every `PLAN-*` replace-style write goes through.
-- [Memory-storage seam — The vault-write protocol](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/memory-storage-seam) — the concurrency floor (N≥2 writers) that named plans rely on; the hard dependency this slice builds on.
-- [AgentM HLD — V5 unbundling of the dev loop](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-hld) — why the phase behavior lives in crickets and the state substrate lives here.
-- [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Single-Repo-State-Mode) — the related repo-local `.project-mode` marker pattern that `resolve_active_plan`'s `.harness/active-plan` marker mirrors.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/CI-Gates) — the `check-multi-plan-naming` gate (#13) that locks the naming contract.
+- [Queue status lite](Queue-Status-Lite) — the read-only coordinator dashboard that lists every active plan and its status.
+- [Vault write protocol](Vault-Write-Protocol) — the per-vault mutex + content-hash CAS + atomic writer that every `PLAN-*` replace-style write goes through.
+- [Memory-storage seam — The vault-write protocol](memory-storage-seam) — the concurrency floor (N≥2 writers) that named plans rely on; the hard dependency this slice builds on.
+- [AgentM HLD — V5 unbundling of the dev loop](agentm-hld) — why the phase behavior lives in crickets and the state substrate lives here.
+- [Single-repo state mode](Single-Repo-State-Mode) — the related repo-local `.project-mode` marker pattern that `resolve_active_plan`'s `.harness/active-plan` marker mirrors.
+- [CI gates](CI-Gates) — the `check-multi-plan-naming` gate (#13) that locks the naming contract.

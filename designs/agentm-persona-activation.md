@@ -1,13 +1,13 @@
 
-> **Persona activation is how agentm puts on a persona — the Engineer, the Reviewer, the Planner — and gives it the right model, standards, and tools for the job.** **Built 2026-07-06** (`scripts/persona_resolve.py` + `scripts/persona_compile.py`) — parent [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld).
+> **Persona activation is how agentm puts on a persona — the Engineer, the Reviewer, the Planner — and gives it the right model, standards, and tools for the job.** **Built 2026-07-06** (`scripts/persona_resolve.py` + `scripts/persona_compile.py`) — parent [agentm HLD](agentm-hld).
 
 # AgentM Persona Activation Design
 
 ## Objective
 
-A persona is a hat the agent wears for a job — the Engineer, the Reviewer, the Planner — each borrowing tools from the toolbox without owning them. The [persona tier](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/persona-tier) design already built the parts a persona is made of: the persona file format, the check that validates it, the always-on **brain** (the memory engine that sits under every persona), and a first Planner persona. The step that puts a persona on while the agent is running — picking it, loading it, and giving it its model, standards, and tools — is this design, and it shipped 2026-07-06.
+A persona is a hat the agent wears for a job — the Engineer, the Reviewer, the Planner — each borrowing tools from the toolbox without owning them. The [persona tier](persona-tier) design already built the parts a persona is made of: the persona file format, the check that validates it, the always-on **brain** (the memory engine that sits under every persona), and a first Planner persona. The step that puts a persona on while the agent is running — picking it, loading it, and giving it its model, standards, and tools — is this design, and it shipped 2026-07-06.
 
-**As-built:** `persona_resolve.py`'s `adopt(name, mode)` runs select → gate → load → resolve-bindings → compose (steps 1-5 of the six below); `persona_compile.py` + `install.sh`'s persona-walk realize step 6 (the per-host launch) for the sub-agent mode. The Planner persona can now actually be activated. Several neighboring designs still lean on pieces of their own: [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing)'s own tier-scale build is separate (this design's `tier:` binding calls its declared resolver contract regardless), and automatic switching stays research-open (below).
+**As-built:** `persona_resolve.py`'s `adopt(name, mode)` runs select → gate → load → resolve-bindings → compose (steps 1-5 of the six below); `persona_compile.py` + `install.sh`'s persona-walk realize step 6 (the per-host launch) for the sub-agent mode. The Planner persona can now actually be activated. Several neighboring designs still lean on pieces of their own: [model + effort routing](agentm-model-effort-routing)'s own tier-scale build is separate (this design's `tier:` binding calls its declared resolver contract regardless), and automatic switching stays research-open (below).
 
 ## Overview
 
@@ -76,8 +76,8 @@ The persona's working **state** is not in the manifest; it comes from Memory ben
 
 Each binding resolves through the resolver that owns it; activation applies the result and never reaches back. All three resolvers are pure and never raise, so a missing binding degrades gracefully and adoption still completes.
 
-- **`tier:`** → the [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing) scale (defined in that design, not in agent memory). The tiers are a five-rung model-and-effort ladder: **T0 Mechanical** (cheapest model, low effort — rote edits, log-scraping), **T1 Execute** (`opusplan`, medium effort — long autonomous build stretches), **T2 Author** (strongest model, high effort — planning, design, holding the technical bar), **T3 Architect** (strongest, max effort — cross-system design and roadmap calls), and **T4 Deep** (strongest, max effort plus orchestration — research and adversarial audit). Activation resolves the persona's declared tier to a concrete model + effort and applies it; the persona declares its tier, the routing design owns the scale.
-- **`opinions:`** → `opinion_resolve(name)` from the [opinion registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinion-registry), folding the coded base ⊕ the learned supplement, always-latest. The persona-adoption seam is exactly the consumer the registry named as activation-blocked.
+- **`tier:`** → the [model + effort routing](agentm-model-effort-routing) scale (defined in that design, not in agent memory). The tiers are a five-rung model-and-effort ladder: **T0 Mechanical** (cheapest model, low effort — rote edits, log-scraping), **T1 Execute** (`opusplan`, medium effort — long autonomous build stretches), **T2 Author** (strongest model, high effort — planning, design, holding the technical bar), **T3 Architect** (strongest, max effort — cross-system design and roadmap calls), and **T4 Deep** (strongest, max effort plus orchestration — research and adversarial audit). Activation resolves the persona's declared tier to a concrete model + effort and applies it; the persona declares its tier, the routing design owns the scale.
+- **`opinions:`** → `opinion_resolve(name)` from the [opinion registry](agentm-opinion-registry), folding the coded base ⊕ the learned supplement, always-latest. The persona-adoption seam is exactly the consumer the registry named as activation-blocked.
 - **`enhances:` / `requires:`** → `capability_resolver.py`. `requires:` is hard (gate-floored to substrate); `enhances:` is soft (absent → graceful degrade).
 
 The arrows run one way — persona → opinions, persona → capabilities, persona → tier scale. Nothing depends back on the persona.
@@ -102,23 +102,23 @@ Extend `check-personas.py` (the built gate — exit 0/1/2, in `check-all.sh` + C
 
 ### The boundary
 
-- **vs the [opinion registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinion-registry)** — the registry owns `opinion_resolve` (base ⊕ supplement); activation calls it at adoption to bind a persona's `opinions:`. The registry's CLI + composition-edge consumers work before activation exists; only its persona-axis consumers wait on this.
+- **vs the [opinion registry](agentm-opinion-registry)** — the registry owns `opinion_resolve` (base ⊕ supplement); activation calls it at adoption to bind a persona's `opinions:`. The registry's CLI + composition-edge consumers work before activation exists; only its persona-axis consumers wait on this.
 - **vs the capability resolver** — `capability_resolver.py` owns name → installed-capability matching; activation composes the resolved tools into the running persona.
-- **vs [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing)** — that design owns the T0–T4 scale + per-host rendering; activation applies the declared tier at adoption.
-- **vs [persona tier](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/persona-tier)** — that design owns the primitive and the gate (the persona-vs-tool discriminator is owned by [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas)); this design is its build-part 3 (load-on-demand + the surfacing/activation path), the one part V5-11 did not ship.
+- **vs [model + effort routing](agentm-model-effort-routing)** — that design owns the T0–T4 scale + per-host rendering; activation applies the declared tier at adoption.
+- **vs [persona tier](persona-tier)** — that design owns the primitive and the gate (the persona-vs-tool discriminator is owned by [personas](agentm-personas)); this design is its build-part 3 (load-on-demand + the surfacing/activation path), the one part V5-11 did not ship.
 - **vs the host dispatch** — the host owns `Task` / `start_subagent` + description-routing; activation compiles a persona down to the host's agent-def or `SKILL.md` and rides those rails. A persona is a layer above a host sub-agent — surfaced through one on the cold-dispatch path, while remaining a durable classification that outlives any single dispatch.
 
 ## Dependencies
 
-- **calls the three resolvers** — `capability_resolver.py` (built), plus the [opinion registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinion-registry)'s `opinion_resolve` and the [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing) scale (both designed, building in the same wave). All are pure, one-way, and never raise.
-- **extends the built gate** — `check-personas.py` gains the four new-axis checks; the primitive + the gate stay owned by [persona tier](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/persona-tier).
+- **calls the three resolvers** — `capability_resolver.py` (built), plus the [opinion registry](agentm-opinion-registry)'s `opinion_resolve` and the [model + effort routing](agentm-model-effort-routing) scale (both designed, building in the same wave). All are pure, one-way, and never raise.
+- **extends the built gate** — `check-personas.py` gains the four new-axis checks; the primitive + the gate stay owned by [persona tier](persona-tier).
 - **rides the host dispatch** — Claude Code agent-defs (`Task` `subagent_type` + `description` routing) and Antigravity's `SKILL.md` + `start_subagent`; `install.sh` learns `personas/`.
-- **composes Memory beneath** — the always-on `brain` ([memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)) sits under every adoption.
-- **points up at** [persona tier](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/persona-tier) (build-part 3) and the [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) §Personas; the crickets side of the wiring is [composition](https://github.com/alexherrero/crickets/wiki/crickets-composition).
+- **composes Memory beneath** — the always-on `brain` ([memory system](agentm-memory-system)) sits under every adoption.
+- **points up at** [persona tier](persona-tier) (build-part 3) and the [agentm HLD](agentm-hld) §Personas; the crickets side of the wiring is [composition](https://github.com/alexherrero/crickets/wiki/crickets-composition).
 
 ## Migrations
 
-- **Done.** Repointed [persona tier](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/persona-tier)'s build-part-3 `[PENDING-IMPL]` to name this design as its specification (2026-07-06); the `persona-activation` seeding row + the real `governs:` glob are stamped in the area-taxonomy (no new area — it joins persona-tier there).
+- **Done.** Repointed [persona tier](persona-tier)'s build-part-3 `[PENDING-IMPL]` to name this design as its specification (2026-07-06); the `persona-activation` seeding row + the real `governs:` glob are stamped in the area-taxonomy (no new area — it joins persona-tier there).
 - **Partly done at build:** extended `check-personas.py` for the four axes; wrote the adoption path (`persona_resolve.py` / `adopt`); taught `install.sh` to dispatch `personas/`. **Done (2026-07-06):** renamed the persona file `personas/rememberer.md` → `personas/brain.md` (frontmatter `name:` included), with its test fixture (`test_persona_resolve.py`) and the reference pages that named it (`persona-tier-schema.md`, `Completed-Features.md`) updated to match. **Still open:** adding the four new axes to the two existing manifests (`brain`, `team-coordinator`) — a separate code change, out of scope for the rename.
 - **Status honesty — done.** Persona-tier's build-part-3 and the neighbor `[PENDING-IMPL]` markers flip to as-built in this same pass. The Planner seed and the ≥4-deep board depth still stay hand-maintained until the github-projects Planner (TPM) build lands (Wave D) — activation makes the Planner *activatable*, it does not make board-depth maintenance automatic.
 
@@ -147,8 +147,8 @@ Extend `check-personas.py` (the built gate — exit 0/1/2, in `check-all.sh` + C
 - **The gate to extend:** `scripts/check-personas.py` (the built persona validator — `kind` / `requires` ⊆ substrate / no-always-load)
 - **The host dispatch to ride:** `harness/agents/*.md` (the agent-defs `install.sh` dispatches; `subagent_type` / `description` / `model:` are the Claude-Code dispatch form the compile step produces) · `install.sh` (the agent-dispatch path + the Antigravity `SKILL.md` wrap)
 - **The seeds that run today:** `personas/brain.md` (the degenerate always-on persona) · `personas/team-coordinator.md` (the Planner (TPM) seed + its built capability scripts)
-- **Up:** [persona tier](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/persona-tier) (build-part 3) · [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas) (the roster + adoption) · [agentm HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) §Personas
-- **Calls / composes:** [opinion registry](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-opinion-registry) · [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing) · [memory system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) (Memory beneath) · [composition](https://github.com/alexherrero/crickets/wiki/crickets-composition) (the crickets wiring)
+- **Up:** [persona tier](persona-tier) (build-part 3) · [personas](agentm-personas) (the roster + adoption) · [agentm HLD](agentm-hld) §Personas
+- **Calls / composes:** [opinion registry](agentm-opinion-registry) · [model + effort routing](agentm-model-effort-routing) · [memory system](agentm-memory-system) (Memory beneath) · [composition](https://github.com/alexherrero/crickets/wiki/crickets-composition) (the crickets wiring)
 
 ## Amendment log
 

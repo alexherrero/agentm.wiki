@@ -12,8 +12,8 @@ The `notes_link_discovery.py` script scores signals. It finds related-but-unlink
 | What are the two signals? | **TF-IDF** content overlap (lexical) + **embedding** cosine (semantic, opt-in via `--embeddings`). Folder + date proximity are weak context. |
 | Does the audit ever edit a note? | Not by default — read-only / surface-only (DC-1). The opt-in `--apply` flag is the one exception: it writes the safe suggestions into a marked `## Related` section, backup-first + idempotent (you directed it; A3 satisfied). |
 | Where do outputs live? | Report → `<vault>/_meta/notes-links-<date>.md`; embedding cache → `<vault>/_meta/notes-embeddings.json`. Both under the agent-controlled vault, never beside a personal note, never the AgentMemory `vec-index.db`. |
-| How do I run the report? | See [Find missing note links](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Find-Missing-Note-Links). |
-| Related pages | [Find missing note links](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Find-Missing-Note-Links) |
+| How do I run the report? | See [Find missing note links](Find-Missing-Note-Links). |
+| Related pages | [Find missing note links](Find-Missing-Note-Links) |
 
 ## Signals
 
@@ -41,4 +41,4 @@ The corpus contains ~390 notes. This creates ≈76k candidate pairs. The TF-IDF 
 
 ## Related
 
-- [Find missing note links](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Find-Missing-Note-Links) — You use this operator recipe to run the audit and read the report.
+- [Find missing note links](Find-Missing-Note-Links) — You use this operator recipe to run the audit and read the report.

@@ -1,7 +1,7 @@
 <!-- mode: index -->
 # Explanation
 
-These pages explain *why* AgentM works the way it does — the choices behind it and the trade-offs each one accepts. If you are looking for technical specifications, see [Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Reference). For high-level design, see [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Architecture).
+These pages explain *why* AgentM works the way it does — the choices behind it and the trade-offs each one accepts. If you are looking for technical specifications, see [Reference](Reference). For high-level design, see [Architecture](Architecture).
 
 ## What AgentM is
 
@@ -11,27 +11,27 @@ AgentM gives your coding agent a permanent memory. It writes what it learns — 
 
 A note moves through six stages between the moment it's noticed and the moment it's quietly retired:
 
-1. **Capture** — reflection notices something durable in a session. A confident, clear-cut signal saves straight to a curated note; a hunch lands in an inbox for you to confirm or drop. See [Experience & Dreaming](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-experience-and-dreaming).
-2. **Index** — the note is embedded into the vector index and linked to its neighbors by typed edges (`uses`, `fixed`, `supersedes`, and six more), so recall can follow a relationship, not just match text. See [Memory index](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-memory-index).
+1. **Capture** — reflection notices something durable in a session. A confident, clear-cut signal saves straight to a curated note; a hunch lands in an inbox for you to confirm or drop. See [Experience & Dreaming](agentm-experience-and-dreaming).
+2. **Index** — the note is embedded into the vector index and linked to its neighbors by typed edges (`uses`, `fixed`, `supersedes`, and six more), so recall can follow a relationship, not just match text. See [Memory index](agentm-memory-index).
 3. **Recall** — every prompt searches the vault by meaning and by keyword, on top of a small always-load floor of standing rules that never has to be searched for.
 4. **Heat** — notes that keep getting used float up toward that always-load floor; notes nobody's touched cool back down. Forgetting is a managed policy here, not an accident.
 5. **Sleep** — between sessions, dreaming looks over the inbox and proposes promotions, links, and expirations. Every proposal is undo-backed, and none of them apply without you confirming.
-6. **Watch** — `/console`, the session-start digest (see [Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Auto-Orchestration)), and the nightly [health score](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Health-Scorecard) keep the collection's shape visible, so drift shows up before it becomes a problem.
+6. **Watch** — `/console`, the session-start digest (see [Auto-orchestration](Auto-Orchestration)), and the nightly [health score](Health-Scorecard) keep the collection's shape visible, so drift shows up before it becomes a problem.
 
 ## What's here
 
-- **[Product intent](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Product-Intent)** — why we created AgentM, and who it is for.
-- **[How the pieces fit](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/How-The-Pieces-Fit)** — how the phases, adapters, templates, and scripts work together.
-- **[Memory↔storage seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Storage-Seam-Concepts)** — why the engine uses an interface for generalized storage access, and why the default store is plain markdown.
-- **[Memory↔process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Memory-Process-Seam)** — why a process reaches the engine through a client, and why that dependency is one way.
-- **[Soft composition and hard composition](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Soft-Composition)** — why in plugins `enhances:` and `requires:` stay separate, and what the capability resolver does.
-- **[Auto-detect + Auto-configure](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Auto-Detect-Configure)** — why the first session proposes a config and waits for your approval, and why it lives in `project.json`.
-- **[Auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Auto-Orchestration)** — why the memory skills became something automatic instead of explicitly requested, and how the briefing, idle work, and phase dispatch stay quiet until they are needed.
-- **[Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Single-Repo-State-Mode)** — why AgentM falls back to repo-local state when there is no vault accessible.
-- **[GitHub Projects integration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/GitHub-Projects-Integration)** — why and how the harness mirrors your work onto a GitHub board.
-- **[Named plans](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Named-Plans)** — why the harness can hold more than one active plan in a single shared vault.
-- **[Health scorecard](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Health-Scorecard)** — the nightly health-tier scorecard's own reasoning: why it's advisory-only, and why a dark check counts for neither the family score nor against it.
+- **[Product intent](Product-Intent)** — why we created AgentM, and who it is for.
+- **[How the pieces fit](How-The-Pieces-Fit)** — how the phases, adapters, templates, and scripts work together.
+- **[Memory↔storage seam](Storage-Seam-Concepts)** — why the engine uses an interface for generalized storage access, and why the default store is plain markdown.
+- **[Memory↔process seam](Memory-Process-Seam)** — why a process reaches the engine through a client, and why that dependency is one way.
+- **[Soft composition and hard composition](Soft-Composition)** — why in plugins `enhances:` and `requires:` stay separate, and what the capability resolver does.
+- **[Auto-detect + Auto-configure](Auto-Detect-Configure)** — why the first session proposes a config and waits for your approval, and why it lives in `project.json`.
+- **[Auto-orchestration](Auto-Orchestration)** — why the memory skills became something automatic instead of explicitly requested, and how the briefing, idle work, and phase dispatch stay quiet until they are needed.
+- **[Single-repo state mode](Single-Repo-State-Mode)** — why AgentM falls back to repo-local state when there is no vault accessible.
+- **[GitHub Projects integration](GitHub-Projects-Integration)** — why and how the harness mirrors your work onto a GitHub board.
+- **[Named plans](Named-Plans)** — why the harness can hold more than one active plan in a single shared vault.
+- **[Health scorecard](Health-Scorecard)** — the nightly health-tier scorecard's own reasoning: why it's advisory-only, and why a dark check counts for neither the family score nor against it.
 
 ## See also
 
-[Designs](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Designs) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Architecture) · [Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Reference) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Home)
+[Designs](Designs) · [Architecture](Architecture) · [Reference](Reference) · [Home](Home)

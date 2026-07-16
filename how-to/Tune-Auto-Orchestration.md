@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Goal:** Adjust the auto-orchestration toggles, thresholds, and cooldowns so the SessionStart briefing and idle-time memory chain fire on a cadence that fits how you work.
-> **Prereqs:** `MEMORY_VAULT_PATH` set; harness with the auto-orchestration push-surface installed (V4 #23). See [Auto-orchestration config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Auto-Orchestration-Config) for every key this page edits.
+> **Prereqs:** `MEMORY_VAULT_PATH` set; harness with the auto-orchestration push-surface installed (V4 #23). See [Auto-orchestration config](Auto-Orchestration-Config) for every key this page edits.
 
 The tunables live in `<vault>/personal/auto-orchestration-config.md`, auto-seeded with sensible defaults the first time the push-surface runs. The file is yours to edit — a re-seed never clobbers your edits. Every key sits in one `settings` fence; you change a value, save, and the next run picks it up. Below, you edit a threshold, a cooldown, or a toggle, then verify the change with `--dry-run`.
 
@@ -76,6 +76,6 @@ The tunables live in `<vault>/personal/auto-orchestration-config.md`, auto-seede
 
 ## See also
 
-- [Auto-orchestration config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Auto-Orchestration-Config) — every config key and the state-file shape.
-- [Auto-orchestration — the memory push-surface](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Auto-Orchestration) — what the briefing and idle chain do, and why they never nag.
-- [Use auto-context in harness phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Use-Auto-Context-In-Harness-Phases) — tuning the complementary phase-boundary pull surface (recall budgets, save mode).
+- [Auto-orchestration config](Auto-Orchestration-Config) — every config key and the state-file shape.
+- [Auto-orchestration — the memory push-surface](Auto-Orchestration) — what the briefing and idle chain do, and why they never nag.
+- [Use auto-context in harness phases](Use-Auto-Context-In-Harness-Phases) — tuning the complementary phase-boundary pull surface (recall budgets, save mode).

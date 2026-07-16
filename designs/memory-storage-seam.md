@@ -1,5 +1,5 @@
 
-> This is the **living storage-seam design** for agentm. It absorbs six predecessor ADRs retired by the AG Phase 2 fold: **ADR 0009** (on-host state-mode config), **ADR 0012** (vault-write protocol), **ADR 0013** (seam and fail-loud selection), **ADR 0018** (V5-3 storage cutover, DC-1 reversed by ADR 0020), **ADR 0019** (V5-6 routing-plane de-vaulting), and **ADR 0020** (backend-aware harness state, the current truth for state routing). Decision history — rationale, why-not-the-alternative, re-audit triggers — is preserved in the **Amendment log** at the bottom. (AG Phase 2, 2026-06-21; see [Design governance](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/Design-Governance).)
+> This is the **living storage-seam design** for agentm. It absorbs six predecessor ADRs retired by the AG Phase 2 fold: **ADR 0009** (on-host state-mode config), **ADR 0012** (vault-write protocol), **ADR 0013** (seam and fail-loud selection), **ADR 0018** (V5-3 storage cutover, DC-1 reversed by ADR 0020), **ADR 0019** (V5-6 routing-plane de-vaulting), and **ADR 0020** (backend-aware harness state, the current truth for state routing). Decision history — rationale, why-not-the-alternative, re-audit triggers — is preserved in the **Amendment log** at the bottom. (AG Phase 2, 2026-06-21; see [Design governance](Design-Governance).)
 
 # Memory↔Storage Seam
 
@@ -112,7 +112,7 @@ The state mode (vault-backed vs. device-local) is an on-host configuration:
 
 ### 7. Writing user space (T1) — a separate seam call
 
-The seam's normal write verb targets the active backend's store — `Agent/`, which holds the agent-controlled tiers (T2 curated, T3 agentm-sole; the [memory-system tier model](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system)). The operator's personal space (T1) sits *above* the `Agent/` folder, outside that store, so the normal verbs cannot reach it — its path lies above the store root the seam operates in.
+The seam's normal write verb targets the active backend's store — `Agent/`, which holds the agent-controlled tiers (T2 curated, T3 agentm-sole; the [memory-system tier model](agentm-memory-system)). The operator's personal space (T1) sits *above* the `Agent/` folder, outside that store, so the normal verbs cannot reach it — its path lies above the store root the seam operates in.
 
 Writing T1 takes a **separate, explicit seam call**, distinct from `write`, that targets a path above the store root and runs only when an operator request authorizes it. The separation is the guard: reaching T1 means calling a different verb deliberately, with no tier flag to set wrong — so the seam itself draws the line between agent-controlled space (`write`) and user-controlled space (the personal-write call, opened only on request).
 
@@ -136,7 +136,7 @@ Writing T1 takes a **separate, explicit seam call**, distinct from `write`, that
 | **`state_mode`** | The canonical non-local value is `"backend"`. `"vault"` is a deprecated read-alias (normalized at read time, no file rewrite needed). See §5 above. |
 | **`storage_vault` DELETE** | The kernel `storage_vault.py` was deleted in V5-3 (this commit, 2026-06-21). The vault backend now lives exclusively in the crickets `obsidian-vault` plugin. Tests use `vault_backend_stub.VaultBackend`. See §2 ("Vault plugin discovery") above. |
 
-**Cross-design pointer:** ADR 0018's "re-audit if `personal-private/` → `personal/` rename ships" trigger fired in V5-3. See [Foundations HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-foundations-hld) (vault taxonomy).
+**Cross-design pointer:** ADR 0018's "re-audit if `personal-private/` → `personal/` rename ships" trigger fired in V5-3. See [Foundations HLD](agentm-foundations-hld) (vault taxonomy).
 
 ## Amendment log
 
@@ -162,7 +162,7 @@ Two corrections, landed in the same commit:
 
 ### 2026-06-26 — The T1 user-space write: a separate, explicit seam call
 
-**Decision:** Writing T1 (the operator's personal space, above the `Agent/` store root) is a **separate seam call**, distinct from the normal `write` verb, run only on an authorized operator request. The normal verbs target the agent-controlled store (`Agent/` = T2/T3); T1 is unreachable through them, since its path lies above the store root. Grounds the tier model in [memory-system](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system).
+**Decision:** Writing T1 (the operator's personal space, above the `Agent/` store root) is a **separate seam call**, distinct from the normal `write` verb, run only on an authorized operator request. The normal verbs target the agent-controlled store (`Agent/` = T2/T3); T1 is unreachable through them, since its path lies above the store root. Grounds the tier model in [memory-system](agentm-memory-system).
 
 **Why not a tier flag on `write`:** a flag is fat-fingerable — one wrong argument spills agent output into the operator's notes. A distinct verb makes reaching user space a deliberate act, so the seam itself carries the agent-controlled / user-controlled line; the call is the gate.
 
@@ -212,7 +212,7 @@ Two corrections, landed in the same commit:
 
 **Re-audit triggers:** V5-9 MCP server is removed (restore a minimal recall path in the kernel); any installer auto-writes `storage.backend=vault` without ensuring a vault path; a harness state dir move (update `harness_state_dir` and callers); a proposal to write state through the routing layer (route through the seam instead).
 
-**Cross-design pointer:** ADR 0018 DC-7's `personal-private/` → `personal/` rename fires ADR 0010's first key-assumption re-audit trigger — see [Foundations HLD — Vault internal taxonomy](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-foundations-hld).
+**Cross-design pointer:** ADR 0018 DC-7's `personal-private/` → `personal/` rename fires ADR 0010's first key-assumption re-audit trigger — see [Foundations HLD — Vault internal taxonomy](agentm-foundations-hld).
 
 ---
 

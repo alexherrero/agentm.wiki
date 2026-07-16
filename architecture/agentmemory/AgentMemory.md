@@ -19,21 +19,21 @@ Access is **asymmetric by surface**: the filesystem working agents you run direc
 
 ## How it fits
 
-- **[Device-Wide Substrate](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Device-Wide-Substrate)** — the vault is *the* device-wide store. Memory spans every project because it lives outside any one repo, on the machine, not in the tree.
-- **[Orchestration and Auto-Detection](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Orchestration-And-Auto-Detection)** — the push/pull surfaces that read and write vault state at session start and phase boundaries.
-- **[Phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Phases)** — phase state (PLAN, progress) is written to the vault, not held in the conversation; that is what lets one phase per session stay coherent.
+- **[Device-Wide Substrate](Device-Wide-Substrate)** — the vault is *the* device-wide store. Memory spans every project because it lives outside any one repo, on the machine, not in the tree.
+- **[Orchestration and Auto-Detection](Orchestration-And-Auto-Detection)** — the push/pull surfaces that read and write vault state at session start and phase boundaries.
+- **[Phases](Phases)** — phase state (PLAN, progress) is written to the vault, not held in the conversation; that is what lets one phase per session stay coherent.
 
 ## See also
 
 Detail:
 
-- [AgentMemory context payload](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/AgentMemory-Context-Payload) — the block you paste into any agent surface to point it at the vault.
-- [Vault lint checks](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Vault-Lint-Checks) · [Note relatedness signals](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Note-Relatedness-Signals) — the audit catalogs.
-- [Use AgentMemory in any agent](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Use-AgentMemory-In-Any-Agent) · [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Audit-The-Vault) — the how-to recipes.
+- [AgentMemory context payload](AgentMemory-Context-Payload) — the block you paste into any agent surface to point it at the vault.
+- [Vault lint checks](Vault-Lint-Checks) · [Note relatedness signals](Note-Relatedness-Signals) — the audit catalogs.
+- [Use AgentMemory in any agent](Use-AgentMemory-In-Any-Agent) · [Audit the vault](Audit-The-Vault) — the how-to recipes.
 
 Designs:
 
-- [MemoryVault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/memoryvault) — the write-primitives → recall → reflection build, part by part.
-- [Agent Memory Evolution V1→V4](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/agentm-hld) · [Memory-OS Architecture (V5)](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/agentm-hld) — where it came from and where it's going.
+- [MemoryVault](memoryvault) — the write-primitives → recall → reflection build, part by part.
+- [Agent Memory Evolution V1→V4](agentm-hld) · [Memory-OS Architecture (V5)](agentm-hld) — where it came from and where it's going.
 
-[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Architecture) · [Designs](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Designs) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/agentmemory/Home)
+[Architecture](Architecture) · [Designs](Designs) · [Home](Home)

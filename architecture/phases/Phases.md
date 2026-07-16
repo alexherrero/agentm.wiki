@@ -18,20 +18,20 @@ The six phases, in order, with Bugfix as a parallel track for defects:
 | **Release** | pre-merge gate: clean tree, checks pass | the changelog is updated + green |
 | **Bugfix** | Report → Analyze → Fix → Verify | the fix is verified |
 
-The canonical spec for each lives in the crickets **developer-workflows** plugin, not in agentm — the phase loop was unbundled in V5 (the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/agentm-hld)); agentm provides the durable state substrate and memory engine the phases run on. The host adapters point back to those specs rather than restating them. Verification is **executable first** — typecheck, lint, tests, build come before any LLM judgement, which augments but never replaces them.
+The canonical spec for each lives in the crickets **developer-workflows** plugin, not in agentm — the phase loop was unbundled in V5 (the [AgentM HLD](agentm-hld)); agentm provides the durable state substrate and memory engine the phases run on. The host adapters point back to those specs rather than restating them. Verification is **executable first** — typecheck, lint, tests, build come before any LLM judgement, which augments but never replaces them.
 
 ## How it fits
 
-- **[AgentMemory](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/AgentMemory)** — phase state (PLAN, progress) is written to memory, not held in the conversation. State on disk is what makes one-phase-per-session safe.
-- **[Host adapters](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Host-Adapters)** — each host exposes the phases as its own entrypoints (slash commands on Claude Code, prompted equivalents on Antigravity).
-- **[Toolkit interface ↔ crickets](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Toolkit-Interface)** — crickets primitives *enhance* a phase when present and graceful-skip when not.
+- **[AgentMemory](AgentMemory)** — phase state (PLAN, progress) is written to memory, not held in the conversation. State on disk is what makes one-phase-per-session safe.
+- **[Host adapters](Host-Adapters)** — each host exposes the phases as its own entrypoints (slash commands on Claude Code, prompted equivalents on Antigravity).
+- **[Toolkit interface ↔ crickets](Toolkit-Interface)** — crickets primitives *enhance* a phase when present and graceful-skip when not.
 
 ## See also
 
 Detail:
 
-- [How the pieces fit](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/How-The-Pieces-Fit) · [Product intent](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Product-Intent) — why the workflow is shaped this way.
-- [Use auto-context in harness phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Use-Auto-Context-In-Harness-Phases) — phase recipes. Cutting a release is the crickets [Releasing Conventions](https://github.com/alexherrero/crickets/wiki/Releasing-Conventions) skill's job, not agentm's.
-- [Phase-gated workflow design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/agentm-hld) — the founding decision.
+- [How the pieces fit](How-The-Pieces-Fit) · [Product intent](Product-Intent) — why the workflow is shaped this way.
+- [Use auto-context in harness phases](Use-Auto-Context-In-Harness-Phases) — phase recipes. Cutting a release is the crickets [Releasing Conventions](https://github.com/alexherrero/crickets/wiki/Releasing-Conventions) skill's job, not agentm's.
+- [Phase-gated workflow design](agentm-hld) — the founding decision.
 
-[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Architecture) · [Explanation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Explanation) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/phases/Home)
+[Architecture](Architecture) · [Explanation](Explanation) · [Home](Home)

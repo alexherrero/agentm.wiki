@@ -21,14 +21,14 @@ When you open an unconfigured code project, the SessionStart hook emits a one-li
    python3 scripts/detect_project.py . --format text   # operator-facing approval block
    ```
 
-3. **Read the proposed config block.** Every enableable skill and hook starts enabled (`✓`); each line carries a rationale — a default reason, or a detection reason when a rule matched this repo. See [Detection rules](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Detection-Rules) for the 10 rules and what each attaches a rationale to.
+3. **Read the proposed config block.** Every enableable skill and hook starts enabled (`✓`); each line carries a rationale — a default reason, or a detection reason when a rule matched this repo. See [Detection rules](Detection-Rules) for the 10 rules and what each attaches a rationale to.
 
 4. **Choose a/b/c:**
    - **(a) Register with all-enabled** — `python3 scripts/project_config.py register .`
    - **(b) Register with custom selection** — answer per-skill/per-hook (Enter keeps the default of enabled), then pass each decline: `python3 scripts/project_config.py register . --disable <name> --disable <name>`. Each `--disable` records an `operator_overrides` entry.
    - **(c) Skip** — `touch .agentm-no-register`. One-time scratch session; the nudge stays silent until you remove the marker.
 
-5. **On (a) or (b), finish registration.** `register` writes the enablement block to `project.json` (see [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Project-Config)) and registers the repo in the vault `repo_registry`. Then:
+5. **On (a) or (b), finish registration.** `register` writes the enablement block to `project.json` (see [Project config](Project-Config)) and registers the repo in the vault `repo_registry`. Then:
    - Create the vault `_index.md` at `<vault>/projects/<slug>/_index.md` if absent — confirm the project dir with `python3 scripts/harness_memory.py vault-state-path PLAN.md`.
    - Accept or decline the offer to add a `vault_slug: <slug>` line to `AGENTS.md` (operator-confirmed; never silent).
 
@@ -36,7 +36,7 @@ When you open an unconfigured code project, the SessionStart hook emits a one-li
 
 ## Related
 
-- [Detection rules reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Detection-Rules) — the 10 built-in rules and what each detects.
-- [Project config reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Project-Config) — the `project.json` enablement-block schema this flow writes.
-- [Auto-detect + auto-configure](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Auto-Detect-Configure) — why the flow proposes-then-approves and why config lives in `project.json`.
-- [Install into project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Install-Into-Project) — the install step that precedes first-session configuration.
+- [Detection rules reference](Detection-Rules) — the 10 built-in rules and what each detects.
+- [Project config reference](Project-Config) — the `project.json` enablement-block schema this flow writes.
+- [Auto-detect + auto-configure](Auto-Detect-Configure) — why the flow proposes-then-approves and why config lives in `project.json`.
+- [Install into project](Install-Into-Project) — the install step that precedes first-session configuration.

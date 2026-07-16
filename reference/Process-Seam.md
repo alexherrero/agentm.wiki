@@ -78,7 +78,7 @@ The Python module forms the contract. The entrypoint gives you a convenience for
 
 ## Related
 
-- [Memory↔process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Memory-Process-Seam) — This explains why the seam exists. It details the one-way dependency. It outlines the graceful-no-op philosophy.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — This shows the `check-one-way-imports` gate's `process-seam` rule. This rule enforces the one-way edge. (CONS-1 merged the former standalone `check-process-seam-import-direction.sh` into this config-driven Python checker).
-- [AgentMemory context payload](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/AgentMemory-Context-Payload) — This defines the read-only memory contract the seam composes over.
-- [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/agentm-hld) — This records the decision that introduced the seam concept.
+- [Memory↔process seam](Memory-Process-Seam) — This explains why the seam exists. It details the one-way dependency. It outlines the graceful-no-op philosophy.
+- [CI gates](CI-Gates) — This shows the `check-one-way-imports` gate's `process-seam` rule. This rule enforces the one-way edge. (CONS-1 merged the former standalone `check-process-seam-import-direction.sh` into this config-driven Python checker).
+- [AgentMemory context payload](AgentMemory-Context-Payload) — This defines the read-only memory contract the seam composes over.
+- [AgentM HLD — V5 unbundling](agentm-hld) — This records the decision that introduced the seam concept.

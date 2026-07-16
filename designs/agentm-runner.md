@@ -1,5 +1,5 @@
 
-> **agentm's background jobs run on the hosts' built-in schedulers (Claude Desktop Scheduled Tasks, Antigravity Scheduled Tasks); a thin agentm runner handles budget, vault-safe writes, and catching up jobs the device missed while it was off.** Sibling to [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing); parent [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld).
+> **agentm's background jobs run on the hosts' built-in schedulers (Claude Desktop Scheduled Tasks, Antigravity Scheduled Tasks); a thin agentm runner handles budget, vault-safe writes, and catching up jobs the device missed while it was off.** Sibling to [model + effort routing](agentm-model-effort-routing); parent [AgentM HLD](agentm-hld).
 
 # AgentM Runner Design
 
@@ -41,7 +41,7 @@ The runner reads every manifest each cycle, decides which jobs are due (`schedul
 | **Dreaming** (experience) | whole-corpus consolidation → a derived layer, staged for operator apply (the heaviest job) | activity-gated (~weekly) |
 | **Health check** (diagnostics) | an idempotent health snapshot; doubles as the fleet watchdog | daily / idle |
 | **Research learn-forward** (research) | `learn-forward` + `codebase-improvement` — the crickets caller of the experience pipeline | weekly |
-| **Persona loop / goal** (personas) | Maintainer / Researcher upkeep loops; Engineer / Researcher / Architect / Designer run-until-done goals (the [goal contract](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-goal-contract)) | per-persona |
+| **Persona loop / goal** (personas) | Maintainer / Researcher upkeep loops; Engineer / Researcher / Architect / Designer run-until-done goals (the [goal contract](agentm-goal-contract)) | per-persona |
 
 `content-refresh` is **not** a consumer — model-currency rides a CI drift-detector on CI cron. The one remaining maintenance touchpoint is the V7-6 security-vuln-watch job.
 
@@ -66,7 +66,7 @@ The runner is a single-cycle program: one invocation is one cooldown-gated, curs
 ### The vault-write contract — the third writer
 The runner is the **third writer** to the vault, alongside the CLI (writer #1) and the MCP server (writer #2), and it invents no coordination of its own: every write goes through the existing `vault_lock.py` surface — `vault_mutex` + `atomic_write` + `content_hash` CAS. On lock timeout it backs off and does not write un-serialized; on a concurrent modification it re-reads, re-applies, and retries. The runner's own state — the cursor and per-job markers — lives on a local, non-synced path (`~/.cache/agentm/…`, never inside the synced vault, the lockdir rule).
 
-**Routed by ownership tier.** The runner writes by the target's tier in the [memory-system model](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system): **T3** (the agent's own `Agent/Memory/`) it writes freely; **T2** (curated — designs, plans, roadmaps) it writes as needed and emits a digest entry so the operator sees the change and can revert; **T1** (the operator's personal space) it never writes — that takes the separate explicit seam call, which a scheduled job does not make. The one move the runner *proposes* rather than applies is archiving or pruning curated (T2) content: it stages the proposal to `_dream-staging/` and the digest carries it for the operator to confirm, since a cold-stored design is harder to notice gone than a normal edit. Dreaming's ~20–30-minute pass acquires the mutex around each atomic stage rather than holding it for the whole pass, so concurrent sessions are never starved.
+**Routed by ownership tier.** The runner writes by the target's tier in the [memory-system model](agentm-memory-system): **T3** (the agent's own `Agent/Memory/`) it writes freely; **T2** (curated — designs, plans, roadmaps) it writes as needed and emits a digest entry so the operator sees the change and can revert; **T1** (the operator's personal space) it never writes — that takes the separate explicit seam call, which a scheduled job does not make. The one move the runner *proposes* rather than applies is archiving or pruning curated (T2) content: it stages the proposal to `_dream-staging/` and the digest carries it for the operator to confirm, since a cold-stored design is harder to notice gone than a normal edit. Dreaming's ~20–30-minute pass acquires the mutex around each atomic stage rather than holding it for the whole pass, so concurrent sessions are never starved.
 
 ### The token contract — no overspend
 Background jobs spend tokens unattended, so two rules govern the spend:
@@ -84,7 +84,7 @@ Background jobs spend tokens unattended, so two rules govern the spend:
 - **Host built-in scheduled tasks** — Claude Code Desktop Scheduled Tasks and Antigravity Scheduled Tasks invoke the runner on a cadence; OS cron/launchd and an on-demand call are the other two triggers. agentm provides the runner they invoke.
 - **`vault_lock.py`** (the V5-0 write floor) — composed as the third writer; the runner does not reimplement coordination.
 - **The consumers** (experience, research, diagnostics, personas, maintenance) lean on the runner **one-way-up** — they register a job and name the interface; the runner never depends on a capability.
-- **memory-system** — the runner routes every write by its [ownership tiers](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-system) (T3 free · T2 report-in-digest · T1 separate seam call).
+- **memory-system** — the runner routes every write by its [ownership tiers](agentm-memory-system) (T3 free · T2 report-in-digest · T1 separate seam call).
 - **The digest** (the reporting capability, forward-referenced) — the report surface jobs feed; it carries the T2-change reports + revert pointers + the archive proposals.
 - **V6-11 metadata table** (sibling Wave-B substrate) — referenced only for the health-check report and the dreaming `session-cost` review; the runner does not own it.
 - **The wiki-watch single-cycle idiom** — the runner generalizes it; named as a `conventions` shape so the consumers share one implementation.
@@ -93,7 +93,7 @@ Background jobs spend tokens unattended, so two rules govern the spend:
 
 - **Done (2026-07-06).** The runner shipped (`scripts/runner/`) — a consumer design blocked on the runner *existing* is unblocked; what remains for forward learning, dreaming, diagnostics, and research is each consumer's own build, not this substrate. Their `[PENDING-IMPL]` markers stay (nothing about them shipped), but the framing changes: read "blocked on the runner" as closed, not as still-open.
 - **Name the single-cycle idiom as a `conventions` shape** (cooldown-gated, cursor-backed, idempotent, opt-in, surface-don't-adopt) and point diagnostics / research / wiki-drift at it — done; see [crickets-conventions](https://github.com/alexherrero/crickets/wiki/crickets-conventions) § The single-cycle shape.
-- **Done.** Lifted the V6-11 spec into `wiki/designs/` — see [agentm-memory-index](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-memory-index), authored + finalized 2026-06-26, ahead of this bullet ever needing to act on it.
+- **Done.** Lifted the V6-11 spec into `wiki/designs/` — see [agentm-memory-index](agentm-memory-index), authored + finalized 2026-06-26, ahead of this bullet ever needing to act on it.
 - **Done (2026-07-06, hands-on).** Re-assessed `crickets/wiki/reference/Antigravity-Limitations.md` row #1 against the real Antigravity 2.0 app: confirmed, not stale — a shipped plugin still cannot register a scheduled task (no manifest primitive kind, no installer hook, triggers are Python-SDK-registered at agent-creation time only). No doc edit was needed; the hands-on check verified the existing claim. A second hands-on experiment surfaced a further, distinct finding — see Risks.
 
 ## Risks & open questions
@@ -109,9 +109,9 @@ Background jobs spend tokens unattended, so two rules govern the spend:
 - R03 — scheduled / background / autonomous agents (the 2026-06 roadmap research pass) — the SOTA scan and the safety primitives (staging-default, fleet ceiling, dry-run, watchdog, inbox).
 - Locked decision #4 (ship-less-where-native) — satisfied by riding the hosts' built-in scheduled tasks.
 - Claude Code Desktop Scheduled Tasks · Antigravity Scheduled Tasks — the host scheduling features the runner is invoked by.
-- [model + effort routing](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-model-effort-routing) — sibling cross-cutting agentm design.
-- [Experience & dreaming](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-experience-and-dreaming) — the primary consumer (forward-learning, dreaming).
-- [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) — parent.
+- [model + effort routing](agentm-model-effort-routing) — sibling cross-cutting agentm design.
+- [Experience & dreaming](agentm-experience-and-dreaming) — the primary consumer (forward-learning, dreaming).
+- [AgentM HLD](agentm-hld) — parent.
 - `vault_lock.py` (V5-0) — the write floor the runner composes as the third writer.
 - the wiki-watch cycle (crickets) — the single-cycle idiom the runner generalizes.
 

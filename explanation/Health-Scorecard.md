@@ -46,5 +46,5 @@ Obsidian opens local files.
 `python3 scripts/status.py` (or `/console`) prints the last-recorded Health
 Index, the per-family breakdown, and the dark-check count from the same
 ledger — on demand, no re-scoring. See
-[CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/CI-Gates) for how the nightly tiers fit into the rest of the CI
+[CI gates](CI-Gates) for how the nightly tiers fit into the rest of the CI
 picture.

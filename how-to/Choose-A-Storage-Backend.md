@@ -1,12 +1,12 @@
 # How to choose and configure the storage backend
 
 > [!NOTE]
-> **Status: implemented.** V5-1 part 5 shipped backend selection, the fail-loud guard, and the `doctor` storage preview this page describes — including V5-7 Part 2's `--requires <CAPS>` capability pre-flight (see [step 4](#step-4-optional-pre-flight-a-capability-requirement)). The engine cutover shipped separately, in V5-3 (v5.5.0); the [Memory-storage seam design § 3](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/memory-storage-seam) is the canonical account of what it changed.
+> **Status: implemented.** V5-1 part 5 shipped backend selection, the fail-loud guard, and the `doctor` storage preview this page describes — including V5-7 Part 2's `--requires <CAPS>` capability pre-flight (see [step 4](#step-4-optional-pre-flight-a-capability-requirement)). The engine cutover shipped separately, in V5-3 (v5.5.0); the [Memory-storage seam design § 3](memory-storage-seam) is the canonical account of what it changed.
 >
-> **Goal:** Tell agentm which [storage backend](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Storage-Seam) the memory engine should use, and confirm — before any memory operation could refuse — that the named backend's plugin is installed.
-> **Prereqs:** agentm with V5-1 part 5 installed; `python3` on `PATH`; the [config CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI) (`scripts/agentm_config.py`).
+> **Goal:** Tell agentm which [storage backend](Storage-Seam) the memory engine should use, and confirm — before any memory operation could refuse — that the named backend's plugin is installed.
+> **Prereqs:** agentm with V5-1 part 5 installed; `python3` on `PATH`; the [config CLI](Installer-CLI#config-cli--agentm_configpy) (`scripts/agentm_config.py`).
 
-The selected backend resolves from the on-host `.agentm-config.json` ([config reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI)). The resolution chain: an explicit `storage.backend` value wins; otherwise an existing `vault_path` resolves to the built-in `vault`; otherwise a fresh install (no `vault_path`) resolves to `device-local`. If `storage.backend` names a backend whose plugin is **not** installed, the engine **refuses the memory operation with a clear "install the `<name>` backend plugin" error** — it never silently falls back. Use the `doctor` preview to see the selected backend and its plugin-installed state *before* that refusal could bite.
+The selected backend resolves from the on-host `.agentm-config.json` ([config reference](Installer-CLI#config-cli--agentm_configpy)). The resolution chain: an explicit `storage.backend` value wins; otherwise an existing `vault_path` resolves to the built-in `vault`; otherwise a fresh install (no `vault_path`) resolves to `device-local`. If `storage.backend` names a backend whose plugin is **not** installed, the engine **refuses the memory operation with a clear "install the `<name>` backend plugin" error** — it never silently falls back. Use the `doctor` preview to see the selected backend and its plugin-installed state *before* that refusal could bite.
 
 ## Steps
 
@@ -89,7 +89,7 @@ The preview emits exactly one status row. The same `--doctor` exit code drives w
 | `[FAIL]` | `1` | The selected backend has no registered plugin, **or** `vault` is selected with no resolvable `vault_path` to seed it, **or** the config file exists but is unparseable / names a non-string `storage.backend`. | Follow the printed message — install the plugin, set `vault_path`, or correct the config value. |
 
 > [!IMPORTANT]
-> **The `[FAIL]` preview is byte-identical to the engine's live refusal.** The preview and the runtime [fail-loud guard](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Storage-Seam) both build the install-the-plugin message from the same `_install_plugin_message` helper, so the preview cannot drift from what the engine would actually refuse with. `doctor`'s storage check is the *one* structural check that legitimately `[FAIL]`s — it is the fail-loud preview shown **before** the engine itself refuses, not a second-guess of a separate enforcer.
+> **The `[FAIL]` preview is byte-identical to the engine's live refusal.** The preview and the runtime [fail-loud guard](Storage-Seam#the-fail-loud-guard) both build the install-the-plugin message from the same `_install_plugin_message` helper, so the preview cannot drift from what the engine would actually refuse with. `doctor`'s storage check is the *one* structural check that legitimately `[FAIL]`s — it is the fail-loud preview shown **before** the engine itself refuses, not a second-guess of a separate enforcer.
 
 ## Verify
 
@@ -121,7 +121,7 @@ The `[FAIL]` row proving the preview never silently demotes to `device-local` is
 
 ## Related
 
-- [Storage seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Storage-Seam) — the verb-by-verb contract, the `BackendRegistry`, and the [backend selection (part 5)](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Storage-Seam) surface.
-- [The memory↔storage seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Storage-Seam-Concepts) — why selection fails loud instead of demoting, and why the engine cutover was a step beyond V5-1 (it shipped in V5-3).
-- [Installer CLI reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Installer-CLI) — the `agentm_config.py` config CLI that stores `storage.backend` alongside `vault_path` / `state_mode`.
-- [Run without a vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Run-Without-A-Vault) — the related `state_mode` / device-local path on a vault-less machine.
+- [Storage seam](Storage-Seam) — the verb-by-verb contract, the `BackendRegistry`, and the [backend selection (part 5)](Storage-Seam#backend-selection-part-5) surface.
+- [The memory↔storage seam](Storage-Seam-Concepts) — why selection fails loud instead of demoting, and why the engine cutover was a step beyond V5-1 (it shipped in V5-3).
+- [Installer CLI reference](Installer-CLI#config-cli--agentm_configpy) — the `agentm_config.py` config CLI that stores `storage.backend` alongside `vault_path` / `state_mode`.
+- [Run without a vault](Run-Without-A-Vault) — the related `state_mode` / device-local path on a vault-less machine.

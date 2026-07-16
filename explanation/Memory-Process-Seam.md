@@ -1,6 +1,6 @@
 # The memory↔process seam
 
-Why a *process* — a dev-loop phase, an MCP server — talks to the memory engine through a small stable client rather than reaching into engine internals, and why that client dependency is one-directional and gate-enforced. The seam concept was introduced by the [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-hld); this note explains the shape it took. For the function-by-function contract, see [Process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Process-Seam).
+Why a *process* — a dev-loop phase, an MCP server — talks to the memory engine through a small stable client rather than reaching into engine internals, and why that client dependency is one-directional and gate-enforced. The seam concept was introduced by the [AgentM HLD — V5 unbundling](agentm-hld); this note explains the shape it took. For the function-by-function contract, see [Process seam](Process-Seam).
 
 ## What the seam is for
 
@@ -35,7 +35,7 @@ So the rule is stated plainly ([LC-4]): **memory never imports the process.** An
 
 ## Why that's gate-enforced
 
-[`check-process-seam-import-direction.sh`](https://github.com/alexherrero/agentm/blob/main/scripts/check-process-seam-import-direction.sh) is the enforcement. It scans agentm's Python automation surfaces for any module that imports `process_seam` and fails on a hit. The reasoning that makes a simple scan sufficient: within agentm, the seam's *only* legitimate importer is its own test suite. The designed consumers — the crickets phases, the future MCP server — live **outside** this repo ([LC-5]). So any in-repo importer that isn't a test is, by construction, the engine reaching for the seam — a forbidden back-edge. The gate excludes the tests (they import by design) and carries an explicit, currently-empty `SEAM_CONSUMERS` allowlist, so the day a reviewed in-repo process-side consumer appears, the back-edge question gets answered in the open rather than by a silent gate edit. It rides the local battery (`check-all.sh`) and runs cross-OS via the auto-discovered unit-tests step, since its subprocess tests live in `test_process_seam.py`. See [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/CI-Gates) for the row.
+[`check-process-seam-import-direction.sh`](https://github.com/alexherrero/agentm/blob/main/scripts/check-process-seam-import-direction.sh) is the enforcement. It scans agentm's Python automation surfaces for any module that imports `process_seam` and fails on a hit. The reasoning that makes a simple scan sufficient: within agentm, the seam's *only* legitimate importer is its own test suite. The designed consumers — the crickets phases, the future MCP server — live **outside** this repo ([LC-5]). So any in-repo importer that isn't a test is, by construction, the engine reaching for the seam — a forbidden back-edge. The gate excludes the tests (they import by design) and carries an explicit, currently-empty `SEAM_CONSUMERS` allowlist, so the day a reviewed in-repo process-side consumer appears, the back-edge question gets answered in the open rather than by a silent gate edit. It rides the local battery (`check-all.sh`) and runs cross-OS via the auto-discovered unit-tests step, since its subprocess tests live in `test_process_seam.py`. See [CI gates](CI-Gates) for the row.
 
 A subtle pairing reinforces the layering: agentm **defines and ships** the seam, but its consumers **adopt** it crickets-side in a separate plan ([LC-5]). The producer and the consumers are deliberately on opposite sides of the repo boundary — the same boundary the one-way rule protects.
 
@@ -54,7 +54,7 @@ The other half of the same philosophy is the read-only stance. The seam never wr
 
 ## Related
 
-- [Process seam](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Process-Seam) — the function-by-function reference (signatures, degrade contracts, the `python -m` entrypoint).
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/CI-Gates) — the `check-process-seam-import-direction` gate enforcing the one-way edge.
-- [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/agentm-hld) — the decision that split the phase loop out and introduced the seam concept.
-- [Single-repo (vault-less) state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Single-Repo-State-Mode) — the broader "runs without a vault" stance the seam's graceful degrade participates in.
+- [Process seam](Process-Seam) — the function-by-function reference (signatures, degrade contracts, the `python -m` entrypoint).
+- [CI gates](CI-Gates) — the `check-process-seam-import-direction` gate enforcing the one-way edge.
+- [AgentM HLD — V5 unbundling](agentm-hld) — the decision that split the phase loop out and introduced the seam concept.
+- [Single-repo (vault-less) state mode](Single-Repo-State-Mode) — the broader "runs without a vault" stance the seam's graceful degrade participates in.

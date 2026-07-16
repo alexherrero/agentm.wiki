@@ -4,7 +4,7 @@
 > **Goal:** Run the read-only personal-notes link-discovery audit, read the ranked "these two notes look related but aren't linked" report it writes under `_meta/`, and add the suggested `[[wikilinks]]` by hand in Obsidian — the audit never edits a personal note.
 > **Prereqs:** agentm v4.10.0+ (ships V4 #43), `python3` on `PATH`, and a reachable Obsidian vault (`MEMORY_VAULT_PATH` set, or pass `--vault PATH`). The embedding signal additionally needs the `sentence-transformers` package; without it the audit runs TF-IDF-only.
 
-This audit is the complement to [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault) — that one lints your agent-shaped vault-root entries; this one looks at your **personal** notes (the ones outside the vault root) and surfaces pairs that read as related but have no `[[wikilink]]` between them. It is strictly **personal↔personal**: it never suggests linking a personal note to a vault-root entry.
+This audit is the complement to [Audit the vault](Audit-The-Vault) — that one lints your agent-shaped vault-root entries; this one looks at your **personal** notes (the ones outside the vault root) and surfaces pairs that read as related but have no `[[wikilink]]` between them. It is strictly **personal↔personal**: it never suggests linking a personal note to a vault-root entry.
 
 ## Steps
 
@@ -45,9 +45,9 @@ This audit is the complement to [Audit the vault](https://raw.githubusercontent.
 
    It **backs the whole corpus up first** (`<vault>/_meta/notes-backup-<date>.tar.gz`; it refuses to apply if the backup fails) and prints the exact `tar xzf …` command to revert. It is **idempotent** — re-running merges into the one marked section, never duplicates it — and skips wikilink-unsafe names (bracketed meeting notes) plus links you already have. Review the result in Obsidian; remove any you don't want. This is the only mode that writes to a personal note, and only because you asked it to.
 
-For what each relatedness signal means and how the thresholds are tuned, see [Note relatedness signals](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Note-Relatedness-Signals).
+For what each relatedness signal means and how the thresholds are tuned, see [Note relatedness signals](Note-Relatedness-Signals).
 
 ## Related
 
-- [Note relatedness signals reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Note-Relatedness-Signals) — the two signals (TF-IDF + embedding) and their thresholds.
-- [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault) — the complementary recipe that lints your agent-shaped vault-root entries.
+- [Note relatedness signals reference](Note-Relatedness-Signals) — the two signals (TF-IDF + embedding) and their thresholds.
+- [Audit the vault](Audit-The-Vault) — the complementary recipe that lints your agent-shaped vault-root entries.

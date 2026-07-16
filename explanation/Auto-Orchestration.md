@@ -1,6 +1,6 @@
 # Auto-orchestration
 
-Why the memory skills became a *push* surface instead of a *pull* one — and how the SessionStart briefing, the idle chain, and the phase-boundary dispatches surface pending work without ever blocking a session or nagging. For the operator knobs, see [Tune auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Tune-Auto-Orchestration); for every config key, see [Auto-orchestration config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Auto-Orchestration-Config).
+Why the memory skills became a *push* surface instead of a *pull* one — and how the SessionStart briefing, the idle chain, and the phase-boundary dispatches surface pending work without ever blocking a session or nagging. For the operator knobs, see [Tune auto-orchestration](Tune-Auto-Orchestration); for every config key, see [Auto-orchestration config](Auto-Orchestration-Config).
 
 ## The gap it closes
 
@@ -37,7 +37,7 @@ Each loop's *trigger* — the *when* — lives with the owner of that boundary; 
 
 ## Related
 
-- [Tune auto-orchestration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Tune-Auto-Orchestration) — the operator recipe for thresholds, cooldowns, and chain toggles.
-- [Auto-orchestration config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Auto-Orchestration-Config) — the config-key and state-file reference.
-- [Use auto-context in harness phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Use-Auto-Context-In-Harness-Phases) — the phase-boundary pull surface this push-surface complements.
-- [Orchestration and auto-detection](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Orchestration-And-Auto-Detection) — where the memory hooks sit in the architecture.
+- [Tune auto-orchestration](Tune-Auto-Orchestration) — the operator recipe for thresholds, cooldowns, and chain toggles.
+- [Auto-orchestration config](Auto-Orchestration-Config) — the config-key and state-file reference.
+- [Use auto-context in harness phases](Use-Auto-Context-In-Harness-Phases) — the phase-boundary pull surface this push-surface complements.
+- [Orchestration and auto-detection](Orchestration-And-Auto-Detection) — where the memory hooks sit in the architecture.

@@ -7,7 +7,7 @@ The board-sync integration lets every phase command file "remember for later" wo
 
 | Question | Answer |
 |---|---|
-| Where does the linkage live? | The `github` block on `.harness/project.json` — see [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config). |
+| Where does the linkage live? | The `github` block on `.harness/project.json` — see [Project config](Project-Config). |
 | What does agentm read from it? | `owner`, `number`, `url`, `repo`. |
 | What writes it? | The `/setup` opt-in, once — it runs `gh project create` then `gh project link` and records the result. |
 | Which phases emit board updates? | `/plan`, `/work`, `/release` (and `/bugfix` on the Issues side). `/review` reports, it doesn't touch the board. |
@@ -26,7 +26,7 @@ The linkage between this repo and its GitHub Project is a single block on `.harn
 | `url` | string | The Project URL — link bases are built from it. |
 | `repo` | string | The repo the Project's issues live under. |
 
-This block is additive. It sits beside the enablement keys. The enablement merge-writer preserves it verbatim. The entire schema is documented in [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config). The *presence* of this block signals every downstream phase to run the board sync. Its absence tells them to skip it.
+This block is additive. It sits beside the enablement keys. The enablement merge-writer preserves it verbatim. The entire schema is documented in [Project config](Project-Config). The *presence* of this block signals every downstream phase to run the board sync. Its absence tells them to skip it.
 
 ## How opt-in writes the block
 
@@ -44,7 +44,7 @@ Each phase proposes deferred work from a different signal. You will not hit a nu
 
 The `/review` phase reports findings. It does not write to the board at all. The `/bugfix` phase acts as the parallel surface. It carries bugs through a full lifecycle as GitHub Issues, not as single Project items. The two surfaces are parallel and do not overlap. You use Projects for deferred work. You use Issues for bugs.
 
-The same wiring lands identically on both supported hosts, [Claude Code and Antigravity](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility). The behavior travels with you.
+The same wiring lands identically on both supported hosts, [Claude Code and Antigravity](Compatibility). The behavior travels with you.
 
 ## Announce-then-proceed, not preview-and-ask, for per-item writes
 
@@ -64,9 +64,9 @@ Skip means quiet. You see no error. You see no nag. You experience no behavior c
 
 ## Related
 
-- [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Project-Config) — the `project.json` schema, including the `github` block agentm reads.
-- [GitHub Projects integration](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/GitHub-Projects-Integration) — the *why*: opt-in, preview-and-ask, and the symmetry with `/bugfix` Issues.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Compatibility) — how the same wiring reaches both hosts.
+- [Project config](Project-Config) — the `project.json` schema, including the `github` block agentm reads.
+- [GitHub Projects integration](GitHub-Projects-Integration) — the *why*: opt-in, preview-and-ask, and the symmetry with `/bugfix` Issues.
+- [Compatibility](Compatibility) — how the same wiring reaches both hosts.
 - [github-projects plugin reference (crickets)](https://github.com/alexherrero/crickets/wiki/GitHub-Projects) — the plugin internals: templates, the one-way write path, the type taxonomy, and the drift gate.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

@@ -1,6 +1,6 @@
 # Auto-detect and auto-configure
 
-Why the first conversation in a repo the harness hasn't seen configures *itself* instead of demanding a manual setup script — and why the result lands in `project.json`. For the operator steps, see [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Configure-A-New-Project); for the rule list and the schema, see [Detection rules](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Detection-Rules) and [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Project-Config).
+Why the first conversation in a repo the harness hasn't seen configures *itself* instead of demanding a manual setup script — and why the result lands in `project.json`. For the operator steps, see [Configure a new project](Configure-A-New-Project); for the rule list and the schema, see [Detection rules](Detection-Rules) and [Project config](Project-Config).
 
 ## What it replaced
 
@@ -42,7 +42,7 @@ Deliberately deferred (do not treat as shipped): the pluggable rule API, the `/s
 
 ## Related
 
-- [Configure a new project](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Configure-A-New-Project) — the operator recipe.
-- [Detection rules](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Detection-Rules) — the built-in rules and what each attaches a rationale to.
-- [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Project-Config) — the enablement-block schema.
-- [Orchestration and auto-detection](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Orchestration-And-Auto-Detection) — where this sits in the architecture.
+- [Configure a new project](Configure-A-New-Project) — the operator recipe.
+- [Detection rules](Detection-Rules) — the built-in rules and what each attaches a rationale to.
+- [Project config](Project-Config) — the enablement-block schema.
+- [Orchestration and auto-detection](Orchestration-And-Auto-Detection) — where this sits in the architecture.

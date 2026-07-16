@@ -41,7 +41,7 @@ The scanner may flag a false positive. This happens when a doc example *looks* l
 
 ## See also
 
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/CI-Gates) — The `pii-guardrails` gate backstops the scan.
-- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Repo-Layout) — The guardrail scripts and hooks live here.
+- [CI gates](CI-Gates) — The `pii-guardrails` gate backstops the scan.
+- [Repo layout](Repo-Layout) — The guardrail scripts and hooks live here.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/reference/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

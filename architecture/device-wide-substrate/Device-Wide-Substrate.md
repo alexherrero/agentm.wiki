@@ -19,21 +19,21 @@ The default is **vault mode**: state routes through the device vault. A machine 
 
 ## How it fits
 
-- **[AgentMemory](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/AgentMemory)** — the vault this layer makes device-wide. The substrate is *where*; AgentMemory is *what*.
-- **[Phases](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Phases)** — every phase read/write resolves through this layer to either the vault or the repo-local directory.
-- **[Host adapters](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Host-Adapters)** — each host reads the same on-host config, so state resolution is identical wherever the harness runs.
+- **[AgentMemory](AgentMemory)** — the vault this layer makes device-wide. The substrate is *where*; AgentMemory is *what*.
+- **[Phases](Phases)** — every phase read/write resolves through this layer to either the vault or the repo-local directory.
+- **[Host adapters](Host-Adapters)** — each host reads the same on-host config, so state resolution is identical wherever the harness runs.
 
 ## See also
 
 Detail:
 
-- [Installer CLI](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Installer-CLI) — the `--local-state` flag and the `agentm_config.py` state-mode setter.
-- [Project config](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Project-Config) · [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Repo-Layout) — the config fields and where the `.project-mode` marker sits.
-- [Single-repo state mode](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Single-Repo-State-Mode) — the vault-vs-local resolution model.
-- [Run without a vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Run-Without-A-Vault) — the recipe for opting a machine into local mode.
+- [Installer CLI](Installer-CLI) — the `--local-state` flag and the `agentm_config.py` state-mode setter.
+- [Project config](Project-Config) · [Repo layout](Repo-Layout) — the config fields and where the `.project-mode` marker sits.
+- [Single-repo state mode](Single-Repo-State-Mode) — the vault-vs-local resolution model.
+- [Run without a vault](Run-Without-A-Vault) — the recipe for opting a machine into local mode.
 
 Designs:
 
-- [Device-Wide Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/agentm-foundations-hld) — the full model behind the device-wide substrate.
+- [Device-Wide Architecture](agentm-foundations-hld) — the full model behind the device-wide substrate.
 
-[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Architecture) · [Designs](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Designs) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/agentm/architecture/device-wide-substrate/Home)
+[Architecture](Architecture) · [Designs](Designs) · [Home](Home)

@@ -1,7 +1,7 @@
 # How to archive a finished project
 
 > [!NOTE]
-> **Part of** the [Memory System design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-memory-system) — the project-archival lifecycle convention.
+> **Part of** the [Memory System design](agentm-memory-system) — the project-archival lifecycle convention.
 > **Goal:** Retire a finished project's vault directory without losing anything still load-bearing.
 > **Prereqs:** Read access to the vault; `scripts/repo_registry.py` if the project has a registered repo.
 
@@ -25,6 +25,6 @@ A project's `_harness/` already archives its own completed plans in place (`PLAN
 
 ## See also
 
-- [Memory System design](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/agentm-memory-system) — the `_archive/`-per-tier convention this extends to the project level.
-- [Audit the vault](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Audit-The-Vault) — run before a harvest pass if you're unsure what's safe to move.
-- [Vault Lint Checks](https://raw.githubusercontent.com/wiki/alexherrero/agentm/how-to/Vault-Lint-Checks) — the `_archive` exclusion each lint/recall walker honors.
+- [Memory System design](agentm-memory-system) — the `_archive/`-per-tier convention this extends to the project level.
+- [Audit the vault](Audit-The-Vault) — run before a harvest pass if you're unsure what's safe to move.
+- [Vault Lint Checks](Vault-Lint-Checks) — the `_archive` exclusion each lint/recall walker honors.

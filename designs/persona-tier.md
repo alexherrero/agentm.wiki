@@ -3,7 +3,7 @@
 
 > [!NOTE]
 > **Status:** launched — all four build parts shipped (2026-07-06). See the amendment log below for build history.
-> **Position in arc:** refinement of [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) (the V5 "unbundling" HLD).
+> **Position in arc:** refinement of [AgentM HLD](agentm-hld) (the V5 "unbundling" HLD).
 > **Roadmap:** V5-12 (agentm kernel, ROADMAP-MASTER bucket ⑤).
 
 ## Context
@@ -16,9 +16,9 @@ The V5 unbundling split agentm's world in two — a neutral memory-OS **substrat
 
 The memory engine has always been more than plumbing: it recalls, reflects, and curates — a tenant with behavior anchored on the neutral kernel, depending on nothing but kernel-native scripts. The V5 binary classifies it under "substrate," which under-describes it. At the same time the roadmap wants the **Planner (TPM)** (the PM depth-maintainer / drift-corrector, see [[multi-agent-orchestration]], [[github-project-sync]]): a standing concern that composes dev-loop and board capabilities it does not own, must run on a bare substrate, and must not drag a hard dependency on crickets into agentm.
 
-Two shipped pieces make naming this tier cheap. The [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) (V5-8) shipped the `enhances:` soft-composition runtime — a capability-keyed, graceful-degrade resolver with `enhances ∩ requires = ∅`. And the host installers already dispatch primitives by **positive match** on `kind:`, so an unknown kind is skipped, not rejected. The third tier therefore needs no new resolver, no new loader, and no new host adapter — only a name, a directory, and one gate.
+Two shipped pieces make naming this tier cheap. The [AgentM HLD](agentm-hld) (V5-8) shipped the `enhances:` soft-composition runtime — a capability-keyed, graceful-degrade resolver with `enhances ∩ requires = ∅`. And the host installers already dispatch primitives by **positive match** on `kind:`, so an unknown kind is skipped, not rejected. The third tier therefore needs no new resolver, no new loader, and no new host adapter — only a name, a directory, and one gate.
 
-The constraints that drive every call below: **bare agentm must stay coherent** (the memory engine needs zero plugins) and **agentm must take no hard dependency on crickets** (discovery, never bundling). Both are invariants from the [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld); this design holds them *mechanically* rather than by discipline.
+The constraints that drive every call below: **bare agentm must stay coherent** (the memory engine needs zero plugins) and **agentm must take no hard dependency on crickets** (discovery, never bundling). Both are invariants from the [AgentM HLD](agentm-hld); this design holds them *mechanically* rather than by discipline.
 
 ## Design
 
@@ -26,7 +26,7 @@ The constraints that drive every call below: **bare agentm must stay coherent** 
 
 A **persona** is a standing concern that **composes capabilities it does not own**. Three properties define it:
 
-- it makes a **cross-capability judgment** — a call spanning more than one capability that none could make alone (the persona/tool discriminator, owned by [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas));
+- it makes a **cross-capability judgment** — a call spanning more than one capability that none could make alone (the persona/tool discriminator, owned by [personas](agentm-personas));
 - it is **anchored on the neutral substrate**, with hard dependencies (`requires:`) restricted to substrate-native primitives;
 - its soft composition (`enhances:`) may name any capability, present or absent.
 
@@ -34,7 +34,7 @@ A persona **owns no engine**. It is a stance plus a composition manifest over en
 
 The defining signature is the **inverted dependency direction**. A plugin is a capability that *others compose* — it is depended **upon**. A persona *composes capabilities* and is depended upon by nothing — it sits **above** the capability layer, rooted at the substrate. The **brain** (the memory engine) is the **degenerate persona**: zero composed plugins, `requires:` ⊆ substrate — the persona agentm already shipped, now named. The **Planner (TPM)** is the **first real persona**: it composes dev-loop/board capabilities via `enhances:`, hard-requires only agentm-native scripts.
 
-Two near-miss axes are explicitly *not* the test. **"Remembers"** breaks both ways: the Planner (TPM) is stateless, while the planned crickets `security-review` capability `requires: agentm` *for memory*. **"Crosses multiple plugins"** is insufficient — `github-projects` composes `developer-workflows` yet is a plain capability. The discriminator is **cross-capability judgment**, with the inverted, substrate-only hard-dep direction as its mechanical floor (the canonical test lives in [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas)).
+Two near-miss axes are explicitly *not* the test. **"Remembers"** breaks both ways: the Planner (TPM) is stateless, while the planned crickets `security-review` capability `requires: agentm` *for memory*. **"Crosses multiple plugins"** is insufficient — `github-projects` composes `developer-workflows` yet is a plain capability. The discriminator is **cross-capability judgment**, with the inverted, substrate-only hard-dep direction as its mechanical floor (the canonical test lives in [personas](agentm-personas)).
 
 Mechanically, a persona is **just an agent-def**: an opinionated prompt, a `tools:` allowlist, a `model:`, and declared deps. What makes it a persona is its tier, home, and composition-scope — the file format is ordinary. The shape is conventional: a thing that composes capabilities, ships no feature of its own, degrades when a composed capability is absent, and offers one-click install for it.
 
@@ -46,7 +46,7 @@ Mechanically, a persona is **just an agent-def**: an opinionated prompt, a `tool
 |---|---|---|
 | Primitive kind | Positive-match `kind:` dispatch in `install.{sh,ps1}` | `kind: persona` (a value, not a code path) |
 | Home on disk | `harness/`-style primitive directory | `personas/` directory |
-| Composition (soft) | V5-8 resolver, `enhances:` ([AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld)) | none — `enhances:` reused verbatim |
+| Composition (soft) | V5-8 resolver, `enhances:` ([AgentM HLD](agentm-hld)) | none — `enhances:` reused verbatim |
 | Hard-dep restriction | `requires:` + one-way seam gates | `check-personas` (one new static gate) |
 | Load | Existing on-demand memory-load path | none — dormant-until-activated |
 
@@ -60,7 +60,7 @@ Trigger shape is unchanged: `check-personas` runs where the other `check-*` gate
 
 **The gate is the enforcement.** `check-personas` asserts two things for every file under `personas/`: that each `requires:` entry resolves to an agentm-native primitive (never a crickets capability), and that no persona manifest lands in the always-load set (so a dormant persona never inflates the per-call token floor — [#46](https://github.com/alexherrero/agentm/issues/46)). The first holds *agentm-no-hard-dep-on-crickets*; the second holds the token floor; soft `enhances:` is unrestricted. It mirrors `check-capability-resolver-one-way.py` and `check-process-seam-import-direction.sh` — a one-way dependency assertion, statically checkable, added to the gate battery.
 
-**Load is on demand — built 2026-07-06.** Design: a persona body loads only when the persona is activated, reusing the existing on-demand memory-load path — not the always-load floor. The brain is the implicit always-on degenerate persona; everything else is dormant until invoked. A persona may be *surfaced* through a sub-agent at activation; even so, it stays a durable classification, not ephemeral fan-out. The surfacing mechanism is specified — and now built — by the [persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation) design (build-part 3): `persona_resolve.py`'s `adopt()` pipeline + `persona_compile.py`'s per-host launch compile.
+**Load is on demand — built 2026-07-06.** Design: a persona body loads only when the persona is activated, reusing the existing on-demand memory-load path — not the always-load floor. The brain is the implicit always-on degenerate persona; everything else is dormant until invoked. A persona may be *surfaced* through a sub-agent at activation; even so, it stays a durable classification, not ephemeral fan-out. The surfacing mechanism is specified — and now built — by the [persona activation](agentm-persona-activation) design (build-part 3): `persona_resolve.py`'s `adopt()` pipeline + `persona_compile.py`'s per-host launch compile.
 
 **The naming question (deferred).** agentm **keeps "persona"** for this tier. The collision is on the crickets side — it calls its four coordinator roles "personas" loosely, though it mostly already says "role" — so the rename moves *there*: crickets' looser "persona" usage becomes "**role**", freeing the term for the tier that earns it (a standing-concern identity that composes, distinct from a thin role that wraps one phase command). The pass is doc-only and rides **V5-6** (the identity rewrite) — see Re-verification below for why it is zero-code.
 
@@ -96,7 +96,7 @@ This design treats the pre-audit as a pre-audit; the key assumptions were re-che
 
 ## Dependencies
 
-- **[AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) / the V5-8 resolver** (`scripts/capability_resolver.py`) — the composition runtime, reused verbatim. Hard prerequisite (already shipped).
+- **[AgentM HLD](agentm-hld) / the V5-8 resolver** (`scripts/capability_resolver.py`) — the composition runtime, reused verbatim. Hard prerequisite (already shipped).
 - **The positive-match `kind:` dispatch** in `install.{sh,ps1}` — relied on for unknown-kind tolerance (already shipped).
 - **V5-6 (identity rewrite)** — *coordinates with*, does not block: the persona→role naming call is parked there. No build dependency.
 - **No dependency on crickets.** The Planner (TPM) composes crickets capabilities via soft `enhances:` only; `check-personas` forbids any crickets entry in `requires:`.
@@ -110,7 +110,7 @@ This design treats the pre-audit as a pre-audit; the key assumptions were re-che
 - **`check-personas` is a permanent new gate surface** to keep wired into `check-all.sh` + CI. Small but real.
 - **The persona/role term is unsettled until V5-6.** Docs carry "persona" in the interim; a later doc-only sweep may rename. Risk: a reader meets two terms across the V5-6 boundary. Mitigation: DC-6 in the Amendment log (the former ADR 0016) records the deferral explicitly.
 - **Tier confusion.** Operators may mis-file a capability as a persona or vice-versa. Mitigation: the one-sentence inverted-dependency test (DC-1) and the brain as a worked example; `check-personas` catches the most damaging error (a crickets hard-dep) automatically.
-- **Surfacing path — built 2026-07-06.** How an activated persona's body reaches the agent (injected context vs. on-demand sub-agent) is specified, and now built, by the [persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation) design (`build-part 3`). The Planner (TPM) manifest (`personas/team-coordinator.md`) can now be activated — the github-projects Planner build itself (Wave D) is a separate, still-open piece.
+- **Surfacing path — built 2026-07-06.** How an activated persona's body reaches the agent (injected context vs. on-demand sub-agent) is specified, and now built, by the [persona activation](agentm-persona-activation) design (`build-part 3`). The Planner (TPM) manifest (`personas/team-coordinator.md`) can now be activated — the github-projects Planner build itself (Wave D) is a separate, still-open piece.
 
 ## Quality Attributes
 
@@ -138,14 +138,14 @@ Default part split follows the Detailed Design subsections — buildable indepen
 
 1. **`kind: persona` primitive + `personas/` directory** (S) — the schema + one example (the brain manifest).
 2. **`check-personas` gate** (M) — `requires ⊆ substrate` assertion, wired into `check-all.sh` + CI, with tests.
-3. **On-demand load + surfacing path** (M) — **built 2026-07-06** — activation → body load, reusing the memory-load path; the surfacing-path open item resolved by the [persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation) design.
+3. **On-demand load + surfacing path** (M) — **built 2026-07-06** — activation → body load, reusing the memory-load path; the surfacing-path open item resolved by the [persona activation](agentm-persona-activation) design.
 4. **First real persona** (M, V5-11) — the Planner (TPM) manifest composing dev-loop/board capabilities. Gated behind 1–3.
 
 ### Documentation Plan
 
 - The *why* + key calls (the former ADR 0016) — folded into the Amendment log below (2026-06-24).
 - This design doc (`wiki/designs/persona-tier.md`) — the canonical "why we built the persona tier."
-- At build time: a `wiki/reference/` page for the `kind: persona` schema + `check-personas` contract; an update to [AgentM HLD](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld) noting the brain-as-degenerate-persona reframe; an `enhances:` cross-reference from [Soft-Composition](https://raw.githubusercontent.com/wiki/alexherrero/agentm/explanation/Soft-Composition).
+- At build time: a `wiki/reference/` page for the `kind: persona` schema + `check-personas` contract; an update to [AgentM HLD](agentm-hld) noting the brain-as-degenerate-persona reframe; an `enhances:` cross-reference from [Soft-Composition](../explanation/Soft-Composition).
 
 ### Launch Plans
 
@@ -161,17 +161,17 @@ Fully reversible. The tier is additive: removing `personas/`, the `kind: persona
 
 **2026-07-06 — `rememberer.md` → `brain.md` rename closed.** The manifest file rename this tier's prose already assumed throughout is done — `personas/rememberer.md` is now `personas/brain.md` (frontmatter `name:` included), with test fixtures and reference pages updated to match. The four-new-manifest-axes item (below) stays open.
 
-**2026-07-06 — build-part 3 ships; all four parts now as-built (AG Wave B leader 4/5).** The on-demand load + surfacing path this tier left `[PENDING-IMPL]` since V5-11 is built — see the [persona activation](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-persona-activation) design (`persona_resolve.py`'s `adopt()` pipeline, `persona_compile.py`'s per-host launch compile, `install.sh`'s persona-walk). The Planner (TPM) manifest can now actually be activated. **Two items stay open, and are explicitly NOT this design's doing:** the `rememberer.md` → `brain.md` file rename this tier's own prose already assumes throughout, and adding the four new manifest axes to the two existing personas — both are code work, not documentation, so neither happened in this wiki-authorship pass.
+**2026-07-06 — build-part 3 ships; all four parts now as-built (AG Wave B leader 4/5).** The on-demand load + surfacing path this tier left `[PENDING-IMPL]` since V5-11 is built — see the [persona activation](agentm-persona-activation) design (`persona_resolve.py`'s `adopt()` pipeline, `persona_compile.py`'s per-host launch compile, `install.sh`'s persona-walk). The Planner (TPM) manifest can now actually be activated. **Two items stay open, and are explicitly NOT this design's doing:** the `rememberer.md` → `brain.md` file rename this tier's own prose already assumes throughout, and adding the four new manifest axes to the two existing personas — both are code work, not documentation, so neither happened in this wiki-authorship pass.
 
 **2026-06-28 — lock-down sweep (operator review).** Removed the redundant `## Document History` table (the AG convention is amendment-log-only; its build status lives in the launched NOTE, its rationale in the folded ADR 0016 below, granular history in git). No content change to the tier contract. Locked as a v5–v8 guidepost.
 
-**2026-06-26 — reconciled the discriminator wording to cross-capability judgment.** The Overview + DC-1 led with "arbitrates," which [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas) had already recorded as superseded by "cross-capability judgment" — but the tier body was never repointed (a one-directional supersession). The body now leads with the live test and keeps the inverted-dependency direction as its mechanical floor, pointing at [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas) as the canonical home. No change to the rejected near-miss axes or the `github-projects` counterexample. *Re-audit trigger:* if the canonical discriminator section in [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas) is renamed or moved, repoint this body's link.
+**2026-06-26 — reconciled the discriminator wording to cross-capability judgment.** The Overview + DC-1 led with "arbitrates," which [personas](agentm-personas) had already recorded as superseded by "cross-capability judgment" — but the tier body was never repointed (a one-directional supersession). The body now leads with the live test and keeps the inverted-dependency direction as its mechanical floor, pointing at [personas](agentm-personas) as the canonical home. No change to the rejected near-miss axes or the `github-projects` counterexample. *Re-audit trigger:* if the canonical discriminator section in [personas](agentm-personas) is renamed or moved, repoint this body's link.
 
-**2026-06-24 — folded ADR 0016 (the persona tier) into this design (AG ADR-migration tail, move-and-retire).** ADR 0016 was the decision record paired with this design (the *why* + the key calls); the held ADR resolved (design-doc amendment 2026-06-24) and folds here, so this design now records both the mechanism (above) and the decision rationale (below). This design **stays** — a live, cited sub-contract, now nudged toward living-design shape. *(0016 refined [AgentM HLD — V5 unbundling](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-hld), the substrate/plugin binary it adds the missing third tier to.)*
+**2026-06-24 — folded ADR 0016 (the persona tier) into this design (AG ADR-migration tail, move-and-retire).** ADR 0016 was the decision record paired with this design (the *why* + the key calls); the held ADR resolved (design-doc amendment 2026-06-24) and folds here, so this design now records both the mechanism (above) and the decision rationale (below). This design **stays** — a live, cited sub-contract, now nudged toward living-design shape. *(0016 refined [AgentM HLD — V5 unbundling](agentm-hld), the substrate/plugin binary it adds the missing third tier to.)*
 
 **The persona tier (2026-06-16; was ADR 0016).** Name a **third tier** — the **persona** — defined by its **dependency direction**, not by what it stores: a standing concern that **composes capabilities it does not own** (arbitrating between them when it composes more than one), is **anchored on the neutral substrate**, and whose hard deps (`requires:`) are **substrate-native only** (soft `enhances:` may name any capability). It owns no engine — a *stance + composition manifest* over engines that stay in crickets. The **brain** (the memory engine) is the degenerate persona (zero composed plugins); the **Planner (TPM)** is the first real persona. The key calls:
 
-- **DC-1 — the signature is the inverted dependency direction.** A plugin is depended *upon*; a persona *composes* and is depended on by nothing — it sits above the capability layer, rooted at the substrate. *Why not classify by "it remembers" / "stateful":* breaks both ways (the Planner (TPM) is stateless; a `security-review` plugin remembers) — neither necessary nor sufficient. *Why not "crosses multiple plugins":* `github-projects` crosses `developer-workflows` and is a plain capability; **cross-capability judgment** is the discriminator, with the inverted substrate-only hard-dep direction as its mechanical floor — see [personas](https://raw.githubusercontent.com/wiki/alexherrero/agentm/designs/agentm-personas).
+- **DC-1 — the signature is the inverted dependency direction.** A plugin is depended *upon*; a persona *composes* and is depended on by nothing — it sits above the capability layer, rooted at the substrate. *Why not classify by "it remembers" / "stateful":* breaks both ways (the Planner (TPM) is stateless; a `security-review` plugin remembers) — neither necessary nor sufficient. *Why not "crosses multiple plugins":* `github-projects` crosses `developer-workflows` and is a plain capability; **cross-capability judgment** is the discriminator, with the inverted substrate-only hard-dep direction as its mechanical floor — see [personas](agentm-personas).
 - **DC-2 — a persona is a first-class primitive (`kind: persona` in `personas/`),** not a skill, not a sub-agent. Both hosts' dispatch is positive-match (unknown `kind:` skipped, never rejected); mechanically an agent-def shape, made a *persona* by tier + home + composition-scope, gate-checkable via the new `kind:`. *Why not a skill:* a skill is a capability (the thing a persona composes) — collapses the tier. *Why not a sub-agent:* sub-agents are read-only ephemeral fan-out; a persona is a durable classification.
 - **DC-3 — composition reuses `enhances:` + the V5-8 resolver, no `composes:` alias.** *Why not a new keyword:* the soft-composition vocabulary + runtime already exist; a second keyword forks the resolver for identical semantics.
 - **DC-4 — `requires ⊆ substrate` + no-always-load, enforced by `check-personas`.** Mechanically holds the *agentm-takes-no-hard-dep-on-crickets* + *bare-agentm-coherent* invariants (the brain is the lone always-on exception). *Why not allow crickets capabilities in `requires:`:* inverts the host/plugin relationship, breaks bare-agentm coherence, reintroduces cross-repo coupling.
