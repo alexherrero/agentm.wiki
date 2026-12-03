@@ -72,4 +72,4 @@ Full mechanism: [Memory daemon reference § Idea cards](Memory-Daemon#idea-cards
 - [Drop a card in the inbox](Drop-A-Card-In-The-Inbox) — filing an idea from a chat surface.
 - [Memory daemon reference](Memory-Daemon#idea-cards) — the generator's mechanics and the stamp posture that keeps the night from re-grading a card.
 - [Find your way around the vault](Find-Your-Way-Around-The-Vault) — where `personal/ideas/` sits in the layout.
-- [AgentM Vault design](../designs/agentm-vault) — the ruling this page follows.
+- [AgentM Vault design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the ruling this page follows.

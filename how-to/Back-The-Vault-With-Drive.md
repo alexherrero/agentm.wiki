@@ -1,7 +1,7 @@
 # How to back the vault with Google Drive
 
 > [!NOTE]
-> **Part of** the [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — Drive is the design's **simple mode**.
+> **Part of** the [Vault Storage & Presentation Design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault-storage-presentation.md) — Drive is the design's **simple mode**.
 > **Goal:** Back up the Obsidian vault and sync it across your devices with Google Drive, with sync running in the background.
 > **Prereqs:** Google Drive for Desktop installed and signed in; Obsidian on each device.
 
@@ -84,7 +84,7 @@ It (a) lists each Drive `(conflicted copy)` sibling and removes it once you've m
 
 ## Related
 
-- [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — where Drive sits as the design's simple mode, and the full reasoning for one transport per folder.
+- [Vault Storage & Presentation Design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault-storage-presentation.md) — where Drive sits as the design's simple mode, and the full reasoning for one transport per folder.
 - [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) — the git-backed option that was planned and closed on 2026-11-03; the daemon's own commits replace it.
-- [Memory↔Storage Seam](memory-storage-seam) — why the search index is device-local (`~/.agentm/memory/_meta/`), so Drive never touches it.
+- [Memory↔Storage Seam](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md) — why the search index is device-local (`~/.agentm/memory/_meta/`), so Drive never touches it.
 - [Installer CLI reference](Installer-CLI) — the `agentm_config.py` config CLI used in step 3 (the `--vault-path` setter).

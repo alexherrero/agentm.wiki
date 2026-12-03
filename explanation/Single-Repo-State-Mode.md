@@ -1,6 +1,6 @@
 # Single-repo (vault-less) state mode
 
-Why the harness can run on one repo with no Obsidian / Google Drive / vault dependency — and the resolution model that decides where a phase write lands. The design is in the [Memory-storage seam](memory-storage-seam); for the operator steps, see [Run without a vault](Run-Without-A-Vault).
+Why the harness can run on one repo with no Obsidian / Google Drive / vault dependency — and the resolution model that decides where a phase write lands. The design is in the [Memory-storage seam](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md); for the operator steps, see [Run without a vault](Run-Without-A-Vault).
 
 ## Why this mode exists
 
@@ -16,7 +16,7 @@ Where a phase write lands is decided by **two on-host configuration layers** —
 - **The device-level default**: `state_mode` in `<install-prefix>/.agentm-config.json`, either `"local"` or `"backend"` (`"backend"` was formerly named `"vault"`). This says how agentm runs on this machine, read vault-free. `install.sh --local-state` writes it at install time; `scripts/agentm_config.py --state-mode local` (or `--state-mode backend`) flips it afterwards without re-running the installer. It is consulted when no repo-local marker is set; absent, the default is backend (vault-backed, via the active storage backend).
 
 > [!NOTE]
-> **V5-6** (2026-06-18): the non-local value renamed `"vault"` → `"backend"`. Existing `state_mode: vault` entries alias transparently at read time — no operator action, no file rewrite. `"local"` is unchanged. See [Memory-storage seam](memory-storage-seam).
+> **V5-6** (2026-06-18): the non-local value renamed `"vault"` → `"backend"`. Existing `state_mode: vault` entries alias transparently at read time — no operator action, no file rewrite. `"local"` is unchanged. See [Memory-storage seam](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md).
 
 Precedence is deterministic: an explicit repo-local `.project-mode=local` marker wins over the device-level `state_mode`. There is **no in-vault marker layer** — an earlier design that read a marker from `<vault>/_harness/` was removed, because configuration never lives in the vault. The mode is also never *inferred* from a missing `vault_path`: a transiently-unreachable vault must not split-brain the mode.
 
@@ -30,7 +30,7 @@ It makes local mode *reachable and writable* without a vault — it does not mig
 
 ## Related
 
-- [Memory-storage seam — On-host state-mode config](memory-storage-seam) — why the mode is configured on-host only, never in the vault, and never inferred from a missing `vault_path`.
+- [Memory-storage seam — On-host state-mode config](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md) — why the mode is configured on-host only, never in the vault, and never inferred from a missing `vault_path`.
 - [Run without a vault](Run-Without-A-Vault) — the operator recipe for enabling single-repo local state.
 - [Installer CLI](Installer-CLI) — the `--local-state` flag and the `agentm_config.py --state-mode` setter.
 - [Project config](Project-Config) — how `register()` degrades when no vault is present.

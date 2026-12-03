@@ -1,7 +1,7 @@
 # How to set up Obsidian on the vault
 
 > [!NOTE]
-> **Part of** the [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — the optional presentation layer over either transport.
+> **Part of** the [Vault Storage & Presentation Design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault-storage-presentation.md) — the optional presentation layer over either transport.
 > **Goal:** Set up a comfortable Obsidian configuration over the vault — the right plugins, settings, and templates — so notes read and link well.
 > **Prereqs:** Obsidian installed; the vault already backed by a transport ([vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) or [Back the vault with Google Drive](Back-The-Vault-With-Drive)).
 
@@ -71,7 +71,7 @@ Obsidian adds graph view, live backlinks, and dashboards on top; pick it up when
 
 ## Related
 
-- [Vault Storage & Presentation Design](agentm-vault-storage-presentation) — where Obsidian fits as the optional presentation layer over either transport.
+- [Vault Storage & Presentation Design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault-storage-presentation.md) — where Obsidian fits as the optional presentation layer over either transport.
 - [vault-git](https://github.com/alexherrero/crickets/wiki/crickets-vault-git) · [Back the vault with Google Drive](Back-The-Vault-With-Drive) — the transports Obsidian reads on top of.
-- [Memory↔Storage Seam](memory-storage-seam) — the storage backend Obsidian reads through.
+- [Memory↔Storage Seam](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md) — the storage backend Obsidian reads through.
 - [Vault lint checks](Vault-Lint-Checks) — what `/doctor` inspects on the vault (broken wikilinks, frontmatter, orphans).

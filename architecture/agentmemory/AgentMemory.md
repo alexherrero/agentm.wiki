@@ -35,7 +35,7 @@ Detail:
 
 Designs:
 
-- [MemoryVault](memoryvault) — the write-primitives → recall → reflection build, part by part.
-- [Agent Memory Evolution V1→V4](agentm-hld) · [Memory-OS Architecture (V5)](agentm-hld) — where it came from and where it's going.
+- [MemoryVault](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memoryvault.md) — the write-primitives → recall → reflection build, part by part.
+- [Agent Memory Evolution V1→V4](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) · [Memory-OS Architecture (V5)](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) — where it came from and where it's going.
 
-[Architecture](Architecture) · [Designs](Designs) · [Home](Home)
+[Architecture](Architecture) · [Designs](https://github.com/alexherrero/agentm/blob/main/wiki/designs/Designs.md) · [Home](Home)

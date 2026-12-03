@@ -9,7 +9,7 @@ By the end of this tutorial you'll have run one real background session through 
 
 ## What Agent View is
 
-Agent View provides background sessions for unattended task execution. It uses `claude --bg` and `claude agents` to run processes independently. The session survives machine sleep and restart. As of Claude Code 2.1.198, it auto-commits, pushes, and opens a draft pull request when it finishes. Read [the autonomy design](agentm-autonomy) for design details.
+Agent View provides background sessions for unattended task execution. It uses `claude --bg` and `claude agents` to run processes independently. The session survives machine sleep and restart. As of Claude Code 2.1.198, it auto-commits, pushes, and opens a draft pull request when it finishes. Read [the autonomy design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md) for design details.
 
 Agent View is a Claude Code feature — see [Compatibility](Compatibility) for which hosts the harness supports.
 
@@ -76,5 +76,5 @@ Run `claude agents --json --all` to view the final status after completion — `
 
 ## Next
 
-- **Understand the design behind Agent View:** [Autonomy](agentm-autonomy).
+- **Understand the design behind Agent View:** [Autonomy](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md).
 - **Install AgentM on your machine:** [Install AgentM machine-wide](Install-Machine-Wide).

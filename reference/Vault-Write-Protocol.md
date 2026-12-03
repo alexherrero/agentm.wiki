@@ -1,6 +1,6 @@
 # Vault write protocol
 
-The memory engine writes a Drive-synced vault safely when two or more agent sessions run at once. You must follow three operator habits to keep it safe. The *why* is the [Memory-storage seam design](memory-storage-seam). This page is the lookup.
+The memory engine writes a Drive-synced vault safely when two or more agent sessions run at once. You must follow three operator habits to keep it safe. The *why* is the [Memory-storage seam design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md). This page is the lookup.
 
 ## ⚡ Quick Reference
 
@@ -52,7 +52,7 @@ The `conflict-merger-session-start` hook sweeps the vault on session boot. It **
 
 ## See also
 
-- [Memory-storage seam — The vault-write protocol](memory-storage-seam) — You find the full rationale, the five R4 rules, and the re-audit triggers here.
+- [Memory-storage seam — The vault-write protocol](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md) — You find the full rationale, the five R4 rules, and the re-audit triggers here.
 - [Run without a vault](Run-Without-A-Vault) — You use the repo-local state mode here. It is partitioned. It needs no mutex.
 - [Review flagged memories](Review-Flagged-Memories) — working the low-confidence and flagged notes these stamps produce.
 - [CI gates](CI-Gates) · [How-to](How-To) · [Reference](Reference) · [Home](Home)

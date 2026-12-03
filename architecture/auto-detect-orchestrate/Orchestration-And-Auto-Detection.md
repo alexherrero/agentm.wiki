@@ -30,6 +30,6 @@ Detail:
 - [Auto-detect + auto-configure](Auto-Detect-Configure) · [Auto-orchestration](Auto-Orchestration) — what each surface does and why it never nags.
 - [Detection rules](Detection-Rules) · [Auto-orchestration config](Auto-Orchestration-Config) — the rule table and every config key.
 - [Configure a new project](Configure-A-New-Project) · [Tune auto-orchestration](Tune-Auto-Orchestration) — the recipes.
-- [Memory System design — Auto-context into harness phases](agentm-memory-system) — the decision behind the pull surface.
+- [Memory System design — Auto-context into harness phases](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md) — the decision behind the pull surface.
 
 [Architecture](Architecture) · [Explanation](Explanation) · [Home](Home)

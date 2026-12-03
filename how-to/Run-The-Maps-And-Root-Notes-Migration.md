@@ -141,4 +141,4 @@
 - [CI gates reference § check-root-notes, check-calendar-root, check-class-directories, check-memory-root-shape](CI-Gates) — the gates this migration brings from report-only to enforcing.
 - [Memory daemon reference § the dreaming binary](Memory-Daemon#the-dreaming-binary-agentmdream) — the `mocs` and `calendar` jobs that write the maps `--finish` checks for.
 - [Run the card backfill](Run-The-Card-Backfill) — the sibling migration whose shape this page follows, and whose ledger steps step 11 names.
-- [AgentM Vault design](../designs/agentm-vault) — the governing design for the shape this migration brings the vault to.
+- [AgentM Vault design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the governing design for the shape this migration brings the vault to.

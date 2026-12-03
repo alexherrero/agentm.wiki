@@ -131,4 +131,4 @@ The script makes these changes without asking a model anything. It never writes 
 - [Vault lint checks reference](Vault-Lint-Checks) — the `field-order` and `date-format` checks that read the same card order.
 - [Memory daemon reference](Memory-Daemon) — installing and reloading `agentmd`, and why `launchctl list` alone isn't proof of health.
 - [Run the memory-root trims migration](Run-The-Memory-Root-Trims-Migration) — the sibling migration this page's shape follows.
-- [AgentM Vault design](../designs/agentm-vault) — the governing design for the card's shape this backfill brings the corpus to.
+- [AgentM Vault design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the governing design for the card's shape this backfill brings the corpus to.

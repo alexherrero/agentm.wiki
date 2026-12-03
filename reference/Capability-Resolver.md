@@ -158,4 +158,4 @@ The script zero-pads versions with fewer components before comparison. It treats
 
 - [CI gates](CI-Gates) — the test gate (`scripts/test_capability_resolver.py`, 39 tests) runs in `check-all.sh`.
 - [Auto-orchestration](Auto-Orchestration) — the runtime that will consume `capability_available` to gate enhances-declared skill dispatch.
-- [AgentM HLD — V5 unbundling](agentm-hld) — the decision that established plugins as the soft-composition surface.
+- [AgentM HLD — V5 unbundling](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) — the decision that established plugins as the soft-composition surface.

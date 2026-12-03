@@ -75,4 +75,4 @@ The CLI `choices=` setting mirrors `_BRIDGE_PHASES`. The argument-parser layer o
 - [Process seam](Process-Seam) — This is the read-only sibling for memory↔process reads.
 - [Memory↔process seam](Memory-Process-Seam) — The bridge extends this one-way dependency philosophy to writes.
 - [CI gates](CI-Gates) — The `check-one-way-imports` gate includes the `lc8-bridge` rule. This rule enforces the one-way LC-8 direction. This is a V5-5 bridge extension. CONS-1 merged the former standalone `check-process-seam-import-direction` script into this checker. You run `verify-phases` for session-marker scenario integration checks.
-- [AgentM HLD — V5 unbundling](agentm-hld) — This unbundling prompted this bridge. It represents a DC-1 deferred slice.
+- [AgentM HLD — V5 unbundling](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) — This unbundling prompted this bridge. It represents a DC-1 deferred slice.

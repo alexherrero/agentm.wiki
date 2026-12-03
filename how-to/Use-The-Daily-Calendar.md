@@ -5,7 +5,7 @@
 > **Goal:** Record a diary line or a facet entry for today in the vault's daily register, and correct one you logged wrong on a day that's already closed.
 > **Prereqs:** `Calendar/` exists at the vault root (or beside the memory root in a nested Obsidian layout) — create it once, by hand; the scripts discover the register, they never create it. A resolvable memory root to pass as `--vault`.
 
-`Calendar/YYYY/` is the agent-maintained daily register: one note per day per facet — `meetings`, `correspondence`, `docs`, `diary` — created only on a day that had content for it, plus a generated day index over whatever exists. `diary` is the zero-bar catch-all: anything worth a line that doesn't fit a standing facet lands there. See [AgentM Filing v2 § The calendar](agentm-filing-v2#the-calendar) for the original design, and [AgentM Vault § the layout](agentm-vault#the-layout-session-1-decided) for the year map and the bare-date day index's retirement (agentm-vault plan 07).
+`Calendar/YYYY/` is the agent-maintained daily register: one note per day per facet — `meetings`, `correspondence`, `docs`, `diary` — created only on a day that had content for it, plus a generated day index over whatever exists. `diary` is the zero-bar catch-all: anything worth a line that doesn't fit a standing facet lands there. See [AgentM Filing v2 § The calendar](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-filing-v2.md#the-calendar) for the original design, and [AgentM Vault § the layout](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md#the-layout-session-1-decided) for the year map and the bare-date day index's retirement (agentm-vault plan 07).
 
 ## Steps
 
@@ -69,13 +69,13 @@
 
 - **`error: nothing to record: the text is empty`** — `--text` was blank or whitespace-only. Nothing is written.
 - **`... is closed; the register is corrected by a new dated entry, never by an edit into the past`** — you passed `append --day` naming a day before today. Use `correct` instead (step 6).
-- **`facet '...' is not registered; the register carries ...`** — the facet named isn't in the contract's registry. Adding one is an edit to `standards/storage-rules.md`, never a call-site improvisation. Once a diary label recurs on three or more distinct days in thirty, the nightly dream cycle proposes it in the needs-review page's **Proposed facets** section, and registering it stays your edit (see [Review flagged memories](Review-Flagged-Memories) and [AgentM Filing v2 § The calendar](agentm-filing-v2#the-calendar)).
+- **`facet '...' is not registered; the register carries ...`** — the facet named isn't in the contract's registry. Adding one is an edit to `standards/storage-rules.md`, never a call-site improvisation. Once a diary label recurs on three or more distinct days in thirty, the nightly dream cycle proposes it in the needs-review page's **Proposed facets** section, and registering it stays your edit (see [Review flagged memories](Review-Flagged-Memories) and [AgentM Filing v2 § The calendar](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-filing-v2.md#the-calendar)).
 - **`no Calendar/ space beside <vault>: the register is discovered, never conjured`** — `Calendar/` doesn't exist yet at the vault root (or the vault root above a nested memory root). Create the directory once, by hand; nothing in this feature creates it for you.
 
 ## See also
 
-- [AgentM Filing v2 § The calendar](agentm-filing-v2#the-calendar) — the original design: why the register is discovered rather than created, the rollup cadence, and the facet-promotion rationale.
-- [AgentM Vault § the layout](agentm-vault#the-layout-session-1-decided) — the year map, and why the bare-date day index retired (agentm-vault plan 07).
+- [AgentM Filing v2 § The calendar](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-filing-v2.md#the-calendar) — the original design: why the register is discovered rather than created, the rollup cadence, and the facet-promotion rationale.
+- [AgentM Vault § the layout](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md#the-layout-session-1-decided) — the year map, and why the bare-date day index retired (agentm-vault plan 07).
 - [Memory daemon reference](Memory-Daemon#lifecycle-sources-and-facets) — the `facets` and calendar `record_kinds` contract vocabulary.
 - [Memory daemon reference § the dreaming binary](Memory-Daemon#the-dreaming-binary-agentmdream) — `agentmdream`'s gate, lock, journal, and its jobs in order, including `calendar`.
 - [CI gates reference § check-calendar-root](CI-Gates) — the shape the calendar root is held to, including the year map.

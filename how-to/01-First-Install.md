@@ -99,4 +99,4 @@ That removes everything this tutorial created inside the prefix. If you want to 
 
 - **Set up your real install:** [Install AgentM](Install-Machine-Wide).
 - **Look up a specific flag:** [Installer CLI reference](Installer-CLI).
-- **Understand *why* the harness is shaped this way:** [Phase-gated workflow design](agentm-hld), [Documentation convention design](agentm-foundations-hld).
+- **Understand *why* the harness is shaped this way:** [Phase-gated workflow design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md), [Documentation convention design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md).

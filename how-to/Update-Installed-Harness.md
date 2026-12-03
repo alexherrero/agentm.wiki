@@ -69,4 +69,4 @@ Your project state — `PLAN.md`, `progress.md`, `features.json` — lives in th
 
 Running the installer twice back-to-back should be a no-op the second time: same exit code, and the same number of hook registrations in `settings.json`. If a second run keeps adding entries, the merge is broken — that's what `smoke-install-bash.sh` asserts on every CI run.
 
-See [Installer CLI reference](Installer-CLI) for every flag. See the [Foundations HLD](agentm-foundations-hld) for why the installer boundary exists.
+See [Installer CLI reference](Installer-CLI) for every flag. See the [Foundations HLD](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md) for why the installer boundary exists.

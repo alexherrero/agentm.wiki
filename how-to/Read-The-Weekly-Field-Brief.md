@@ -56,4 +56,4 @@ Check the setup:
 - [Enable the daily email](Enable-Email-Digest-Delivery) — the mail path the emailed copy rides.
 - [Read the morning note and the nightly scorecard](Read-The-Nightly-Scorecards) — the nightly report, read from the same vault.
 - [Installer CLI](Installer-CLI) — the `--email-to`, `--email-smtp-url` and `--email-from` config keys.
-- [Experience and dreaming](agentm-experience-and-dreaming) — the design that governs the brief (§ Forward experience).
+- [Experience and dreaming](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-experience-and-dreaming.md) — the design that governs the brief (§ Forward experience).

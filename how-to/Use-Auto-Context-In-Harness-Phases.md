@@ -10,7 +10,7 @@ Once [crickets](https://github.com/alexherrero/crickets) is sibling-cloned next 
 
 1. **MemoryVault installed** (v4.0.0+: shipped with agentm at `harness/skills/memory/`; in v3.x and earlier it lived at `crickets/skills/memory/` and the harness loaded it via sibling-clone resolution). For v3.x compatibility, the harness's 3-tier resolver checks `agentm/harness/skills/memory/scripts/save.py` first, then falls back to the legacy `crickets/skills/memory/scripts/save.py` sibling path, then to `HARNESS_MEMORY_TOOLKIT_PATH` env override.
 2. **`MEMORY_ROOT` env set** to your vault root (set once via `agentm_config --vault-path`; resolved at runtime via `harness_memory.vault_path()`).
-3. **`.harness/project.json` has a `vault_project` field** OR your repo has a `github.repo` field OR a git origin — auto-detect uses the 3-tier fallback (see [Memory System design](agentm-memory-system) §Q2).
+3. **`.harness/project.json` has a `vault_project` field** OR your repo has a `github.repo` field OR a git origin — auto-detect uses the 3-tier fallback (see [Memory System design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md) §Q2).
 
 If any prerequisite is absent, every phase still works — the dispatcher graceful-skips silently (see Troubleshooting below).
 
@@ -115,7 +115,7 @@ Entry cap is a separate constraint (default 5 per phase) — if you need more en
 
 - [Repo-Layout](Repo-Layout) — where `scripts/harness_memory.py` + `scripts/vault_project.py` live in the harness tree.
 - [CI-Gates](CI-Gates) — the unit tests that exercise the dispatcher cross-platform on Linux/Mac/Windows.
-- [Memory System design — Auto-context into harness phases](agentm-memory-system) — 5 locked design calls + load-bearing assumptions.
+- [Memory System design — Auto-context into harness phases](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md) — 5 locked design calls + load-bearing assumptions.
 - [crickets Cross-Repo Memory Protocol](https://github.com/alexherrero/crickets/blob/main/wiki/explanation/Cross-Repo-Memory-Protocol.md) — toolkit-side contract documentation.
 - [crickets `/memory` skill](https://github.com/alexherrero/crickets/blob/main/skills/memory/SKILL.md) — the underlying save/recall surface that `harness_memory.py` shells out to.
-- Phase specs: the phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) ships in the crickets **development-lifecycle** plugin since the V5 unbundling (the [AgentM HLD](agentm-hld)).
+- Phase specs: the phase loop (`/setup` `/plan` `/work` `/review` `/release` `/bugfix`) ships in the crickets **development-lifecycle** plugin since the V5 unbundling (the [AgentM HLD](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md)).

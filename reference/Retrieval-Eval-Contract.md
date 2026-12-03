@@ -175,4 +175,4 @@ of a κ it cannot compute.
 
 [CI-Gates](CI-Gates) · the gate script `scripts/check-retrieval-regression.sh`
 · results record `scripts/health/results/goldv3/NOTES.md` · design
-[agentm-hybrid-retrieval](../designs/agentm-hybrid-retrieval).
+[agentm-hybrid-retrieval](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hybrid-retrieval.md).

@@ -33,7 +33,7 @@ Every file under `personas/*.md` must open with a YAML frontmatter block delimit
 | `name` | yes | string | Slug identifying this persona (e.g. `brain`). Not validated by the gate — a manifest with no `name:` at all still passes. |
 | `requires` | yes | list[string] | Hard substrate deps. Every entry must be the stem of a file in `scripts/` (`<stem>.py` or `<stem>.sh`). Empty list is valid. |
 | `enhances` | yes | list[string] | Soft capability deps. Any capability name is accepted; unmet entries are not errors. Not validated by the gate. See [Soft-Composition](Soft-Composition). |
-| `always_load` | no | bool | Must be absent or `false`. Setting to `true` is a gate violation (see the [persona-tier design](persona-tier)). Both spellings (`always_load` and `always-load`) are checked. |
+| `always_load` | no | bool | Must be absent or `false`. Setting to `true` is a gate violation (see the [persona-tier design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/persona-tier.md)). Both spellings (`always_load` and `always-load`) are checked. |
 | `tier` | no | string | One of `T0`/`T1`/`T2`/`T3`/`T4`, if present. |
 | `modes` | no | list[string] | Drawn from `{sub-agent, interactive, loop, goal}`, if present; an empty list is rejected (a persona with `modes: []` declares itself launchable nowhere). |
 | `triggers` | no | list[string] | Non-empty strings, if present. |
@@ -146,6 +146,6 @@ The gate enforces six invariants — the original two, plus four activation-axis
 ## Related
 
 - [Soft-Composition](Soft-Composition) — `enhances:` field that personas reuse for optional composition.
-- [Persona tier design](persona-tier) — design decisions: DC-2 (positive-match kind), DC-3 (enhances: reuse), DC-4 (no-always-load invariant).
+- [Persona tier design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/persona-tier.md) — design decisions: DC-2 (positive-match kind), DC-3 (enhances: reuse), DC-4 (no-always-load invariant).
 - [Capability-Resolver](Capability-Resolver) — the resolver that backs `enhances:` lookups.
 - [CI-Gates](CI-Gates) — where `check-personas` appears in the gate battery.

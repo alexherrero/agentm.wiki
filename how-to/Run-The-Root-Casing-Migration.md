@@ -193,4 +193,4 @@ The script `scripts/migrate/root_casing.py` renames the four root spaces on disk
 - [CI gates reference § check-no-title-case-roots](CI-Gates) — the gate the code half satisfies. It stays enforcing once this data run finishes.
 - [Run the maps and root notes migration](Run-The-Maps-And-Root-Notes-Migration) — the sibling migration whose shape this page follows.
 - [Run the card backfill](Run-The-Card-Backfill#steps) — steps 5 and 8. Step 9 above reuses this ledger-rebuild-and-reforget shape.
-- [AgentM Vault design](../designs/agentm-vault) — the governing design. The root casing is step 7 of its structural moves.
+- [AgentM Vault design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the governing design. The root casing is step 7 of its structural moves.

@@ -102,4 +102,4 @@ You mirror [`capability_resolver.py`](Capability-Resolver). All constraints are 
 
 ## See also
 
-[Capability resolver](Capability-Resolver) · [AgentM HLD](agentm-hld) · [Foundations](agentm-foundations-hld) · [CI gates](CI-Gates)
+[Capability resolver](Capability-Resolver) · [AgentM HLD](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) · [Foundations](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md) · [CI gates](CI-Gates)

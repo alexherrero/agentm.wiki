@@ -57,6 +57,6 @@ Aging runs on its own. The nightly `agentmdream` pass sinks, archives and — pa
 
 ## See also
 
-- [AgentM Vault design § Lifecycle per space](../designs/agentm-vault) — the policy this page tunes, and why each number is what it is.
+- [AgentM Vault design § Lifecycle per space](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the policy this page tunes, and why each number is what it is.
 - [Archive a finished project](Archive-A-Finished-Project) — the same idea for a whole project, which is a different mechanism.
 - [Memory daemon reference § the dreaming binary](Memory-Daemon#the-dreaming-binary-agentmdream) — the lifecycle job, its gate and its report.

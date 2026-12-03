@@ -64,7 +64,7 @@ AgentM ships one sub-agent, serving the memory engine:
 |---|---|
 | `adapt-evaluator` | Judges a candidate skill against the adapt-don't-import rule and writes the watchlist entry you review. |
 
-It installs into your agent's `.claude/agents/` folder — or `.agents/skills/` on Antigravity. Alongside them, AgentM installs its [personas](agentm-personas), compiling named stances like the engineer or the reviewer into that same directory.
+It installs into your agent's `.claude/agents/` folder — or `.agents/skills/` on Antigravity. Alongside them, AgentM installs its [personas](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-personas.md), compiling named stances like the engineer or the reviewer into that same directory.
 
 Any other sub-agent you see named — such as `explorer`, `adversarial-reviewer`, or `documenter` — comes from [`crickets`](https://github.com/alexherrero/crickets), not AgentM. Standalone AgentM includes only the memory sub-agent and the personas. The review, phase-loop, and wiki agents arrive with crickets plugins. See [Toolkit interface](Toolkit-Interface) for where the line sits.
 

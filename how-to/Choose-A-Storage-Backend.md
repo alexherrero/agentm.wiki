@@ -1,7 +1,7 @@
 # How to choose and configure the storage backend
 
 > [!NOTE]
-> **Status: implemented.** V5-1 part 5 shipped backend selection, the fail-loud guard, and the `doctor` storage preview this page describes — including V5-7 Part 2's `--requires <CAPS>` capability pre-flight (see [step 4](#step-4-optional-pre-flight-a-capability-requirement)). The engine cutover shipped separately, in V5-3 (v5.5.0); the [Memory-storage seam design § 3](memory-storage-seam) is the canonical account of what it changed.
+> **Status: implemented.** V5-1 part 5 shipped backend selection, the fail-loud guard, and the `doctor` storage preview this page describes — including V5-7 Part 2's `--requires <CAPS>` capability pre-flight (see [step 4](#step-4-optional-pre-flight-a-capability-requirement)). The engine cutover shipped separately, in V5-3 (v5.5.0); the [Memory-storage seam design § 3](https://github.com/alexherrero/agentm/blob/main/wiki/designs/memory-storage-seam.md) is the canonical account of what it changed.
 >
 > **Goal:** Tell agentm which [storage backend](Storage-Seam) the memory engine should use, and confirm — before any memory operation could refuse — that the named backend's plugin is installed.
 > **Prereqs:** agentm with V5-1 part 5 installed; `python3` on `PATH`; the [config CLI](Installer-CLI#config-cli--agentm_configpy) (`scripts/agentm_config.py`).

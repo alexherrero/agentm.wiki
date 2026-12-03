@@ -62,6 +62,6 @@ The daemon emails straight away only for a stopped runner, a backup not landing,
 
 ## See also
 
-- [Autonomy — Delivery](agentm-autonomy#delivery--getting-it-in-front-of-you) — the design, and its amendment log.
+- [Autonomy — Delivery](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md#delivery--getting-it-in-front-of-you) — the design, and its amendment log.
 - [Enable the daily email](Enable-Email-Digest-Delivery) — the mail path the weekly email rides.
 - [Memory daemon reference](Memory-Daemon) — the daemon's status and alert codes the agent-health card reads.

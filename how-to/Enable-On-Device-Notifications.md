@@ -5,7 +5,7 @@
 > **Goal:** Opt in to a once-daily native notification carrying the line the SessionStart brief shows, so the morning note's headline, or a night that stopped finishing, reaches you even on a day you never open a session.
 > **Prereqs:** macOS — the channel fires via `osascript`; a non-macOS host silently no-ops. A resolvable vault with a morning note already written, or at least one digest-ladder cycle already run (see [Read the morning note and the nightly scorecard](Read-The-Nightly-Scorecards)). To have the runner fire this daily, copy `templates/jobs/observability-notify-daily.yaml` into `.harness/jobs/` (step 6 below) — until then, invoke it yourself.
 
-`scripts/health/session_notify.py` is the opt-in, once-daily on-device notification channel from `wiki/designs/agentm-autonomy.md`'s [Delivery subsection](agentm-autonomy#delivery--getting-it-in-front-of-you). It relays the line the SessionStart hook shows — the morning note's headline, or the digest ladder's when no morning note exists — so what you see in the notification matches what you'd see at the top of your next session.
+`scripts/health/session_notify.py` is the opt-in, once-daily on-device notification channel from `wiki/designs/agentm-autonomy.md`'s [Delivery subsection](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md#delivery--getting-it-in-front-of-you). It relays the line the SessionStart hook shows — the morning note's headline, or the digest ladder's when no morning note exists — so what you see in the notification matches what you'd see at the top of your next session.
 
 ## Steps
 
@@ -58,7 +58,7 @@
 
 ## See also
 
-- [Autonomy — Delivery](agentm-autonomy#delivery--getting-it-in-front-of-you) — the design this channel implements, and the amendment log entry with the full build detail.
+- [Autonomy — Delivery](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md#delivery--getting-it-in-front-of-you) — the design this channel implements, and the amendment log entry with the full build detail.
 - [Installer CLI](Installer-CLI) — the `--notify-enabled` / `--email-to` / `--email-smtp-url` config-key reference row.
 - [Enable the daily email](Enable-Email-Digest-Delivery) — the sibling opt-in delivery channel, same plan; it sends the whole morning note.
 - [Persist a morning report](Persist-A-Morning-Report) — the sibling `scripts/health/` recipe for the overnight-run report the same observability rollup feeds.

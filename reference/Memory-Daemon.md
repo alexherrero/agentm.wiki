@@ -3,7 +3,7 @@
 
 The resident Go process that watches the vault, maintains one FTS5 index, and serves two MCP tools. It is the only thing that runs git against the vault. Search runs lexical-only unless a local embedding model is installed, in which case one supervised child process gives it a second, dense-vector search mode — see [The embedder child](#the-embedder-child).
 
-Source lives in [`daemon/`](https://github.com/alexherrero/agentm/tree/main/daemon). Design: [AgentM Rescope — Storage Topology](agentm-rescope-topology).
+Source lives in [`daemon/`](https://github.com/alexherrero/agentm/tree/main/daemon). Design: [AgentM Rescope — Storage Topology](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-rescope-topology.md).
 
 ## ⚡ Quick reference
 
@@ -111,7 +111,7 @@ A progress log is indexed from its head rather than whole (agentm-vault § Proje
 
 ## The embedder child
 
-Hybrid search is optional and additive: the daemon is still pure Go (`CGO_ENABLED=0`), and everything above works with no model installed at all. When one is, the daemon supervises exactly **one** child process — a `llama-server` running the pinned `embeddinggemma-300M-Q8_0.gguf` (768 dimensions, 2,048-token window) — never two. A cross-encoder reranker was built and bake-off-tested (`daemon/internal/rerank/`), but its rejection floor could not separate true answers from hard negatives on this corpus at any threshold; it is refuted, kept as quarantined research code behind an unpublished flag, and `agentmd serve` never spawns it. See [AgentM Hybrid Retrieval](agentm-hybrid-retrieval) for the measurement.
+Hybrid search is optional and additive: the daemon is still pure Go (`CGO_ENABLED=0`), and everything above works with no model installed at all. When one is, the daemon supervises exactly **one** child process — a `llama-server` running the pinned `embeddinggemma-300M-Q8_0.gguf` (768 dimensions, 2,048-token window) — never two. A cross-encoder reranker was built and bake-off-tested (`daemon/internal/rerank/`), but its rejection floor could not separate true answers from hard negatives on this corpus at any threshold; it is refuted, kept as quarantined research code behind an unpublished flag, and `agentmd serve` never spawns it. See [AgentM Hybrid Retrieval](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hybrid-retrieval.md) for the measurement.
 
 `agentmd serve` binds the child it starts to a fixed loopback port (`8901`) so a one-shot `agentmd search -mode hybrid` — the prompt-submit hook's own call shape — attaches to that same warm model instead of loading a fresh 330MB copy per query. `--embedder-url` overrides the attach target; `--no-embedder` (also an `install.sh` flag) skips the model download entirely and runs lexical-only, a fully supported configuration that says so on every status surface.
 
@@ -192,7 +192,7 @@ There is no OR query rewrite. It read as the largest available win on one run; r
 | `include_archived` | `bool` | `false` | Lifts the archived and superseded wall for this call — the note re-enters the result set, demoted like any other lifecycle class. |
 | `cwd` | `str` | required | The absolute path of the folder the caller works in, which decides whether a project's [`recall_excludes`](Vault-Project-Yaml#recall-excludes) rule applies and which [`recall_cwd_match`](Vault-Project-Yaml#recall-cwd-match) projects it may be served. The daemon can't see who is calling, so a call that leaves it out or sends a relative path is held to every project's rule and told so in `note`. No argument lifts the rule. |
 
-Two more knobs exist in the code and are deliberately not in this table: a `-lex3` flag (widens `fusion`'s subset search from 2-term to 2- and 3-term) and a `rerank` mode (cross-encoder rerank with a score floor). Neither is in `memory_search`'s published schema and neither is requested by the prompt-submit hook — `lex3` missed its own recall floor by two questions, and `rerank` could not separate true answers from hard negatives at any threshold. Both stay in the tree as tested, working code reachable only from `agentmd search` directly: a refuted rung is still worth keeping when it costs nothing in production. See [AgentM Hybrid Retrieval](agentm-hybrid-retrieval).
+Two more knobs exist in the code and are deliberately not in this table: a `-lex3` flag (widens `fusion`'s subset search from 2-term to 2- and 3-term) and a `rerank` mode (cross-encoder rerank with a score floor). Neither is in `memory_search`'s published schema and neither is requested by the prompt-submit hook — `lex3` missed its own recall floor by two questions, and `rerank` could not separate true answers from hard negatives at any threshold. Both stay in the tree as tested, working code reachable only from `agentmd search` directly: a refuted rung is still worth keeping when it costs nothing in production. See [AgentM Hybrid Retrieval](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hybrid-retrieval.md).
 
 Returns `{results, note, matched, archived_hidden, superseded_hidden, staged_hidden}`. Each result carries `path`, `score`, `raw_score`, `penalty`, `captured`, `captured_source`, and `snippet`. `score` is the penalized score and larger is better; `raw_score` is the value before demotion, so a penalty is visible rather than inferred from a number moving. `archived_hidden`, `superseded_hidden`, and `staged_hidden` are the counts each wall kept out of this call's results — present even at `0`, so an absence reads as measured rather than assumed.
 
@@ -424,7 +424,7 @@ queued for a later re-filing pass rather than corrected on the spot.
 
 ### Lifecycle, sources, and facets
 
-[AgentM Filing v2](agentm-filing-v2) adds three
+[AgentM Filing v2](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-filing-v2.md) adds three
 vocabularies to the block
 (`daemon/internal/rules/storage-rules.default.md:274-303`). You declare
 each one; the daemon validates it exactly like `memory_types` and
@@ -923,7 +923,7 @@ Once the run ends, the batch prints one line per tier,
 `night: N model call(s) of the N-call guard · <reading>`, each reading
 carrying both figures (`main.go:1644-1662`). The last line the command
 prints is a JSON object carrying `total_cost_usd` — the field the runner's
-spend line reads (see [AgentM Runner](agentm-runner)) — so the report above
+spend line reads (see [AgentM Runner](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-runner.md)) — so the report above
 it and the spend line below it can never disagree. Each run also appends
 one line to `enrich-runs.jsonl` in the engine state directory
 (`newEnrichRun`/`appendEnrichRun`, `daemon/cmd/agentmd/enrich_run.go:84-96,148-164`),
@@ -1330,7 +1330,7 @@ so whichever paid job carried the higher `order` was refused every night. The
 ceiling is now $30 — the sum of what the night's registered paid jobs
 legitimately spend, with headroom — and the repeated-run guard became a rule of
 its own, reported as `budget-repeat`. See
-[agentm-runner](../designs/agentm-runner.md), 2026-09-18.
+[agentm-runner](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-runner.md), 2026-09-18.
 
 The morning note gives the phase its own spend line and a per-job line beside
 enrichment's deep and light passes, and names every lesson written in the past
@@ -1510,7 +1510,7 @@ Promote's own half is one such deliberate edit (agentm-vault plan 04, task 4): t
 
 ## The runner, and a refused manifest
 
-The local scheduler (`scripts/agentm-runner.sh` → `scripts/runner/cli.py`; design: [AgentM Runner](agentm-runner)) that fires `agentmdream` and every other `.harness/jobs/*.yaml` manifest on its own cadence. One malformed manifest used to stop every job in the cycle, with a launchd-log traceback as the only trace. `load_manifests_lenient` (`scripts/runner/manifest.py`) now keeps every manifest that loads and names each one it refuses, and the cycle runs whatever loaded rather than aborting.
+The local scheduler (`scripts/agentm-runner.sh` → `scripts/runner/cli.py`; design: [AgentM Runner](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-runner.md)) that fires `agentmdream` and every other `.harness/jobs/*.yaml` manifest on its own cadence. One malformed manifest used to stop every job in the cycle, with a launchd-log traceback as the only trace. `load_manifests_lenient` (`scripts/runner/manifest.py`) now keeps every manifest that loads and names each one it refuses, and the cycle runs whatever loaded rather than aborting.
 
 The cycle's own account — what loaded, what was refused and why, what ran — lands at `~/.cache/agentm/runner/last-cycle.json` after every run. Four surfaces read it:
 
@@ -2067,10 +2067,10 @@ There is no bearer token, on purpose. It would gate other processes running as t
 
 ## Related
 
-- [AgentM Rescope — Storage Topology](agentm-rescope-topology) — the daemon's design.
-- [AgentM Runner](agentm-runner) — the scheduler design behind the runner section above: the manifest schema, the job template contract, and the launchd/cron triggers.
-- [AgentM Rescope — The Memory Engine](agentm-rescope-memory) — layout, frontmatter, capture doctrine.
-- [AgentM Hybrid Retrieval](agentm-hybrid-retrieval) — the recall ladder that added the embedder child, the search modes, and their measurements.
+- [AgentM Rescope — Storage Topology](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-rescope-topology.md) — the daemon's design.
+- [AgentM Runner](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-runner.md) — the scheduler design behind the runner section above: the manifest schema, the job template contract, and the launchd/cron triggers.
+- [AgentM Rescope — The Memory Engine](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-rescope-memory.md) — layout, frontmatter, capture doctrine.
+- [AgentM Hybrid Retrieval](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hybrid-retrieval.md) — the recall ladder that added the embedder child, the search modes, and their measurements.
 - [Vault write protocol](Vault-Write-Protocol) — the caller-facing shape of the same write-time stamps and gate refusal.
 - [Review flagged memories](Review-Flagged-Memories) — working the needs-review page this page's enrichment stamps feed.
 - [Read the morning note and the nightly scorecard](Read-The-Nightly-Scorecards) — reading the note the morning-note section above describes.

@@ -96,4 +96,4 @@ Code that ships with plan 05 already resolves these files through `vault_layout.
 - [CI gates reference § check-memory-root-shape](CI-Gates) — the gate this page's step 9 runs by hand.
 - [Memory daemon reference](Memory-Daemon) — installing and reloading `agentmd`, and why `launchctl list` alone isn't proof of health.
 - [Refresh an installed harness](Update-Installed-Harness) — the general rebuild-and-reinstall recipe steps 6 and 7 specialize.
-- [AgentM Vault design](../designs/agentm-vault) — the governing design for the layout this migration moves the vault onto.
+- [AgentM Vault design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the governing design for the layout this migration moves the vault onto.

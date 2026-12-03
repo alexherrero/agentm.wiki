@@ -1,7 +1,7 @@
 # MOC generator reference
 
 > [!NOTE]
-> **Status: implemented** — `harness/skills/memory/scripts/moc_generator.py` now covers two generated indexes: the standards map (`--standards`) and the arc-index pages (`--arcs`). [AgentM Memory System](../designs/agentm-memory-system) governs the arc convention (V6-18, arcs added 2026-07-18); [AgentM Vault](../designs/agentm-vault) governs the maps that replaced this module's per-`kind` pages (agentm-vault plan 07).
+> **Status: implemented** — `harness/skills/memory/scripts/moc_generator.py` now covers two generated indexes: the standards map (`--standards`) and the arc-index pages (`--arcs`). [AgentM Memory System](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md) governs the arc convention (V6-18, arcs added 2026-07-18); [AgentM Vault](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) governs the maps that replaced this module's per-`kind` pages (agentm-vault plan 07).
 
 > [!IMPORTANT]
 > **The per-kind pages retired.** This module once wrote one page per `kind:` value under `<vault>/_moc/<kind>.md` (`build_kind_groups()`, `_render_moc()`, `generate()`). The pages themselves went at the 2026-08-11 rehoming pass; the functions that wrote them — with their `[[Home]]` backlink — were deleted in agentm-vault plan 07, once nothing called them any more. Browsing by memory type works through a different mechanism now: see [What replaced the per-kind pages](#what-replaced-the-per-kind-pages) below.
@@ -18,7 +18,7 @@
 | Who writes `diagnostics/moc-diagnostics.md`? | The dreaming binary's nightly `mocs` job; this script never touches it. It replaces the stub the 2a migration seeded, in place. See [The diagnostics map](#the-diagnostics-map). |
 | Is it safe to re-run? | Yes, for both remaining modes. `--standards` overwrites only `standards/moc-standards.md`. `--arcs` only ever replaces an arc-index page's generated link-list below its marker line; a hand-written header above the marker survives. |
 | Does it read the whole vault, or something narrower? | `--arcs` scans `desk/projects/` and the vault-root `Projects/` (unioned) for entries carrying `arc:`. `--standards` reads only `standards/*.md` and `standards/voice/*.md`. Neither walks `memory/` any more — that walk went with the deleted per-kind functions. |
-| Related pages | [Memory daemon reference § the dreaming binary](Memory-Daemon#the-dreaming-binary-agentmdream) — where per-type browsing lives now · [Kind-taxonomy registry](Kind-Taxonomy-Registry) · [AgentM Vault](../designs/agentm-vault) · [AgentM Memory System](../designs/agentm-memory-system) |
+| Related pages | [Memory daemon reference § the dreaming binary](Memory-Daemon#the-dreaming-binary-agentmdream) — where per-type browsing lives now · [Kind-taxonomy registry](Kind-Taxonomy-Registry) · [AgentM Vault](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) · [AgentM Memory System](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md) |
 
 ## What replaced the per-kind pages
 
@@ -47,7 +47,7 @@ The [kind-taxonomy registry](Kind-Taxonomy-Registry)'s `is_known()` labeling, wh
 
 ## Arc-index pages (`--arcs`)
 
-The `--arcs` flag additionally (re)generates one `kind: arc-index` page per `(project, arc)` pair at that project's own tree — the vault-root `Projects/<project>/arcs/<arc-slug>.md` when that space holds the project (filing-v2 part 2b), else `<vault>/desk/projects/<project>/arcs/<arc-slug>.md` — for every entry under either project space carrying an `arc:` frontmatter field (the 2026-07-18 arc-as-metadata convention — see [AgentM Memory System § Arcs](../designs/agentm-memory-system#arcs--temporal-grouping-as-metadata-not-folders)).
+The `--arcs` flag additionally (re)generates one `kind: arc-index` page per `(project, arc)` pair at that project's own tree — the vault-root `Projects/<project>/arcs/<arc-slug>.md` when that space holds the project (filing-v2 part 2b), else `<vault>/desk/projects/<project>/arcs/<arc-slug>.md` — for every entry under either project space carrying an `arc:` frontmatter field (the 2026-07-18 arc-as-metadata convention — see [AgentM Memory System § Arcs](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md#arcs--temporal-grouping-as-metadata-not-folders)).
 
 | Function | Signature | Purpose |
 |---|---|---|
@@ -77,6 +77,6 @@ Like `--arcs`, this is CLI-invokable only — no hook or scheduled wiring. `scri
 
 - [Memory daemon reference § the dreaming binary](Memory-Daemon#the-dreaming-binary-agentmdream) — where the retired per-kind pages' job — browsing the vault by memory type — lives now.
 - [Kind-taxonomy registry](Kind-Taxonomy-Registry) — the `kind:` catalog this module no longer reads; `arc_registry.py`'s own `KNOWN_ARCS` is a separate, sibling registry that `--arcs` does not read either — it groups by the raw `arc:` value with no registry validation.
-- [AgentM Memory System](../designs/agentm-memory-system) — the governing design for the arc convention (V6-18; arcs added 2026-07-18).
-- [AgentM Vault](../designs/agentm-vault) — the governing design for the maps that replaced the per-kind pages (agentm-vault plan 07).
+- [AgentM Memory System](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-memory-system.md) — the governing design for the arc convention (V6-18; arcs added 2026-07-18).
+- [AgentM Vault](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the governing design for the maps that replaced the per-kind pages (agentm-vault plan 07).
 - [Audit the vault](../how-to/Audit-The-Vault) — this generator follows this sibling read-only vault tool pattern.

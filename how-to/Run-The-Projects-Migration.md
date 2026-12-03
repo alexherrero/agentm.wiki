@@ -197,4 +197,4 @@ The script `scripts/migrate/projects_layout.py` follows `scripts/migrate/root_ca
 - [Run the root casing migration](Run-The-Root-Casing-Migration) — the sibling migration whose shape this page follows.
 - [Named plans](Named-Plans) — the resolver this migration's data matches (agentm-vault plan 10, task 7): placement, lookup by either form, and the exit-4 contract.
 - [Process seam](Process-Seam) — `state_path`'s own exit-4 case, the same bare-call refusal from the process side.
-- [AgentM Vault design](../designs/agentm-vault) — the governing design. "Projects and tasks" is session 4's decided section this migration implements.
+- [AgentM Vault design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the governing design. "Projects and tasks" is session 4's decided section this migration implements.

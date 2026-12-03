@@ -5,7 +5,7 @@
 > **Goal:** Opt in to a daily email that carries the morning note, so you can read what the night did away from your machine.
 > **Prereqs:** You need a first-party SMTP relay or on-device mail agent you control. This channel never communicates with third-party push services. You also need a resolvable vault with the `morning-note` job registered (see [Read the morning note and the nightly scorecard](Read-The-Nightly-Scorecards)); without a recent note, the email sends the newest digest instead.
 
-`scripts/health/session_email.py` is the daily email delivery channel. It implements the design described in [Delivery](agentm-autonomy#delivery--getting-it-in-front-of-you). The email body is the morning note. This is the same page whose first section the session-start line shows.
+`scripts/health/session_email.py` is the daily email delivery channel. It implements the design described in [Delivery](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md#delivery--getting-it-in-front-of-you). The email body is the morning note. This is the same page whose first section the session-start line shows.
 
 ## Steps
 
@@ -83,7 +83,7 @@ Refer to these solutions when troubleshooting email delivery:
 
 Refer to these related topics for more details:
 
-- [Autonomy — Delivery](agentm-autonomy#delivery--getting-it-in-front-of-you) — the design this channel implements, and the amendment log entry with the full build detail.
+- [Autonomy — Delivery](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-autonomy.md#delivery--getting-it-in-front-of-you) — the design this channel implements, and the amendment log entry with the full build detail.
 - [Read the morning note and the nightly scorecard](Read-The-Nightly-Scorecards) — what the email carries, section by section.
 - [Memory daemon reference § the morning note](Memory-Daemon#the-morning-note) — the note's sections, its schedule, and every surface that reads it.
 - [Installer CLI](Installer-CLI) — the `--notify-enabled` / `--email-to` / `--email-smtp-url` / `--email-from` config-key reference row.

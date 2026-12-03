@@ -34,6 +34,6 @@ Detail:
 
 Designs:
 
-- [Device-Wide Architecture](agentm-foundations-hld) — the full model behind the device-wide substrate.
+- [Device-Wide Architecture](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md) — the full model behind the device-wide substrate.
 
-[Architecture](Architecture) · [Designs](Designs) · [Home](Home)
+[Architecture](Architecture) · [Designs](https://github.com/alexherrero/agentm/blob/main/wiki/designs/Designs.md) · [Home](Home)

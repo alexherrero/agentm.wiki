@@ -41,7 +41,7 @@ Since plan 11 you do not move a finished project. You close its tracker, and the
 
 ## See also
 
-- [AgentM Vault design § Projects and tasks](../designs/agentm-vault) — the tracker schema and the `completed/` rules.
+- [AgentM Vault design § Projects and tasks](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-vault.md) — the tracker schema and the `completed/` rules.
 - [Memory daemon reference § crystallize](Memory-Daemon#crystallize-the-weekly-phase) — what the weekly phase does with the Outcome you write, and how `arc_closed:` is read.
 - [Tune the archive](Tune-The-Archive) — the memory classes' own lifecycle, which is a different mechanism on a different clock.
 - [Audit the vault](Audit-The-Vault) — run before a harvest pass if you are unsure what is safe to leave behind.

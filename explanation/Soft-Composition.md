@@ -42,6 +42,6 @@ V5-9 (MCP negotiation) will sit on top of this vocabulary, not replace it. The r
 
 - [Capability resolver reference](Capability-Resolver) — the API.
 - [Persona tier schema](persona-tier-schema) — the `kind: persona` manifest fields and `check-personas` gate (V5-12).
-- [AgentM HLD — Capability discovery](agentm-hld) — the design decisions.
-- [Persona tier design](persona-tier) — design decisions for the persona primitive; DC-3 covers `enhances:` reuse.
-- [Foundations HLD — crickets split](agentm-foundations-hld) — the C3 principle (substrate beneath, not plugin host).
+- [AgentM HLD — Capability discovery](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) — the design decisions.
+- [Persona tier design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/persona-tier.md) — design decisions for the persona primitive; DC-3 covers `enhances:` reuse.
+- [Foundations HLD — crickets split](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md) — the C3 principle (substrate beneath, not plugin host).

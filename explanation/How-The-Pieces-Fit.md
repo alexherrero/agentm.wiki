@@ -1,6 +1,6 @@
 # How the pieces fit
 
-How the phases, adapters, templates, scripts, and this wiki interact — the narrative behind the on-disk map. For the map itself see [Repo layout](Repo-Layout); for *why* the phase gates and the doc convention exist, see the [AgentM HLD](agentm-hld) and the [Foundations HLD](agentm-foundations-hld).
+How the phases, adapters, templates, scripts, and this wiki interact — the narrative behind the on-disk map. For the map itself see [Repo layout](Repo-Layout); for *why* the phase gates and the doc convention exist, see the [AgentM HLD](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) and the [Foundations HLD](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md).
 
 ## Two sources of truth → adapters → target project
 
@@ -50,7 +50,7 @@ This holds together because every adapter file is expected to cite either a cric
 
 They **never** read from `wiki/` (the dogfood docs for *this* repo), `scripts/` (this repo's test infra), or `.github/workflows/tests-*.yml` (this repo's CI). That boundary is what keeps the harness's own documentation from leaking into every project it installs into.
 
-The boundary is enforced in two layers: the top-of-file comment in [`install.sh`](https://github.com/alexherrero/agentm/blob/main/install.sh), and the leak assertions in [`scripts/smoke-install-bash.sh`](https://github.com/alexherrero/agentm/blob/main/scripts/smoke-install-bash.sh) and its pwsh twin, which fail if this repo's own tooling or wiki appears in a scratch install. (A third layer, the runtime `ensure_boundary_src` guard inside the `cp_managed` copy helper, retired with the per-project install those helpers served.) The full rationale is in the [Foundations HLD](agentm-foundations-hld).
+The boundary is enforced in two layers: the top-of-file comment in [`install.sh`](https://github.com/alexherrero/agentm/blob/main/install.sh), and the leak assertions in [`scripts/smoke-install-bash.sh`](https://github.com/alexherrero/agentm/blob/main/scripts/smoke-install-bash.sh) and its pwsh twin, which fail if this repo's own tooling or wiki appears in a scratch install. (A third layer, the runtime `ensure_boundary_src` guard inside the `cp_managed` copy helper, retired with the per-project install those helpers served.) The full rationale is in the [Foundations HLD](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md).
 
 ## Verification runs before any agent
 
@@ -62,4 +62,4 @@ CI runs on Linux, macOS, and Windows in parallel, and every gate is deterministi
 - [Repo layout](Repo-Layout) — the on-disk map this narrative describes.
 - [CI gates](CI-Gates) — what each CI workflow proves.
 - [Host adapters](Host-Adapters) — how a single canonical spec reaches each host.
-- [Phase-gated workflow design](agentm-hld) · [Documentation convention design](agentm-foundations-hld).
+- [Phase-gated workflow design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-hld.md) · [Documentation convention design](https://github.com/alexherrero/agentm/blob/main/wiki/designs/agentm-foundations-hld.md).
