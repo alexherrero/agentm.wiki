@@ -29,7 +29,7 @@ The hooks are Python scripts.
 
 `agentmd` is one small program. The installer sets it to start when you log in, using launchd on macOS and systemd on Linux. It answers only to programs on your own machine.
 
-The service keeps a search index of the vault, for quick note retrieval during conversations. The index is disposable: it lives outside the vault and can be rebuilt from it at any time. Out of the box, search matches on words. It can also match on meaning if you set up a local embedding model, which is optional; [Memory daemon](Memory-Daemon) has the details.
+The service keeps a search index of the vault, for quick note retrieval during conversations. The index is disposable: it lives outside the vault and can be rebuilt from it at any time. Out of the box, search matches on words. It can also match on meaning if you set up a local embedding model, which is optional. The [memory service reference](https://github.com/alexherrero/agentm/blob/main/wiki/internals/Memory-Daemon.md), a page written for maintainers, has the details.
 
 The service also does the writing. When the agent saves a note, the service writes the file and indexes it deterministically. If the vault is a git repository, the service commits the changes too.
 
@@ -77,11 +77,11 @@ Windows support is experimental. The installer and the hooks work there, but the
 
 ## Want more detail?
 
-These pages go further into each area. They are written for people who work on AgentM, so expect a steep learning curve.
+These pages go further into each area. They are written for people who work on AgentM, so expect a steep learning curve. They are kept in the repository, not on this wiki.
 
-- [AgentMemory](AgentMemory): the memory engine, from the top down.
-- [Device-Wide Substrate](Device-Wide-Substrate): how one install serves every project on the machine.
-- [Host adapters](Host-Adapters): how the same hooks reach each harness.
-- [Orchestration and Auto-Detection](Orchestration-And-Auto-Detection): how a session decides what to load and run by itself.
-- [Toolkit interface ↔ crickets](Toolkit-Interface): where AgentM stops and crickets starts.
-- [Phases](Phases): the workflow crickets runs on top of AgentM.
+- [AgentMemory](https://github.com/alexherrero/agentm/blob/main/wiki/internals/AgentMemory.md): the memory engine, from the top down.
+- [Device-Wide Substrate](https://github.com/alexherrero/agentm/blob/main/wiki/internals/Device-Wide-Substrate.md): how one install serves every project on the machine.
+- [Host adapters](https://github.com/alexherrero/agentm/blob/main/wiki/internals/Host-Adapters.md): how the same hooks reach each harness.
+- [Orchestration and Auto-Detection](https://github.com/alexherrero/agentm/blob/main/wiki/internals/Orchestration-And-Auto-Detection.md): how a session decides what to load and run by itself.
+- [Toolkit interface ↔ crickets](https://github.com/alexherrero/agentm/blob/main/wiki/internals/Toolkit-Interface.md): where AgentM stops and crickets starts.
+- [Phases](https://github.com/alexherrero/agentm/blob/main/wiki/internals/Phases.md): the workflow crickets runs on top of AgentM.
